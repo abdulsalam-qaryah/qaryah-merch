@@ -1,4 +1,4 @@
-/* Standalone runtime for «متابعة المناديب – القرية».
+/* Standalone runtime for «متابعة المنسقين – القرية».
    The app was written against claude.ai's window.claude.use(...) capabilities (db, user, assets, downloads, sample).
    This file provides the same calls on top of Supabase, plus a username/password login screen. */
 (function () {

@@ -7,7 +7,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
 src=open(ROOT+'claude-artifact/app.html').read()
 i=src.index('<div id="app"></div>')
 head_part=src[:i];body_part=src[i:]
-head_part=head_part.replace('<title>متابعة المارشندايزر</title>','<title>متابعة المناديب – القرية</title>')
+head_part=head_part.replace('<title>متابعة المارشندايزر</title>','<title>متابعة المنسقين – القرية</title>')
 extra_css="""
 #auth{position:fixed;inset:0;z-index:100;background:var(--bg);overflow-y:auto}
 .auth-wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-left,0px))}
@@ -24,7 +24,7 @@ doc=f"""<!doctype html>
 <meta name="theme-color" content="#AC1F23">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="مناديب القرية">
+<meta name="apple-mobile-web-app-title" content="منسقين القرية">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
