@@ -1117,7 +1117,7 @@ function VisitEditor({visit,repKey,onSave,onDelete,onClose,pricesReq}){
     const comp=(v.comp||[]).map(c=>({...c,brand:(c.brand||'').trim()})).filter(c=>c.brand||c.desc||hasNum(c.price));
     const ci=comp.findIndex(c=>!c.brand);if(ci>=0){focus('v-cbrand-'+ci);return toast('اكتب اسم الشركة المنافسة في كل سطر','bad')}
     setBusy(true);try{await onSave({...v,comp,_t:Date.now()});ls.del(dk);onClose()}catch(e){}setBusy(false)}
-  const setComp=(i,patch)=>up({comp:v.comp.map((c,j)=>j===i?{...c,...patch}:c)});
+  const setComp=(i,patch)=>up({comp:(v.comp||[]).map((c,j)=>j===i?{...c,...patch}:c)});
   const compList=[...new Set([...L('competitors').filter(x=>x!=='أخرى'),...S.reports.concat(S.myReports).flatMap(r=>(r.visits||[]).flatMap(x=>(x.comp||[]).map(c=>c.brand))).filter(Boolean)])];
   const miss=(ok)=>tried&&!ok?'miss':'';
   return html`<${Sheet} title="تسجيل زيارة فرع" sub=${v.branchId?branchName(v.branchId):'اختر الفرع'} onClose=${onClose}
@@ -1171,8 +1171,18 @@ function VisitEditor({visit,repKey,onSave,onDelete,onClose,pricesReq}){
       <${Fld} label="ملاحظات العرض"><input id="v-pnote" value=${v.promo.note} onInput=${e=>up({promo:{...v.promo,note:e.target.value}})}/><//>`}
     </section>
     <section class="sec"><h3><span class="num">7</span>أسعار المنافسين</h3>
-      ${(v.comp||[]).length>0?html`<div class="small muted">قراءات سابقة في هذه الزيارة: ${v.comp.map(c=>c.brand+' '+c.price).join('، ')}</div>`:''}
-      <div class="notice info">أسعار المنافسين صارت لكل براند مو لكل فرع. صوّرها من <a href="#challenge">تحدي الأسعار</a>، وأول واحد يصوّر البراند يكسب ${PTS()} نقطة.</div>
+      <datalist id="comp-list">${compList.map(t=>html`<option value=${t}/>`)}</datalist>
+      ${(v.comp||[]).map((c,i)=>html`<div class="fgrid" style="padding-bottom:10px;border-bottom:1px dashed var(--line)">
+        <${Fld} label="الشركة المنافسة *"><input id=${'v-cbrand-'+i} class=${tried&&!(c.brand||'').trim()&&(c.desc||hasNum(c.price))?'miss':''} list="comp-list" autocomplete="off" placeholder="اختر من القائمة أو اكتب اسم الشركة" value=${c.brand} onInput=${e=>setComp(i,{brand:e.target.value})}/><//>
+        <${Fld} label="يقابل منتجنا"><select value=${c.vs} onChange=${e=>setComp(i,{vs:e.target.value})}><option value="">—</option>${prods.map(p=>html`<option value=${p.id}>${p.name}</option>`)}</select><//>
+        <${Fld} label="وصف المنتج"><input value=${c.desc} placeholder="مثال: بيض أحمر 30" onInput=${e=>setComp(i,{desc:e.target.value})}/><//>
+        <${Fld} label="السعر"><input type="number" inputmode="decimal" value=${c.price} onInput=${e=>setComp(i,{price:e.target.value})}/><//>
+        <${Fld} label="عليه عرض؟"><select value=${c.promo?'1':''} onChange=${e=>setComp(i,{promo:!!e.target.value})}><option value="">لا</option><option value="1">نعم</option></select><//>
+        ${c.promo&&html`<${Fld} label="سعر العرض"><input type="number" inputmode="decimal" value=${c.promoPrice} onInput=${e=>setComp(i,{promoPrice:e.target.value})}/><//>`}
+        <div class="fld"><span> </span><button type="button" class="btn danger sm" onClick=${()=>up({comp:(v.comp||[]).filter((_,j)=>j!==i)})}>حذف السطر</button></div>
+      </div>`)}
+      <div><button type="button" class="btn" onClick=${()=>up({comp:[...(v.comp||[]),{id:rid(),brand:'',vs:'',desc:'',price:'',promo:false,promoPrice:''}]})}>＋ إضافة سعر منافس</button></div>
+      <div class="small muted">اختياري. وإذا تبي نقاط إضافية صوّر أسعار البراند من <a href="#challenge">تحدي الأسعار</a>، أول واحد يصوّره يكسب ${PTS()} نقطة.</div>
     </section>
     <section class="sec"><h3><span class="num">8</span>ملاحظات عامة</h3>
       <textarea class="inp" id="v-notes" style="min-height:80px" value=${v.notes} onInput=${e=>up({notes:e.target.value})} placeholder="أي شيء ثاني يفيد المدير"></textarea>
@@ -1449,7 +1459,7 @@ function Prices(){
     <div class="card"><h2>متوسط سعر الرف لمنتجاتنا</h2>
       <div class="tw"><table><thead><tr><th>المنتج</th><th class="n">المتوسط</th><th class="n">الأقل</th><th class="n">الأعلى</th><th class="n">عدد القراءات</th></tr></thead><tbody>
       ${prods.map(p=>{const a=ours[p.id];return html`<tr><td>${p.name}</td><td class="n">${a.length?num(avg(a)):'—'}</td><td class="n">${a.length?num(Math.min(...a)):'—'}</td><td class="n">${a.length?num(Math.max(...a)):'—'}</td><td class="n">${a.length}</td></tr>`})}</tbody></table></div></div>
-    ${rows.length>0&&html`<div class="card"><h2>مقارنة المنافسين <span class="sub">من الزيارات (الطريقة السابقة لكل فرع)</span></h2>
+    ${rows.length>0&&html`<div class="card"><h2>مقارنة المنافسين <span class="sub">من الزيارات (لكل فرع)</span></h2>
       ${rows.length?html`<div class="tw"><table><thead><tr><th>المنافس</th><th>المنتج</th><th>يقابل منتجنا</th><th class="n">متوسط سعره</th><th class="n">متوسط سعرنا</th><th class="n">الفرق</th><th class="n">عليه عرض</th><th class="n">فروع</th></tr></thead><tbody>
       ${rows.map(x=>{const a=avg(x.p);const o=x.vs&&ours[x.vs]&&ours[x.vs].length?avg(ours[x.vs]):0;const d=o?(o-a)/a*100:null;return html`<tr><td>${x.brand}</td><td>${x.desc||'—'}</td><td>${x.vs?prodName(x.vs):'—'}</td><td class="n">${num(a)}</td><td class="n">${o?num(o):'—'}</td>
         <td class="n">${d===null?'—':html`<span style=${'color:var(--'+(d>5?'bad':d<-5?'ok':'muted')+')'}>${d>0?'+':''}${Math.round(d)}%</span>`}</td><td class="n">${x.promo}/${x.p.length}</td><td class="n">${x.branches.size}</td></tr>`})}</tbody></table></div>
@@ -2713,7 +2723,7 @@ function CountUp({k}){
 /* ---------------- auto update ----------------
    APP_VERSION goes up with every publish. The manager's page records the newest version in
    settings/app; every open phone listens to that doc live and reloads itself onto the new copy. */
-const APP_VERSION=18;
+const APP_VERSION=19;
 const newerVersion=()=>S.appInfo&&+S.appInfo.version>APP_VERSION?+S.appInfo.version:0;
 function hardReload(){location.reload()}
 function UpdateWatch(){
