@@ -671,7 +671,7 @@ const facesDone=v=>products().every(p=>hasNum((v.face||{})[p.id]));
 
 /* ---------------- store ---------------- */
 const S={ready:false,noDb:false,db:null,user:null,assets:null,downloads:null,uid:null,canEdit:false,isOwner:false,
-  profile:undefined,profiles:[],roles:[],settings:null,regions:[],branches:[],trucks:[],myReports:[],reports:[],pos:[],trips:[],followups:[],reviews:[],notifs:[],pricewatch:[],empnotes:[],hr:null,
+  profile:undefined,profiles:[],roles:[],settings:null,regions:[],branches:[],trucks:[],myReports:[],reports:[],pos:[],trips:[],followups:[],reviews:[],notifs:[],pricewatch:[],empnotes:[],hr:null,access:null,
   loaded:{},unsubs:{},from:addDays(today(),-31),rangeKey:null,slow:false,toast:null,lightbox:null,errors:[]};
 const subs=new Set();const bump=()=>subs.forEach(f=>f());
 function useS(){const[,set]=useState(0);useEffect(()=>{const f=()=>set(x=>x+1);subs.add(f);f();return()=>subs.delete(f)},[]);return S}
@@ -694,11 +694,14 @@ const roleOf=uid=>(S.roles.find(r=>r.id===uid)||{});
 function openIssues(){let n=0;for(const r of S.reports)if(!r.demo)for(const v of r.visits||[])if((v.issues||[]).length){const f=S.followups.find(x=>x.id===r.id+'__'+v.id);if(!f||f.status!=='closed')n++}return n}
 function viewRole(){return S.canEdit&&S.demo?'merch':myRole()}
 const isMine=b=>!!S.demo||b.merchUid===S.uid;
+/* launch mode: every coordinator may pick any branch (settings/access.openBranches, on unless the manager turns it off) */
+const openBr=()=>!(S.access&&S.access.openBranches===false);
+const canPick=b=>isMine(b)||openBr();
 function myRole(){if(S.canEdit)return 'manager';const r=roleOf(S.uid);return r.approved?(r.role||'merch'):null}
 function scopeBranches(){ // supervisor sees own regions, everyone else sees all
   const role=viewRole();
   if(role==='supervisor'){const mine=S.regions.filter(r=>r.supervisorUid===S.uid).map(r=>r.id);const reps=new Set(S.roles.filter(r=>r.supervisorUid===S.uid).map(r=>r.id));if(mine.length||reps.size)return S.branches.filter(b=>mine.includes(b.regionId)||reps.has(b.merchUid))}
-  if(role==='merch')return S.branches.filter(isMine);
+  if(role==='merch')return openBr()?S.branches:S.branches.filter(isMine);
   return S.branches;
 }
 function toast(msg,tone){S.toast={msg,tone,t:Date.now()};bump();try{navigator.vibrate&&navigator.vibrate(tone==='bad'?[30,40,30]:15)}catch(e){}const t=S.toast.t;setTimeout(()=>{if(S.toast&&S.toast.t===t){S.toast=null;bump()}},3200)}
@@ -725,6 +728,7 @@ async function boot(){
   resub('backupInfo',db.doc('settings/backup'),true);
   resub('appInfo',db.doc('settings/app'),true);
   resub('hr',db.doc('settings/hr'),true);
+  resub('access',db.doc('settings/access'),true);
   resub('regions',db.collection('regions'));
   resub('branches',db.collection('branches'));
   resub('trucks',db.collection('trucks'));
@@ -1105,7 +1109,7 @@ function VisitEditor({visit,repKey,onSave,onDelete,onClose,pricesReq}){
   const hadDraft=useRef(!!ls.get(dk));
   const up=patch=>setV(o=>{const n={...o,...patch,_t:Date.now()};ls.set(dk,n);return n});
   const upQ=(col,pid,val)=>up({[col]:{...(v[col]||{}),[pid]:val===''?'':+val}});
-  const my=S.branches.filter(b=>isMine(b)&&b.active!==false);const others=viewRole()==='merch'?[]:S.branches.filter(b=>!isMine(b)&&b.active!==false);
+  const my=S.branches.filter(b=>isMine(b)&&b.active!==false);const others=viewRole()==='merch'&&!openBr()?[]:S.branches.filter(b=>!isMine(b)&&b.active!==false);
   const prods=products();
   const[tried,setTried]=useState(false);
   const focus=id=>{const el=document.getElementById(id);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>el.focus(),300)}};
@@ -1749,7 +1753,12 @@ function Config(){
   const lines=t=>t.split('\n').map(x=>x.trim()).filter(Boolean);
   const save=async()=>{setBusy(true);try{await W(()=>put('settings/lists',{ourBrand:(f.ourBrand||'').trim(),products:f.products.filter(p=>p.name.trim()),chains:lines(f.chains),branchTypes:lines(f.branchTypes),competitors:lines(f.competitors),issueTypes:lines(f.issueTypes),challengeTypes:lines(f.challengeTypes),promoTypes:lines(f.promoTypes),updatedAt:Date.now()}),'تم حفظ الإعدادات')}catch(e){}setBusy(false)};
   const TA=(k,label)=>html`<${Fld} label=${label}><textarea style="min-height:150px" value=${f[k]} onInput=${e=>setF({...f,[k]:e.target.value})}></textarea><//>`;
+  const ob=openBr();
+  const setOb=v=>W(()=>put('settings/access',{openBranches:v,at:Date.now(),by:S.uid}),v?'صارت كل الفروع مفتوحة لكل المنسقين':'رجع كل منسق لفروعه المربوطة فقط');
   return html`<h1>الإعدادات</h1>
+    <div class=${'card'+(ob?' t-warn':'')}><h2>الفروع المتاحة للمنسقين <span class="sub">${ob?'مفتوحة: كل منسق يختار أي فرع':'مقفلة: كل منسق على فروعه المربوطة'}</span></h2>
+      <p class="small">${ob?'الحين كل منسق يشوف كل الفروع، ويقدر يسجل زيارة أو طلب شراء أو تحدي أسعار في أي فرع يختاره. «فروعي المجدولة» تبقى على الفروع المربوطة فيه.':'كل منسق يشوف ويسجل في فروعه المربوطة فيه من «الفروع» فقط.'}</p>
+      <div class="row"><button type="button" class=${'btn '+(ob?'':'pri')} onClick=${()=>setOb(!ob)}>${ob?'قفل الفروع: كل منسق على فروعه':'فتح كل الفروع لكل المنسقين'}</button></div></div>
     <div class="card"><h2>علامتنا التجارية <span class="sub">يستخدمها الذكاء الاصطناعي ليميّز كراتيننا في الصور</span></h2>
       <input class="inp" id="c-brand" value=${f.ourBrand} onInput=${e=>setF({...f,ourBrand:e.target.value})}/></div>
     <div class="card"><h2>المنتجات <span class="sub">تظهر في نماذج الزيارة وطلبات الشراء</span></h2>
@@ -2445,7 +2454,7 @@ function leaderboard(from,to){const m={};for(const x of S.pricewatch){if(x.demo|
   return Object.values(m).sort((a,b)=>b.pts-a.pts||b.wins-a.wins||a.firstAt-b.firstAt)}
 const chPoints=(uid,from,to)=>S.pricewatch.filter(x=>!x.demo&&x.uid===uid&&x.date>=from&&x.date<=to).reduce((a,x)=>a+(+x.points||0),0);
 function chainsFor(){const vr=viewRole();const act=S.branches.filter(b=>b.active!==false);
-  const mine=[...new Set(act.filter(isMine).map(b=>b.chain).filter(Boolean))];
+  const mine=[...new Set(act.filter(canPick).map(b=>b.chain).filter(Boolean))];
   const all=vr==='merch'?[...new Set([...mine,...pwOn(today()).map(x=>x.chain)])]:[...new Set(act.map(b=>b.chain).filter(Boolean))];
   return{mine,all:all.sort((a,b)=>a.localeCompare(b,'ar'))}}
 const Medal=({i})=>html`<span class=${'medal m'+Math.min(i,4)}>${i<=3?['🥇','🥈','🥉'][i-1]:i}</span>`;
@@ -2483,7 +2492,7 @@ function Challenge(){
     ${win&&html`<${WinOverlay} w=${win} onClose=${()=>setWin(null)}/>`}`;
 }
 function ChallengeSheet({chain,onClose,onWin}){
-  const brs=S.branches.filter(b=>isMine(b)&&b.active!==false&&b.chain===chain);const prods=products();
+  const brs=S.branches.filter(b=>canPick(b)&&b.active!==false&&b.chain===chain);const prods=products();
   const row0=()=>({id:rid(),brand:'',desc:'',vs:'',price:'',promo:false,promoPrice:''});
   const[f,setF]=useState({branchId:brs.length===1?brs[0].id:'',photos:[],rows:[row0()]});const[busy,setBusy]=useState(false);
   const compList=[...new Set([...L('competitors').filter(x=>x!=='أخرى'),...S.pricewatch.flatMap(x=>(x.rows||[]).map(c=>c.brand))].filter(Boolean))];
@@ -2723,7 +2732,7 @@ function CountUp({k}){
 /* ---------------- auto update ----------------
    APP_VERSION goes up with every publish. The manager's page records the newest version in
    settings/app; every open phone listens to that doc live and reloads itself onto the new copy. */
-const APP_VERSION=19;
+const APP_VERSION=20;
 const newerVersion=()=>S.appInfo&&+S.appInfo.version>APP_VERSION?+S.appInfo.version:0;
 function hardReload(){location.reload()}
 function UpdateWatch(){
