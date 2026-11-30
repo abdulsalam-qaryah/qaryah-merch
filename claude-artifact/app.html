@@ -688,6 +688,10 @@ const prodName=id=>(L('products').find(p=>p.id===id)||{}).name||id||'—';
 const branchOf=id=>S.branches.find(b=>b.id===id);
 const branchName=id=>{const b=branchOf(id);return b?(b.chain?b.chain+' – ':'')+b.name:'فرع محذوف'};
 const regionOf=id=>S.regions.find(r=>r.id===id);
+/* branches grouped by region (region order, then «بدون منطقة»), each sorted by name: for long pick lists */
+function byRegion(bs){const m=new Map(S.regions.map(r=>[r.id,[]]));const none=[];for(const b of bs)(m.get(b.regionId)||none).push(b);
+  const srt=a=>a.sort((x,y)=>branchName(x.id).localeCompare(branchName(y.id),'ar'));
+  return[...[...m].filter(([,a])=>a.length).map(([id,a])=>[(regionOf(id)||{}).name||id,srt(a)]),...(none.length?[['بدون منطقة',srt(none)]]:[])]}
 const truckOf=id=>S.trucks.find(t=>t.id===id);
 const nameOf=uid=>{if(!uid)return '—';const p=S.profiles.find(x=>x.id===uid);return (p&&p.name)||'مستخدم غير مسجل'};
 const roleOf=uid=>(S.roles.find(r=>r.id===uid)||{});
@@ -1133,7 +1137,7 @@ function VisitEditor({visit,repKey,onSave,onDelete,onClose,pricesReq}){
         <${Fld} label="الفرع *"><select id="v-branch" value=${v.branchId} onChange=${e=>up({branchId:e.target.value})}>
           <option value="">— اختر الفرع —</option>
           ${my.length>0&&html`<optgroup label="فروعي">${my.map(b=>html`<option value=${b.id}>${branchName(b.id)}</option>`)}</optgroup>`}
-          ${others.length>0&&html`<optgroup label="فروع أخرى">${others.map(b=>html`<option value=${b.id}>${branchName(b.id)}</option>`)}</optgroup>`}
+          ${others.length>0&&byRegion(others).map(([rg,bs])=>html`<optgroup label=${(my.length?'فروع أخرى · ':'')+rg+' ('+bs.length+')'}>${bs.map(b=>html`<option value=${b.id}>${branchName(b.id)}</option>`)}</optgroup>`)}
         </select><//>
         <${Fld} label="وقت الدخول"><input id="v-at" type="time" value=${v.at} onInput=${e=>up({at:e.target.value})}/><//>
         <${Fld} label="وقت الخروج"><input id="v-out" type="time" value=${v.out} onInput=${e=>up({out:e.target.value})}/><//>
@@ -2732,7 +2736,7 @@ function CountUp({k}){
 /* ---------------- auto update ----------------
    APP_VERSION goes up with every publish. The manager's page records the newest version in
    settings/app; every open phone listens to that doc live and reloads itself onto the new copy. */
-const APP_VERSION=20;
+const APP_VERSION=21;
 const newerVersion=()=>S.appInfo&&+S.appInfo.version>APP_VERSION?+S.appInfo.version:0;
 function hardReload(){location.reload()}
 function UpdateWatch(){
