@@ -11,6 +11,7 @@ const REPO = path.resolve(__dirname, '../..');
 const OUT = process.argv[2] || path.join(REPO, 'docs/دليل_نقل_النظام_لقسم_IT.docx');
 const RED = 'AC1F23', RED2 = '7A1318', CREAM = 'F2EDD9', CREAM2 = 'FBF8F0', YEL = 'E7B13A', INK = '2B2B2B', MUTED = '6B6259';
 const FONT = 'Arial';
+const CS_FONT = process.env.CS_FONT || FONT; // للـ PDF: CS_FONT='Noto Sans Arabic'
 const W = 9638; // A4 text width with 1134 margins (11906 - 2*1134)
 
 const logo = fs.readFileSync(path.join(REPO, 'brand/qaryah-logo.png'));
@@ -32,7 +33,7 @@ function runs(text, o = {}) {
   return out;
 }
 function seg(text, o) {
-  return new TextRun({ text, font: { ascii: FONT, cs: FONT, hAnsi: FONT }, size: o.size || 22, sizeComplexScript: o.size || 22,
+  return new TextRun({ text, font: { ascii: FONT, cs: CS_FONT, hAnsi: FONT }, size: o.size || 22, sizeComplexScript: o.size || 22,
     bold: o.bold, boldComplexScript: o.bold, color: o.color || INK, rightToLeft: true });
 }
 const P = (text, o = {}) => new Paragraph({ bidirectional: true, alignment: o.align || AlignmentType.START,
