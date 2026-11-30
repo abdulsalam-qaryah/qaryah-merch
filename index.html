@@ -104,6 +104,17 @@ main{padding-block:18px 60px;display:flex;flex-direction:column;gap:16px}
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:.86rem}
 .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--fg);font-weight:600}
 .chip.on.badc{background:var(--bad-soft);border-color:var(--bad)}
+.brpick-btn{display:flex;align-items:center;gap:8px;width:100%;text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;min-height:44px;cursor:pointer;color:inherit;font:inherit}
+.brpick-btn.on{border-color:var(--accent)}
+.brpick-ic{opacity:.6}
+.brpick{border:1px solid var(--accent);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;gap:8px;padding:8px}
+.brpick-chains{gap:5px}
+.brpick-list{max-height:min(55vh,420px);overflow-y:auto;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line)}
+.brpick-li{width:100%;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;color:inherit;text-align:start;padding:11px 8px;min-height:48px}
+.brpick-li.sel{background:var(--accent-soft)}
+.brpick-h{font-size:.78rem;font-weight:700;color:var(--muted);padding:8px 8px 2px}
+.brpick-more{padding:10px 8px;text-align:center}
+.brline{min-width:0;line-height:1.5}
 .fld{display:flex;flex-direction:column;gap:4px;min-width:0}
 .fld>span{font-size:.82rem;color:var(--muted);font-weight:500}
 .fld input,.fld select,.fld textarea,.inp{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;min-height:40px}
@@ -622,6 +633,10 @@ URX.push(
  [/^🆕 سجّل موظف جديد: (.+) · اعتمده من «الفريق»$/,m=>'🆕 نیا ملازم رجسٹر ہوا: '+m[1]+' · «ٹیم» سے منظور کریں']
 );
 /* end v15 Urdu */
+/* v24 branch picker */
+Object.assign(UR,{'اضغط واختر الفرع':'دبائیں اور برانچ منتخب کریں','ابحث: بنده 110 أو إشبيلية':'تلاش: بنده 110 یا إشبيلية','آخر فروع زرتها':'آخری وزٹ کی گئی برانچیں','زرته اليوم':'آج وزٹ ہو گیا',
+ 'اختر السلسلة من فوق، أو اكتب رقم الفرع مباشرة':'اوپر سے چین منتخب کریں، یا سیدھا برانچ نمبر لکھیں','ما لقينا فرع بهذا البحث. جرّب رقم الفرع بس، أو اسم الحي':'اس تلاش سے کوئی برانچ نہیں ملی۔ صرف برانچ نمبر یا محلے کا نام آزمائیں',
+ 'اكتب رقم الفرع أو الحي عشان تقل النتائج':'نتائج کم کرنے کے لیے برانچ نمبر یا محلہ لکھیں','＋ أضف فرع لخط السير (ابحث بالرقم أو الحي)':'＋ روٹ میں برانچ شامل کریں (نمبر یا محلے سے تلاش کریں)','الفرع *':'برانچ *','إلغاء':UR['إلغاء']||'منسوخ'});
 const DAY_RE=/الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت/g;
 function urIn(s){if(UR[s]!=null)return UR[s];for(const[re,f]of URX){const m=s.match(re);if(m)return f(m)}
   if(s.includes(' · ')){const ps=s.split(' · ');const tr=ps.map(p=>/[ء-ي]/.test(p)?urIn(p.trim()):p);if(tr.every(x=>x!=null)&&tr.some((x,i)=>x!==ps[i]))return tr.join(' · ')}
@@ -721,7 +736,9 @@ const L=k=>(S.settings&&Array.isArray(S.settings[k])&&S.settings[k].length)?S.se
 const products=()=>L('products').filter(p=>p.active!==false);
 const prodName=id=>(L('products').find(p=>p.id===id)||{}).name||id||'—';
 const branchOf=id=>S.branches.find(b=>b.id===id);
-const branchName=id=>{const b=branchOf(id);return b?(b.chain?b.chain+' – ':'')+b.name:'فرع محذوف'};
+/* «بنده 110 – إشبيلية»: chain + branch number first (how coordinators say it), the «(110)» suffix in old names dropped */
+const brShort=b=>{const n=b.name||'';return b.code&&b.chain?n.replace(new RegExp('\\s*\\(\\s*'+String(b.code).replace(/\W/g,'')+'\\s*\\)\\s*$'),'')||n:n};
+const branchName=id=>{const b=branchOf(id);if(!b)return 'فرع محذوف';return (b.chain?b.chain+(b.code?' '+b.code:'')+' – ':'')+brShort(b)};
 const regionOf=id=>S.regions.find(r=>r.id===id);
 /* branches grouped by region (region order, then «بدون منطقة»), each sorted by name: for long pick lists */
 function byRegion(bs){const m=new Map(S.regions.map(r=>[r.id,[]]));const none=[];for(const b of bs)(m.get(b.regionId)||none).push(b);
@@ -809,6 +826,51 @@ function Confirm({label,ask,onYes,cls}){
   if(!o)return html`<button type="button" class=${'btn '+(cls||'danger')} onClick=${()=>setO(true)}>${label}</button>`;
   return html`<span class="row"><span class="small">${ask||'متأكد؟'}</span><button type="button" class="btn danger sm" onClick=${()=>{setO(false);onYes()}}>نعم</button><button type="button" class="btn sm" onClick=${()=>setO(false)}>تراجع</button></span>`;
 }
+/* ---------------- branch picker (v24): search by chain + number + district, Arabic/Urdu spelling tolerant ---------------- */
+const CHAIN_ALIAS={'بنده':'panda بندا','العثيم':'othaim عثيم','الدانوب':'danube دانوب','التميمي':'tamimi تميمي','كارفور':'carrefour','لولو':'lulu','نستو':'nesto','هنقرستيشن':'hungerstation هنقر','الوفاء':'wafa وفا'};
+const normAr=s=>String(s||'').toLowerCase().replace(/[ً-ٰٟـ]/g,'')
+  .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+  .replace(/[أإآٱ]/g,'ا').replace(/[ةۃ]/g,'ه').replace(/[ىیيےې]/g,'ي').replace(/[ہھ]/g,'ه').replace(/[كک]/g,'ك').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+  .replace(/[^\p{L}\p{N}]+/gu,' ').split(' ').filter(Boolean).map(w=>w.length>3&&w.startsWith('ال')?w.slice(2):w).join(' ');
+const brHay=b=>normAr([b.chain,CHAIN_ALIAS[b.chain]||'',b.code,b.name,b.area,(regionOf(b.regionId)||{}).name].join(' '));
+/* rank: exact branch number first, then number prefix, then chain+name matches; every word must match somewhere */
+function searchBranches(list,q){
+  const ws=normAr(q).split(' ').filter(Boolean);if(!ws.length)return list;
+  const out=[];for(const b of list){const h=brHay(b);const code=String(b.code||'');let sc=0,ok=true;
+    for(const w of ws){if(/^\d+$/.test(w)){if(code===w)sc+=100;else if(code.startsWith(w))sc+=40;else if(h.includes(w))sc+=5;else{ok=false;break}}
+      else{const i=h.indexOf(w);if(i<0){ok=false;break}sc+=(i===0||h[i-1]===' ')?12:4}}
+    if(ok)out.push([sc,b])}
+  return out.sort((x,y)=>y[0]-x[0]||codeSort(x[1],y[1])).map(x=>x[1])}
+const codeSort=(a,b)=>(a.chain||'').localeCompare(b.chain||'','ar')||((+a.code||1e9)-(+b.code||1e9))||(a.name||'').localeCompare(b.name||'','ar');
+function recentBranches(){const seen=[];for(const r of [...S.myReports].sort((a,b)=>(b.date||'').localeCompare(a.date||'')))for(const v of [...(r.visits||[])].reverse())if(v.branchId&&!seen.includes(v.branchId))seen.push(v.branchId);return seen}
+function BranchPick({id,value,onChange,branches,disabled,done,placeholder,mine}){
+  const[open,setOpen]=useState(false);const[q,setQ]=useState('');const[ch,setCh]=useState('');const inp=useRef(null);
+  const all=branches||[];const doneS=done||new Set();
+  useEffect(()=>{if(open&&inp.current)setTimeout(()=>inp.current&&inp.current.focus(),50)},[open]);
+  const chains=[...all.reduce((m,b)=>m.set(b.chain||'—',(m.get(b.chain||'—')||0)+1),new Map())].sort((a,b)=>b[1]-a[1]);
+  const pick=b=>{onChange(b.id);setOpen(false);setQ('');setCh('')};
+  const cur=value&&branchOf(value);
+  if(!open)return html`<button type="button" id=${id} class=${'brpick-btn'+(cur?' on':'')} disabled=${disabled} onClick=${()=>setOpen(true)}>
+    ${cur?html`<${BrLine} b=${cur}/>`:html`<span class="muted">${placeholder||'اضغط واختر الفرع'}</span>`}<span class="brpick-ic" aria-hidden="true">🔍</span></button>`;
+  const pool=ch?all.filter(b=>(b.chain||'—')===ch):all;
+  const res=q.trim()||ch?searchBranches(q.trim()?pool:[...pool].sort(codeSort),q):null;
+  const LIM=60;const ids=new Set(all.map(b=>b.id));
+  const rec=res?[]:recentBranches().filter(x=>ids.has(x)).slice(0,6).map(branchOf);
+  const my=res?[]:all.filter(b=>mine&&mine(b)).sort(codeSort);
+  const Row=b=>html`<button type="button" class=${'li brpick-li'+(b.id===value?' sel':'')} onClick=${()=>pick(b)}><${BrLine} b=${b}/>${doneS.has(b.id)&&html`<${Pill} st=${['زرته اليوم','ok']}/>`}</button>`;
+  return html`<div class="brpick" id=${id}>
+    <div class="row brpick-top"><input ref=${inp} class="inp grow" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث: بنده 110 أو إشبيلية" value=${q} onInput=${e=>setQ(e.target.value)} onKeyDown=${e=>{if(e.key==='Enter'&&res&&res.length){e.preventDefault();pick(res[0])}}}/>
+      <button type="button" class="btn ghost" onClick=${()=>{setOpen(false);setQ('');setCh('')}}>إلغاء</button></div>
+    <div class="chips brpick-chains">${chains.map(([c,n])=>html`<button type="button" class=${'chip'+(ch===c?' on':'')} aria-pressed=${ch===c} onClick=${()=>{setCh(ch===c?'':c);inp.current&&inp.current.focus()}}>${c} <span class="muted small">${n}</span></button>`)}</div>
+    <div class="list brpick-list">
+      ${res?(res.length?[...res.slice(0,LIM).map(Row),res.length>LIM&&html`<div class="small muted brpick-more">${res.length+' فرع · اكتب رقم الفرع أو الحي عشان تقل النتائج'}</div>`]
+        :html`<${Empty} t="ما لقينا فرع بهذا البحث. جرّب رقم الفرع بس، أو اسم الحي"/>`)
+      :[rec.length>0&&html`<div class="brpick-h">آخر فروع زرتها</div>`,...rec.map(Row),
+        my.length>0&&html`<div class="brpick-h">فروعي</div>`,...my.slice(0,30).map(Row),
+        html`<div class="small muted brpick-more">اختر السلسلة من فوق، أو اكتب رقم الفرع مباشرة</div>`]}
+    </div></div>`;
+}
+const BrLine=({b})=>{const n=brShort(b);return html`<span class="brline grow"><b>${b.chain||''}${b.code?html` <span dir="ltr">${b.code}</span>`:''}</b> <span>${n}</span>${(b.area&&b.area!==n||b.regionId)&&html`<span class="muted small"> · ${[b.area!==n&&b.area,(regionOf(b.regionId)||{}).name].filter(Boolean).join(' · ')}</span>`}</span>`};
 const Empty=({t,children})=>html`<div class="empty"><svg width="44" height="52" viewBox="0 0 44 52" aria-hidden="true"><ellipse cx="22" cy="29" rx="18" ry="22" fill="var(--surface2)" stroke="var(--line)" stroke-width="2"/><circle cx="22" cy="32" r="7" fill="var(--yolk)" opacity=".75"/></svg><div>${t}</div>${children}</div>`;
 const Logo=({cls,style})=>html`<span class=${cls||'brandlogo'} style=${style||''} role="img" aria-label="القرية"></span>`;
 const Bar=({v,max,yolk})=>html`<div class=${'bar'+(yolk?' yolk':'')}><i style=${'width:'+(max?Math.min(100,Math.round(v/max*100)):0)+'%'}></i></div>`;
@@ -1140,7 +1202,7 @@ function Pending(){
 
 /* ---------------- visit editor ---------------- */
 function blankVisit(branchId){return{id:rid(),branchId:branchId||'',at:timeNow(),out:'',before:[],after:[],internal:{},shelf:{},damaged:{},face:{},prices:{},oos:[],expiry:'',facings:'',share:'',issues:[],issueNote:'',promo:{active:false,type:'',price:'',from:'',to:'',note:''},comp:[],notes:''}}
-function VisitEditor({visit,repKey,onSave,onDelete,onClose,pricesReq}){
+function VisitEditor({visit,repKey,onSave,onDelete,onClose,pricesReq,done}){
   const dk='draft:'+repKey+':'+visit.id;
   const[v,setV]=useState(()=>{const d=ls.get(dk);return d&&d._t>(visit._t||0)?d:clone2(visit)});
   const[busy,setBusy]=useState(false);
@@ -1168,11 +1230,7 @@ function VisitEditor({visit,repKey,onSave,onDelete,onClose,pricesReq}){
     ${openNotifs().filter(n=>n.kind==='visit'&&n.ref&&n.ref.visitId===visit.id).map(n=>html`<div class="notice bad"><b>مطلوب تحديث من ${nameOf(n.from)}:</b> ${n.msg}</div>`)}
     <section class="sec"><h3><span class="num">1</span>الفرع والوقت</h3>
       <div class="fgrid">
-        <${Fld} label="الفرع *"><select id="v-branch" value=${v.branchId} onChange=${e=>up({branchId:e.target.value})}>
-          <option value="">— اختر الفرع —</option>
-          ${my.length>0&&html`<optgroup label="فروعي">${my.map(b=>html`<option value=${b.id}>${branchName(b.id)}</option>`)}</optgroup>`}
-          ${others.length>0&&byRegion(others).map(([rg,bs])=>html`<optgroup label=${(my.length?'فروع أخرى · ':'')+rg+' ('+bs.length+')'}>${bs.map(b=>html`<option value=${b.id}>${branchName(b.id)}</option>`)}</optgroup>`)}
-        </select><//>
+        <div class="fld" style="grid-column:1/-1"><span>الفرع *</span><${BranchPick} id="v-branch" value=${v.branchId} onChange=${x=>up({branchId:x})} branches=${[...my,...others]} mine=${isMine} done=${done}/></div>
         <${Fld} label="وقت الدخول"><input id="v-at" type="time" value=${v.at} onInput=${e=>up({at:e.target.value})}/><//>
         <${Fld} label="وقت الخروج"><input id="v-out" type="time" value=${v.out} onInput=${e=>up({out:e.target.value})}/><//>
       </div>
@@ -1333,7 +1391,7 @@ function Today(){
       <div class="row"><button class="btn yolk" onClick=${()=>submit('submitted')}>${rep.status==='returned'?'إعادة إرسال التقرير':rep.status==='submitted'?'تحديث التقرير المرسل':'إرسال تقرير اليوم للمدير'}</button>
       ${rep.status!=='submitted'&&html`<button class="btn" onClick=${()=>submit('draft')}>حفظ بدون إرسال</button>`}</div>
     </div>
-    ${edit&&html`<${VisitEditor} visit=${edit.v} repKey=${key} pricesReq=${pricesReqFor(edit.v)} onSave=${saveVisit} onDelete=${edit.isNew?null:()=>delVisit(edit.v)} onClose=${()=>setEdit(null)}/>`}`;
+    ${edit&&html`<${VisitEditor} visit=${edit.v} repKey=${key} done=${new Set(rep.visits.filter(x=>x.id!==edit.v.id).map(x=>x.branchId))} pricesReq=${pricesReqFor(edit.v)} onSave=${saveVisit} onDelete=${edit.isNew?null:()=>delVisit(edit.v)} onClose=${()=>setEdit(null)}/>`}`;
 }
 
 /* ---------------- merch: history ---------------- */
@@ -1536,11 +1594,10 @@ function Trips(){
     ${trucks&&html`<${TrucksSheet} onClose=${()=>setTrucks(false)}/>`}`;
 }
 function TripSheet({trip,isNew,onClose}){
-  const[t,setT]=useState(()=>clone2(trip));const[busy,setBusy]=useState(false);const id=trip.id||rid();const[add,setAdd]=useState('');
+  const[t,setT]=useState(()=>clone2(trip));const[busy,setBusy]=useState(false);const id=trip.id||rid();
   const pick=tid=>{const tr=truckOf(tid)||{};setT(t.driverUid||t.driver?{...t,truckId:tid,phone:t.phone||tr.phone||''}:{...t,truckId:tid,driverUid:tr.driverUid||'',driver:tr.driver||'',phone:tr.phone||''})};
   const move=(i,d)=>{const a=[...t.stops];const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];setT({...t,stops:a})};
   const datePos=S.pos.filter(p=>p.deliveryDate===t.date);
-  const addStop=()=>{if(!add)return;setT({...t,stops:[...t.stops,{branchId:add,eta:'',status:'pending'}]});setAdd('')};
   const addFromPOs=()=>{const have=new Set(t.stops.map(x=>x.branchId));const nb=[...new Set(datePos.filter(p=>!p.tripId||p.tripId===id).map(p=>p.branchId))].filter(b=>!have.has(b));setT({...t,stops:[...t.stops,...nb.map(b=>({branchId:b,eta:'',status:'pending'}))]})};
   async function save(){if(!t.truckId)return toast('اختر الشاحنة','bad');setBusy(true);
     try{await W(()=>put('trips/'+id,{...t,id:undefined,updatedAt:Date.now(),createdBy:t.createdBy||S.uid}),'تم حفظ الرحلة');
@@ -1567,7 +1624,7 @@ function TripSheet({trip,isNew,onClose}){
         <input type="time" class="inp" style="width:auto" aria-label="الوقت المتوقع" value=${x.eta} onInput=${e=>setT({...t,stops:t.stops.map((y,j)=>j===i?{...y,eta:e.target.value}:y)})}/>
         <button class="btn sm" aria-label="أعلى" onClick=${()=>move(i,-1)}>↑</button><button class="btn sm" aria-label="أسفل" onClick=${()=>move(i,1)}>↓</button>
         <button class="btn sm danger" onClick=${()=>setT({...t,stops:t.stops.filter((_,j)=>j!==i)})}>✕</button></div>`)}
-      <div class="row"><select class="inp grow" style="width:auto" value=${add} onChange=${e=>setAdd(e.target.value)}><option value="">— أضف فرع —</option>${S.branches.filter(b=>b.active!==false).map(b=>html`<option value=${b.id}>${branchName(b.id)}</option>`)}</select><button class="btn" onClick=${addStop}>إضافة</button></div>
+      <${BranchPick} value="" placeholder="＋ أضف فرع لخط السير (ابحث بالرقم أو الحي)" onChange=${x=>x&&setT({...t,stops:[...t.stops,{branchId:x,eta:'',status:'pending'}]})} branches=${S.branches.filter(b=>b.active!==false&&!t.stops.some(y=>y.branchId===b.id))}/>
       ${datePos.length>0&&html`<div><button class="btn sm" onClick=${addFromPOs}>إضافة فروع طلبات الشراء لهذا اليوم (${datePos.length})</button></div>`}
     </section>
     <${Fld} label="ملاحظات"><textarea value=${t.notes} onInput=${e=>setT({...t,notes:e.target.value})}></textarea><//>
@@ -2283,7 +2340,7 @@ function POSheet({po,isNew,mgr,onClose}){
     ${st==='rejected'&&html`<div class="notice bad">الطلب مرفوض${p.decidedBy?' · '+nameOf(p.decidedBy):''}</div>`}
     <section class="sec"><div class="fgrid">
       <${Fld} label="رقم الطلب PO"><input id="po-num" dir="ltr" disabled=${!editable} value=${p.number} onInput=${e=>setP({...p,number:e.target.value})}/><//>
-      <${Fld} label="الفرع *"><select id="po-br" disabled=${!editable} value=${p.branchId} onChange=${e=>setP({...p,branchId:e.target.value})}><option value="">—</option>${brs.map(b=>html`<option value=${b.id}>${branchName(b.id)}</option>`)}</select><//>
+      <div class="fld" style="grid-column:1/-1"><span>الفرع *</span><${BranchPick} id="po-br" disabled=${!editable} value=${p.branchId} onChange=${x=>setP({...p,branchId:x})} branches=${brs} mine=${isMine}/></div>
       <${Fld} label="تاريخ الطلب"><input type="date" disabled=${!editable} value=${p.orderDate} onInput=${e=>setP({...p,orderDate:e.target.value})}/><//>
       <${Fld} label="تاريخ التوريد"><input type="date" disabled=${!editable} value=${p.deliveryDate} onInput=${e=>setP({...p,deliveryDate:e.target.value})}/><//>
       ${mgr&&html`<${Fld} label="الحالة"><select value=${st} onChange=${e=>setP({...p,status:e.target.value})}>${Object.entries(PO_ST).map(([k,v])=>html`<option value=${k}>${v[0]}</option>`)}</select><//>
@@ -2559,7 +2616,7 @@ function ChallengeSheet({chain,onClose,onWin}){
     catch(e){console.error(e);const ex=await ref.get().catch(()=>null);toast(ex&&ex.exists?'سبقك أحد، '+chain+' مقفل · '+reopenTxt():errMsg(e),'bad');if(ex&&ex.exists)onClose()}setBusy(false)};
   return html`<${Sheet} title=${'تحدي أسعار '+chain} sub="صوّر رف البيض بأسعاره، واكتب أسعار المنافسين" onClose=${onClose}
     footer=${html`<button class="btn yolk grow" disabled=${busy} onClick=${submit}>${busy?'جاري الإرسال…':'🔒 أرسل واقفل البراند'}</button>`}>
-    <section class="sec"><${Fld} label="الفرع *"><select value=${f.branchId} onChange=${e=>setF({...f,branchId:e.target.value})}><option value="">— اختر الفرع —</option>${brs.map(b=>html`<option value=${b.id}>${branchName(b.id)}</option>`)}</select><//></section>
+    <section class="sec"><div class="fld"><span>الفرع *</span><${BranchPick} value=${f.branchId} onChange=${x=>setF({...f,branchId:x})} branches=${brs} mine=${isMine}/></div></section>
     <section class="sec"><h3><span class="num">1</span>صورة رف البيض بالأسعار *</h3><${Photos} ids=${f.photos} label="أسعار البيض" onChange=${ids=>setF({...f,photos:ids})}/></section>
     <section class="sec"><h3><span class="num">2</span>أسعار المنافسين في ${chain}</h3>
       <datalist id="ch-comp">${compList.map(x=>html`<option value=${x}/>`)}</datalist>
@@ -2783,7 +2840,7 @@ function CountUp({k}){
 /* ---------------- auto update ----------------
    APP_VERSION goes up with every publish. The manager's page records the newest version in
    settings/app; every open phone listens to that doc live and reloads itself onto the new copy. */
-const APP_VERSION=23;
+const APP_VERSION=24;
 const newerVersion=()=>S.appInfo&&+S.appInfo.version>APP_VERSION?+S.appInfo.version:0;
 function hardReload(){location.reload()}
 function UpdateWatch(){
