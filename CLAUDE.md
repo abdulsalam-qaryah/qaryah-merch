@@ -19,6 +19,8 @@ Full history, decisions, and the open to-do list are in `docs/سجل_المشر�
 - `supabase/upgrade_v16.sql`: 3 + 4 + 5 combined in one run (for a database that only has 1 and 2). Idempotent.
 - `supabase/upgrade_all.sql`: 3 + 4 + 5 + 6 + 7 combined (latest RLS in one run, for a database that only has 1 and 2). Idempotent. Prefer this over the numbered files.
 - `supabase/functions/shelf-ai/index.ts`: Deno Edge Function. Calls Claude through `@anthropic-ai/sdk` (`claude-opus-5-5`, `fallbacks: "default"`); the key lives in Supabase secret `ANTHROPIC_API_KEY`.
+- `tools/export_all.py`: full Supabase export for handover (docs table as JSON/CSV, admins, auth users without passwords, all photos, manifest with SHA-256, zip). Stdlib only; reads `SUPABASE_URL` and `SUPABASE_SECRET_KEY` from env.
+- `docs/تسليم_IT.md`: IT handover document (inventory, ownership transfer, export, security notes, sign-off checklist).
 - `data/`: original branches Excel, the organized archive workbook, and `seed/` JSON (the records as loaded).
 - `manifest.webmanifest`, `sw.js`, `icons/`: PWA install with the Al Qaryah logo.
 
