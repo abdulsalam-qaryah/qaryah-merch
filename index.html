@@ -699,11 +699,22 @@ const S={ready:false,noDb:false,db:null,user:null,assets:null,downloads:null,uid
   loaded:{},unsubs:{},from:addDays(today(),-31),rangeKey:null,slow:false,toast:null,lightbox:null,errors:[]};
 const subs=new Set();const bump=()=>subs.forEach(f=>f());
 function useS(){const[,set]=useState(0);useEffect(()=>{const f=()=>set(x=>x+1);subs.add(f);f();return()=>subs.delete(f)},[]);return S}
+/* a supervisor sees only the coordinators assigned under them (roles.supervisorUid):
+   their reports, follow-ups, reviews, notifications, and POs/trips they made, drive, or that are on their branches */
+const supTeam=()=>S.roles.filter(r=>r.approved&&(r.role||'merch')==='merch'&&r.supervisorUid===S.uid).map(r=>r.id);
+const isSup=()=>!S.canEdit&&myRole()==='supervisor';
+let _sT=new Set(),_sB=new Set();
+const SUP_SCOPE={reports:x=>_sT.has(x.uid),followups:x=>_sT.has(x.uid),reviews:x=>_sT.has(x.uid),
+  pos:x=>_sT.has(x.createdBy)||_sB.has(x.branchId),trips:x=>_sT.has(x.driverUid)||(x.stops||[]).some(y=>_sB.has(y.branchId)),
+  notifs:x=>x.to===S.uid||_sT.has(x.to)};
+function applyScope(){const sup=isSup();if(sup){_sT=new Set(supTeam());_sB=new Set(S.branches.filter(b=>_sT.has(b.merchUid)).map(b=>b.id))}
+  for(const k in SUP_SCOPE){const a=S['_all_'+k];if(a!==undefined)S[k]=sup?a.filter(SUP_SCOPE[k]):a}}
 function resub(key,ref,isDoc){
   if(S.unsubs[key])S.unsubs[key]();
   S.unsubs[key]=ref.onSnapshot(snap=>{
-    S[key]=isDoc?(snap.exists?{id:snap.id,...snap.data()}:null):snap.docs.map(d=>({id:d.id,...d.data()}));
-    S.loaded[key]=true;bump();
+    const v=isDoc?(snap.exists?{id:snap.id,...snap.data()}:null):snap.docs.map(d=>({id:d.id,...d.data()}));
+    if(SUP_SCOPE[key])S['_all_'+key]=v;else S[key]=v;
+    applyScope();S.loaded[key]=true;bump();
   },e=>{S.errors.push(key+': '+(e&&e.code));S.loaded[key]=true;bump()});
 }
 const L=k=>(S.settings&&Array.isArray(S.settings[k])&&S.settings[k].length)?S.settings[k]:DEF[k];
@@ -726,9 +737,9 @@ const isMine=b=>!!S.demo||b.merchUid===S.uid;
 const openBr=()=>!(S.access&&S.access.openBranches===false);
 const canPick=b=>isMine(b)||openBr();
 function myRole(){if(S.canEdit)return 'manager';const r=roleOf(S.uid);return r.approved?(r.role||'merch'):null}
-function scopeBranches(){ // supervisor sees own regions, everyone else sees all
+function scopeBranches(){ // supervisor: branches of their coordinators (assigned or visited); coordinator: own (or all in launch mode); manager: all
   const role=viewRole();
-  if(role==='supervisor'){const mine=S.regions.filter(r=>r.supervisorUid===S.uid).map(r=>r.id);const reps=new Set(S.roles.filter(r=>r.supervisorUid===S.uid).map(r=>r.id));if(mine.length||reps.size)return S.branches.filter(b=>mine.includes(b.regionId)||reps.has(b.merchUid))}
+  if(role==='supervisor'){const tm=new Set(supTeam());const vis=new Set(S.reports.flatMap(r=>(r.visits||[]).map(v=>v.branchId)));return S.branches.filter(b=>tm.has(b.merchUid)||vis.has(b.id))}
   if(role==='merch')return openBr()?S.branches:S.branches.filter(isMine);
   return S.branches;
 }
@@ -964,8 +975,7 @@ const phoneOf=uid=>(S.profiles.find(p=>p.id===uid)||{}).phone||'';
 function teamScope(){
   const reps=S.roles.filter(r=>r.approved&&(r.role||'merch')==='merch').map(r=>r.id);
   if(viewRole()!=='supervisor')return reps;
-  const br=new Set(scopeBranches().map(b=>b.merchUid));
-  return reps.filter(u=>roleOf(u).supervisorUid===S.uid||br.has(u));
+  return supTeam();
 }
 function CopyBtn({text}){
   const[d,setD]=useState(false);
@@ -1361,7 +1371,7 @@ function Dash(){
   const br=scopeBranches().filter(b=>b.active!==false&&(!reg||b.regionId===reg));const brIds=new Set(br.map(b=>b.id));
   const reps=s.reports.filter(r=>r.date===date&&!r.demo);
   const visits=reps.flatMap(r=>r.visits.filter(v=>brIds.has(v.branchId)).map(v=>({v,r})));
-  const planned=br.filter(b=>b.merchUid&&(b.visitDays||[]).includes(wd));const done=new Set(visits.map(x=>x.v.branchId));
+  const tmS=new Set(teamScope());const planned=br.filter(b=>b.merchUid&&tmS.has(b.merchUid)&&(b.visitDays||[]).includes(wd));const done=new Set(visits.map(x=>x.v.branchId));
   const missed=planned.filter(b=>!done.has(b.id));
   const team=teamScope().filter(u=>!reg||br.some(b=>b.merchUid===u));const al=buildAlerts(date).filter(x=>!reg||!x.b||brIds.has(x.b));const[bs,setBs]=useState(null);
   const issues=visits.filter(x=>(x.v.issues||[]).length);
@@ -1431,7 +1441,7 @@ function Dash(){
 /* ---------------- manager: visits browser ---------------- */
 function useRangeFilters(){const[f,setF]=useState({from:addDays(today(),-6),to:today(),merch:'',region:'',branch:'',only:''});useEffect(()=>widenRange(f.from),[f.from]);return[f,setF]}
 function RangeFilters({f,setF,extra}){
-  const merchs=S.roles.filter(r=>r.approved).map(r=>r.id);
+  const merchs=isSup()?teamScope():S.roles.filter(r=>r.approved).map(r=>r.id);
   return html`<div class="filters card">
     <${Fld} label="من"><input type="date" value=${f.from} onInput=${e=>e.target.value&&setF({...f,from:e.target.value})}/><//>
     <${Fld} label="إلى"><input type="date" value=${f.to} onInput=${e=>e.target.value&&setF({...f,to:e.target.value})}/><//>
@@ -1679,17 +1689,23 @@ function BulkSheet({rows,people,onClose}){
 function Team(){
   const s=useS();const[e,setE]=useState(null);const[q,setQ]=useState('');const[fl,setFl]=useState('');
   const st=p=>{const r=roleOf(p.id);return p.id===S.uid&&S.canEdit?'me':r.approved?'ok':r.disabledAt?'off':'wait'};
-  const rows=[...s.profiles].filter(p=>(!q||(p.name||'').includes(q)||(p.phone||'').includes(q)||codeOf(p.id).toUpperCase().includes(q.toUpperCase()))&&(!fl||st(p)===fl||(fl==='sup'&&roleOf(p.id).role==='supervisor')))
+  const sup=!S.canEdit;const tm=sup?new Set(teamScope()):null;
+  const rows=[...s.profiles].filter(p=>(!sup||tm.has(p.id))&&(!q||(p.name||'').includes(q)||(p.phone||'').includes(q)||codeOf(p.id).toUpperCase().includes(q.toUpperCase()))&&(!fl||st(p)===fl||(fl==='sup'&&roleOf(p.id).role==='supervisor')))
     .sort((a,b)=>({wait:0,ok:1,me:2,off:3}[st(a)]-{wait:0,ok:1,me:2,off:3}[st(b)])||(a.name||'').localeCompare(b.name||''));
   const saveRole=(uid,patch,msg)=>{const r={...roleOf(uid)};delete r.id;return W(()=>put('roles/'+uid,{role:'merch',approved:false,...r,...patch,updatedAt:Date.now(),by:S.uid}),msg||'تم التحديث')};
   const pending=s.profiles.filter(p=>st(p)==='wait').length;const td=today();
+  if(sup)return html`<div class="row between"><h1>فريقي <span class="sub">${rows.length} منسق</span></h1></div>
+    <div class="notice info">هذي بطاقات المنسقين المعيّنين تحتك. الاعتماد وتعديل البيانات والإيقاف من المدير.</div>
+    ${rows.length?html`<div class="tgrid">${rows.map(p=>TeamCard(p))}</div>`:html`<div class="card"><${Empty} t="ما فيه منسقين معيّنين تحتك للحين. المدير يحددهم من «الفريق» ← تعديل البيانات ← المشرف."/></div>`}`;
   return html`<div class="row between"><h1>الفريق والحسابات</h1></div>
     ${window.APP_STANDALONE?html`<div class="notice info">أرسل رابط التطبيق للمنسق. يضغط «حساب جديد» ويختار اسم مستخدم وكلمة مرور، وبعدها يظهر هنا وتعتمده وتحدد مشرفه وفروعه.</div>`:html`<div class="notice info">كل موظف يفتح رابط الصفحة بحسابه ويسجّل بياناته، وبعدها يظهر هنا وتعتمده وتحدد مشرفه وموقعه. شارك الصفحة مع المنسقين والمشرفين بصلاحية <b>Contributor</b>، ومع المدراء بصلاحية <b>Editor</b>.</div>`}
     ${S.canEdit&&s.profiles.some(p=>st(p)==='wait')&&html`<div class="card attn"><h2>تسجيلات جديدة <span class="sub">تطلع هنا تلقائياً أول ما يسجّل الموظف. حدد كوده ودوره واعتمده</span></h2>
       <div class="tgrid">${s.profiles.filter(p=>st(p)==='wait').sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(p=>html`<${RegCard} p=${p} saveRole=${saveRole}/>`)}</div></div>`}
     <div class="filters card"><${Fld} label="بحث بالاسم أو الكود أو الجوال"><input value=${q} onInput=${x=>setQ(x.target.value)}/><//>
       <${Fld} label="عرض"><select value=${fl} onChange=${x=>setFl(x.target.value)}><option value="">الكل</option><option value="wait">بانتظار الاعتماد (${pending})</option><option value="ok">المعتمدين</option><option value="sup">المشرفين</option><option value="off">الموقوفين</option></select><//></div>
-    ${rows.length?html`<div class="tgrid">${rows.map(p=>{const r=roleOf(p.id);const k=st(p);const sp=supOf(p.id);const nb=s.branches.filter(b=>b.merchUid===p.id).length;const rep=s.reports.find(x=>x.uid===p.id&&x.date===td&&!x.demo);
+    ${rows.length?html`<div class="tgrid">${rows.map(p=>TeamCard(p))}</div>`:html`<div class="card"><${Empty} t="ما سجّل أحد بعد. شارك رابط الصفحة مع فريقك."/></div>`}
+    ${e&&html`<${TeamSheet} e=${e} setE=${setE} saveRole=${saveRole}/>`}<${NoteQuick}/>`;
+  function TeamCard(p){{const r=roleOf(p.id);const k=st(p);const sp=supOf(p.id);const nb=s.branches.filter(b=>b.merchUid===p.id).length;const rep=s.reports.find(x=>x.uid===p.id&&x.date===td&&!x.demo);
       return html`<div class=${'card tcard'+(k==='wait'?' wait':'')}>
         <div class="row between" style="align-items:flex-start"><div style="min-width:0"><h3>${p.name}${p.id===S.uid?html` <span class="pill t-info">أنت</span>`:''}</h3><div class="small muted">${k!=='me'&&html`<${CodeTag} uid=${p.id}/> `}${k==='me'?ROLE.manager:ROLE[r.role||'merch']}${p.empNo?' · رقم وظيفي '+p.empNo:''}</div></div>
           ${k==='wait'?html`<${Pill} st=${['بانتظار الاعتماد','warn']}/>`:k==='off'?html`<${Pill} st=${['موقوف','muted']}/>`:k==='ok'?(rep?html`<${Pill} st=${['اليوم '+rep.visits.length+' زيارات','ok']}/>`:html`<${Pill} st=${['معتمد','ok']}/>`):null}</div>
@@ -1699,11 +1715,10 @@ function Team(){
           ${S.canEdit&&k!=='me'&&(()=>{const n=s.empnotes.filter(x=>x.uid===p.id).length;return n?html`<dt>ملاحظات</dt><dd>${n} ملاحظة</dd>`:null})()}
           <dt>الموقع</dt><dd>${r.area||p.city||'—'}${r.mapUrl?html` · <a href=${r.mapUrl} target="_blank" rel="noopener">الخريطة</a>`:''}</dd>
           ${k!=='me'&&html`<dt>الفروع</dt><dd>${nb}${r.repName?html` <span class="small muted">(${r.repName} في الملف)</span>`:''}</dd>`}</dl>
-        ${k!=='me'&&html`<div class="row">${k==='wait'||k==='off'?html`<button class="btn sm pri" onClick=${()=>saveRole(p.id,{approved:true,disabledAt:null},'تم اعتماد '+p.name)}>اعتماد</button>`:''}<button class="btn sm" onClick=${()=>setE({uid:p.id,code:r.code||'',repName:r.repName||'',name:p.name||'',phone:p.phone||'',role:r.role||'merch',supervisorUid:r.supervisorUid||'',supName:r.supName||'',supPhone:r.supPhone||'',area:r.area||'',mapUrl:r.mapUrl||'',notes:r.notes||'',approved:!!r.approved,shift:r.shift&&r.shift.shiftStart?{...HR(),...r.shift}:null})}>تعديل البيانات</button>
+        ${k!=='me'&&!sup&&html`<div class="row">${k==='wait'||k==='off'?html`<button class="btn sm pri" onClick=${()=>saveRole(p.id,{approved:true,disabledAt:null},'تم اعتماد '+p.name)}>اعتماد</button>`:''}<button class="btn sm" onClick=${()=>setE({uid:p.id,code:r.code||'',repName:r.repName||'',name:p.name||'',phone:p.phone||'',role:r.role||'merch',supervisorUid:r.supervisorUid||'',supName:r.supName||'',supPhone:r.supPhone||'',area:r.area||'',mapUrl:r.mapUrl||'',notes:r.notes||'',approved:!!r.approved,shift:r.shift&&r.shift.shiftStart?{...HR(),...r.shift}:null})}>تعديل البيانات</button>
           ${S.canEdit&&html`<button class="btn sm ghost" onClick=${()=>{S.noteFor=p.id;bump()}}>📝 ملاحظة</button>`}
           ${k==='ok'&&html`<${Confirm} cls="ghost sm" label="إيقاف" ask="إيقاف الحساب؟" onYes=${()=>saveRole(p.id,{approved:false,disabledAt:Date.now()},'تم إيقاف الحساب')}/>`}</div>`}
-      </div>`})}</div>`:html`<div class="card"><${Empty} t="ما سجّل أحد بعد. شارك رابط الصفحة مع فريقك."/></div>`}
-    ${e&&html`<${TeamSheet} e=${e} setE=${setE} saveRole=${saveRole}/>`}<${NoteQuick}/>`;
+      </div>`}}
 }
 function TeamSheet({e,setE,saveRole}){
   const sups=S.profiles.filter(p=>p.id!==e.uid&&(p.id===S.uid||roleOf(p.id).role==='supervisor'&&roleOf(p.id).approved));
@@ -2423,7 +2438,7 @@ function CeoSheet({onClose}){
 
 /* ---------- manager: quick follow-up ---------- */
 function Follow(){
-  const s=useS();const d=today();const wd=weekday(d);const h=HR();const[open,setOpen]=useState(null);const[po,setPo]=useState(null);
+  const s=useS();if(isSup()&&!teamScope().length)return html`<h1>المتابعة السريعة</h1><div class="card"><${Empty} t="ما فيه منسقين معيّنين تحتك للحين. المدير يحددهم من «الفريق» ← تعديل البيانات ← المشرف، وبعدها تشوف كل شيء عنهم هنا."/></div>`;const d=today();const wd=weekday(d);const h=HR();const[open,setOpen]=useState(null);const[po,setPo]=useState(null);
   const team=teamScope();const br=scopeBranches().filter(b=>b.active!==false&&!b.demo);const ids=new Set(br.map(b=>b.id));
   const reps=s.reports.filter(r=>r.date===d&&!r.demo);
   const pendReg=S.canEdit?s.profiles.filter(p=>p.id!==s.uid&&!roleOf(p.id).approved&&!roleOf(p.id).disabledAt):[];
@@ -2668,7 +2683,7 @@ function Rules(){
 /* ---------------- shell ---------------- */
 const TABS={
   merch:[['today','تقرير اليوم',Today],['challenge','تحدي الأسعار',Challenge],['history','سجلي',History],['pos','طلبات الشراء',POs],['trips','الشاحنات',Trips],['rules','المتطلبات والحوافز',Rules],['account','حسابي',Account]],
-  supervisor:[['follow','المتابعة السريعة',Follow],['dash','لوحة المتابعة',Dash],['hr','الحضور والحوافز',Hr],['perf','أداء الفريق',Perf],['reports','الزيارات',Reports],['issues','المتابعة',Issues],['prices','أسعار المنافسين',Prices],['challenge','تحدي الأسعار',Challenge],['pos','طلبات الشراء',POs],['trips','الشاحنات',Trips],['today','زيارتي',Today],['account','حسابي',Account]],
+  supervisor:[['follow','المتابعة السريعة',Follow],['dash','لوحة المتابعة',Dash],['hr','الحضور والحوافز',Hr],['perf','أداء الفريق',Perf],['reports','الزيارات',Reports],['issues','المتابعة',Issues],['prices','أسعار المنافسين',Prices],['challenge','تحدي الأسعار',Challenge],['pos','طلبات الشراء',POs],['trips','الشاحنات',Trips],['team','فريقي',Team],['today','زيارتي',Today],['account','حسابي',Account]],
   manager:[['follow','المتابعة السريعة',Follow],['dash','لوحة المتابعة',Dash],['hr','الحضور والحوافز',Hr],['perf','أداء الفريق',Perf],['reports','الزيارات',Reports],['issues','المتابعة',Issues],['prices','أسعار المنافسين',Prices],['challenge','تحدي الأسعار',Challenge],['pos','طلبات الشراء',POs],['trips','الشاحنات والرحلات',Trips],['branches','المناطق والفروع',Branches],['team','الفريق',Team],['config','الإعدادات',Config],['account','حسابي',Account]]
 };
 function App(){
@@ -2768,7 +2783,7 @@ function CountUp({k}){
 /* ---------------- auto update ----------------
    APP_VERSION goes up with every publish. The manager's page records the newest version in
    settings/app; every open phone listens to that doc live and reloads itself onto the new copy. */
-const APP_VERSION=22;
+const APP_VERSION=23;
 const newerVersion=()=>S.appInfo&&+S.appInfo.version>APP_VERSION?+S.appInfo.version:0;
 function hardReload(){location.reload()}
 function UpdateWatch(){
