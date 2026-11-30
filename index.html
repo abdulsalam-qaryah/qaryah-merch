@@ -1506,7 +1506,7 @@ function Trips(){
   const[date,setDate]=useState(today());const[open,setOpen]=useState(null);const[trucks,setTrucks]=useState(false);
   useEffect(()=>widenRange(date),[date]);
   const mine=new Set(s.branches.filter(isMine).map(b=>b.id));
-  const rows=s.trips.filter(t=>t.date===date&&(mgr||(t.stops||[]).some(x=>mine.has(x.branchId))));
+  const rows=s.trips.filter(t=>t.date===date&&(mgr||t.driverUid===S.uid||(t.stops||[]).some(x=>mine.has(x.branchId))));
   const setStop=(t,i,status)=>W(()=>S.db.doc('trips/'+t.id).update(clean({stops:t.stops.map((x,j)=>j===i?{...x,status,at:Date.now(),by:S.uid}:x),updatedAt:Date.now()})),'تم تحديث الوقفة');
   return html`<div class="row between"><div><h1>الشاحنات والرحلات</h1><div class="muted small">${DAYS[weekday(date)]} ${date}</div></div>
     <div class="row"><input type="date" class="inp" style="width:auto" value=${date} onInput=${e=>e.target.value&&setDate(e.target.value)}/>
@@ -1515,7 +1515,7 @@ function Trips(){
     ${rows.length?html`<div class="grid2">${rows.map(t=>{const tr=truckOf(t.truckId)||{};const n=(t.stops||[]).length;const d=(t.stops||[]).filter(x=>x.status==='unloaded').length;return html`<div class="card">
       <div class="row between"><div><h2>${tr.plate||'شاحنة'} <span class="sub">${tr.type||''}</span></h2><div class="muted small">${t.driver||tr.driver||'—'} ${t.phone||tr.phone?html`· <span dir="ltr">${t.phone||tr.phone}</span>`:''}${t.depart?' · انطلاق '+t.depart:''}</div></div><${Pill} st=${TRIP_ST[t.status||'planned']}/></div>
       <div class="row"><div class="grow"><${Bar} v=${d} max=${n} yolk/></div><span class="small">${d}/${n} فروع</span></div>
-      <div class="timeline">${(t.stops||[]).map((x,i)=>{const st=x.status||'pending';const pos=S.pos.filter(p=>p.tripId===t.id&&p.branchId===x.branchId);const can=mgr||mine.has(x.branchId);return html`<div class=${'stop '+st}><span class="dotn">${i+1}</span>
+      <div class="timeline">${(t.stops||[]).map((x,i)=>{const st=x.status||'pending';const pos=S.pos.filter(p=>p.tripId===t.id&&p.branchId===x.branchId);const can=mgr||t.driverUid===S.uid||mine.has(x.branchId);return html`<div class=${'stop '+st}><span class="dotn">${i+1}</span>
         <div class="grow"><div class="row between"><b>${branchName(x.branchId)}</b><${Pill} st=${STOP_ST[st]}/></div>
         <div class="muted small">${x.eta?'متوقع '+x.eta:''}${pos.length?' · '+pos.map(p=>p.number||'PO').join('، ')+' ('+num(pos.reduce((a,p)=>a+sum(p.items),0))+' كرتون)':''}${x.at?' · '+fmtTs(x.at)+' '+nameOf(x.by):''}</div>
         ${can&&t.status!=='done'&&html`<div class="row" style="gap:6px;margin-top:4px">${st!=='arrived'&&st!=='unloaded'&&html`<button class="btn sm" onClick=${()=>setStop(t,i,'arrived')}>وصلت الفرع</button>`}${st!=='unloaded'&&html`<button class="btn sm" onClick=${()=>setStop(t,i,'unloaded')}>تم التنزيل</button>`}${mgr&&st!=='skipped'&&html`<button class="btn sm ghost" onClick=${()=>setStop(t,i,'skipped')}>لم يتم</button>`}</div>`}</div></div>`})}</div>
@@ -1527,7 +1527,7 @@ function Trips(){
 }
 function TripSheet({trip,isNew,onClose}){
   const[t,setT]=useState(()=>clone2(trip));const[busy,setBusy]=useState(false);const id=trip.id||rid();const[add,setAdd]=useState('');
-  const pick=tid=>{const tr=truckOf(tid)||{};setT({...t,truckId:tid,driver:t.driver||tr.driver||'',phone:t.phone||tr.phone||''})};
+  const pick=tid=>{const tr=truckOf(tid)||{};setT(t.driverUid||t.driver?{...t,truckId:tid,phone:t.phone||tr.phone||''}:{...t,truckId:tid,driverUid:tr.driverUid||'',driver:tr.driver||'',phone:tr.phone||''})};
   const move=(i,d)=>{const a=[...t.stops];const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];setT({...t,stops:a})};
   const datePos=S.pos.filter(p=>p.deliveryDate===t.date);
   const addStop=()=>{if(!add)return;setT({...t,stops:[...t.stops,{branchId:add,eta:'',status:'pending'}]});setAdd('')};
@@ -1547,7 +1547,7 @@ function TripSheet({trip,isNew,onClose}){
     <section class="sec"><div class="fgrid">
       <${Fld} label="التاريخ"><input type="date" value=${t.date} onInput=${e=>setT({...t,date:e.target.value})}/><//>
       <${Fld} label="الشاحنة *"><select id="tr-truck" value=${t.truckId} onChange=${e=>pick(e.target.value)}><option value="">—</option>${S.trucks.filter(x=>x.active!==false).map(x=>html`<option value=${x.id}>${x.plate} ${x.type?'· '+x.type:''}</option>`)}</select><//>
-      <${Fld} label="السائق"><input value=${t.driver} onInput=${e=>setT({...t,driver:e.target.value})}/><//>
+      <${DriverPick} o=${t} set=${setT}/>
       <${Fld} label="جوال السائق"><input dir="ltr" inputmode="tel" value=${t.phone} onInput=${e=>setT({...t,phone:e.target.value})}/><//>
       <${Fld} label="وقت الانطلاق"><input type="time" value=${t.depart} onInput=${e=>setT({...t,depart:e.target.value})}/><//>
       <${Fld} label="الحالة"><select value=${t.status} onChange=${e=>setT({...t,status:e.target.value})}>${Object.entries(TRIP_ST).map(([k,v])=>html`<option value=${k}>${v[0]}</option>`)}</select><//>
@@ -1563,6 +1563,14 @@ function TripSheet({trip,isNew,onClose}){
     <${Fld} label="ملاحظات"><textarea value=${t.notes} onInput=${e=>setT({...t,notes:e.target.value})}></textarea><//>
   <//>`;
 }
+/* truck/trip driver = an approved coordinator (driverUid), name and phone filled from their profile */
+const coordinators=()=>S.roles.filter(r=>r.approved&&(r.role||'merch')==='merch').map(r=>r.id).sort((a,b)=>nameOf(a).localeCompare(nameOf(b),'ar'));
+const driverPatch=(uid,o)=>uid?{driverUid:uid,driver:nameOf(uid),phone:phoneOf(uid)||o.phone||''}:{driverUid:'',driver:'',phone:o.phone||''};
+function DriverPick({o,set}){const list=coordinators();const old=!o.driverUid&&o.driver;
+  return html`<${Fld} label="السائق (المنسق)"><select value=${o.driverUid||(old?'__old':'')} onChange=${e=>e.target.value!=='__old'&&set({...o,...driverPatch(e.target.value,o)})}>
+    <option value="">— اختر المنسق —</option>${old&&html`<option value="__old" disabled>${o.driver} (مكتوب سابقاً)</option>`}
+    ${list.map(u=>html`<option value=${u}>${nameOf(u)}${codeOf(u)?' · '+codeOf(u):''}</option>`)}</select>
+    ${!list.length&&html`<span class="small muted">ما فيه منسقين معتمدين للحين. اعتمدهم من «الفريق».</span>`}<//>`}
 function TrucksSheet({onClose}){
   const s=useS();const[e,setE]=useState(null);
   const save=()=>W(()=>put('trucks/'+(e.id||rid()),{...e,id:undefined}),'تم حفظ الشاحنة').then(()=>setE(null));
@@ -1571,7 +1579,7 @@ function TrucksSheet({onClose}){
       <${Fld} label="رقم اللوحة *"><input id="tk-plate" value=${e.plate} onInput=${x=>setE({...e,plate:x.target.value})}/><//>
       <${Fld} label="النوع"><input value=${e.type} placeholder="مبردة 5 طن" onInput=${x=>setE({...e,type:x.target.value})}/><//>
       <${Fld} label="السعة (كرتون)"><input type="number" value=${e.capacity} onInput=${x=>setE({...e,capacity:x.target.value})}/><//>
-      <${Fld} label="السائق"><input value=${e.driver} onInput=${x=>setE({...e,driver:x.target.value})}/><//>
+      <${DriverPick} o=${e} set=${setE}/>
       <${Fld} label="جوال السائق"><input dir="ltr" value=${e.phone} onInput=${x=>setE({...e,phone:x.target.value})}/><//>
       <${Fld} label="الحالة"><select value=${e.active===false?'0':'1'} onChange=${x=>setE({...e,active:x.target.value==='1'})}><option value="1">في الخدمة</option><option value="0">متوقفة</option></select><//>
     </div><div class="row"><button class="btn pri" disabled=${!e.plate} onClick=${save}>حفظ</button><button class="btn" onClick=${()=>setE(null)}>إلغاء</button>${e.id&&html`<${Confirm} label="حذف" onYes=${()=>W(()=>S.db.doc('trucks/'+e.id).delete(),'تم الحذف').then(()=>setE(null))}/>`}</div></section>`
@@ -2760,7 +2768,7 @@ function CountUp({k}){
 /* ---------------- auto update ----------------
    APP_VERSION goes up with every publish. The manager's page records the newest version in
    settings/app; every open phone listens to that doc live and reloads itself onto the new copy. */
-const APP_VERSION=21;
+const APP_VERSION=22;
 const newerVersion=()=>S.appInfo&&+S.appInfo.version>APP_VERSION?+S.appInfo.version:0;
 function hardReload(){location.reload()}
 function UpdateWatch(){
