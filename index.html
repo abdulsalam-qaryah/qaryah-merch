@@ -685,6 +685,18 @@ const sum=o=>Object.values(o||{}).reduce((a,b)=>a+(+b||0),0);
 const clean=o=>JSON.parse(JSON.stringify(o));
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+/* shelf prices: a price above PRICE_MAX is a typing slip (1699 instead of 16.99); robustP also drops readings far from the median */
+const PRICE_MAX=100;
+const robustP=a=>{a=a.map(Number).filter(x=>x>0);const m=median(a.filter(x=>x<=PRICE_MAX));const good=x=>m!=null&&x<=PRICE_MAX&&x>=m/2&&x<=m*2;const ok=a.filter(good);return{v:median(ok),ok,out:a.filter(x=>!good(x)),n:a.length}};
+const isUs=b=>/qar[iy]?ah|قري[ةه]/i.test(String(b||''));
+/* our price to compare with a price-challenge reading: our own row in the same photo, else visits to the same branch, else the same chain */
+function ourForPw(x,pid,visits){
+  const self=(x.rows||[]).find(r=>isUs(r.brand)&&r.vs===pid&&+r.price>0&&+r.price<=PRICE_MAX);if(self)return{v:+self.price,src:'من نفس القراءة',self:true};
+  const pick=fn=>robustP(visits.filter(fn).map(v=>(v.prices||{})[pid]));
+  let r=pick(v=>v.branchId===x.branchId);if(r.v!=null)return{...r,src:'زيارات نفس الفرع'};
+  r=pick(v=>(branchOf(v.branchId)||{}).chain===x.chain);if(r.v!=null)return{...r,src:'زيارات نفس البراند'};
+  return null}
 
 /* ---------------- defaults (editable from الإعدادات) ---------------- */
 const DEF={
@@ -951,7 +963,7 @@ function applyAI(v,a){
   n.shelf=n.shelf||{};n.prices=n.prices||{};n.oos=n.oos||[];n.face=n.face||{};
   for(const p of a.products||[]){if(!ids.has(p.id))continue;
     if(p.cartons!=null&&empty(n.shelf[p.id])){n.shelf[p.id]=+p.cartons;c++}
-    if(p.price!=null&&+p.price>0&&empty(n.prices[p.id])){n.prices[p.id]=+p.price;c++}
+    if(p.price!=null&&+p.price>0&&+p.price<=PRICE_MAX&&empty(n.prices[p.id])){n.prices[p.id]=+p.price;c++}
     if(p.oos&&!n.oos.includes(p.id)){n.oos.push(p.id);c++}}
   if(a.sharePct!=null&&empty(n.share)){n.share=String(Math.round(a.sharePct));c++}
   if(a.expiry&&/^\d{4}-\d\d-\d\d$/.test(a.expiry)&&empty(n.expiry)){n.expiry=a.expiry;c++}
@@ -1218,6 +1230,7 @@ function VisitEditor({visit,repKey,onSave,onDelete,onClose,pricesReq,done}){
     if(!v.branchId){focus('v-branch');return toast('اختر الفرع أولاً','bad')}
     if(pricesReq){const noPrice=prods.find(p=>!(v.oos||[]).includes(p.id)&&!(+(v.prices||{})[p.id]>0));
       if(noPrice){focus('v-price-'+noPrice.id);return toast('اكتب سعر الرف لكل المنتجات غير النافدة (مطلوب مرة وحدة باليوم)','bad')}}
+    {const big=prods.find(p=>+(v.prices||{})[p.id]>PRICE_MAX);if(big){focus('v-price-'+big.id);return toast('سعر «'+big.name+'» كبير جداً ('+(v.prices||{})[big.id]+'). تأكد من الفاصلة، مثال 16.99','bad')}}
     const comp=(v.comp||[]).map(c=>({...c,brand:(c.brand||'').trim()})).filter(c=>c.brand||c.desc||hasNum(c.price));
     const ci=comp.findIndex(c=>!c.brand);if(ci>=0){focus('v-cbrand-'+ci);return toast('اكتب اسم الشركة المنافسة في كل سطر','bad')}
     setBusy(true);try{await onSave({...v,comp,_t:Date.now()});ls.del(dk);onClose()}catch(e){}setBusy(false)}
@@ -1549,21 +1562,26 @@ function Issues(){
 function Prices(){
   const s=useS();const[f,setF]=useRangeFilters();
   const vs=filterVisits(f);const prods=products();
-  const ours={};prods.forEach(p=>{const a=vs.map(x=>+(x.v.prices||{})[p.id]).filter(x=>x>0);ours[p.id]=a});
+  const ours={};prods.forEach(p=>{ours[p.id]=robustP(vs.map(x=>(x.v.prices||{})[p.id]))});
+  const okP=(pid,x)=>x>0&&ours[pid]&&ours[pid].ok.includes(x);
+  const bad=vs.flatMap(({v,r})=>prods.filter(p=>+(v.prices||{})[p.id]>0&&!okP(p.id,+(v.prices||{})[p.id])).map(p=>({v,r,p,price:+(v.prices||{})[p.id]})));
   const g={};const raw=[];
-  vs.forEach(({v,r})=>(v.comp||[]).forEach(c=>{if(!(+c.price))return;const k=(c.brand||'—')+'|'+(c.vs||'')+'|'+(c.desc||'');(g[k]=g[k]||{brand:c.brand||'—',vs:c.vs,desc:c.desc,p:[],promo:0,branches:new Set()});g[k].p.push(+c.price);if(c.promo)g[k].promo++;g[k].branches.add(v.branchId);raw.push({c,v,r})}));
+  vs.forEach(({v,r})=>(v.comp||[]).forEach(c=>{if(!(+c.price))return;const k=(c.brand||'—')+'|'+(c.vs||'')+'|'+(c.desc||'');(g[k]=g[k]||{brand:c.brand||'—',vs:c.vs,desc:c.desc,p:[],pairs:[],promo:0,branches:new Set()});g[k].p.push(+c.price);
+    const o=c.vs?+(v.prices||{})[c.vs]:0;if(okP(c.vs,o))g[k].pairs.push([o,+c.price]);if(c.promo)g[k].promo++;g[k].branches.add(v.branchId);raw.push({c,v,r})}));
   const rows=Object.values(g).sort((a,b)=>(a.vs||'').localeCompare(b.vs||'')||avg(a.p)-avg(b.p));
   return html`<h1>أسعار المنافسين</h1>
     <${RangeFilters} f=${f} setF=${setF}/>
     <${BrandPrices} f=${f}/>
     <div class="card"><h2>متوسط سعر الرف لمنتجاتنا</h2>
-      <div class="tw"><table><thead><tr><th>المنتج</th><th class="n">المتوسط</th><th class="n">الأقل</th><th class="n">الأعلى</th><th class="n">عدد القراءات</th></tr></thead><tbody>
-      ${prods.map(p=>{const a=ours[p.id];return html`<tr><td>${p.name}</td><td class="n">${a.length?num(avg(a)):'—'}</td><td class="n">${a.length?num(Math.min(...a)):'—'}</td><td class="n">${a.length?num(Math.max(...a)):'—'}</td><td class="n">${a.length}</td></tr>`})}</tbody></table></div></div>
+      <div class="tw"><table><thead><tr><th>المنتج</th><th class="n">الوسيط</th><th class="n">الأقل</th><th class="n">الأعلى</th><th class="n">عدد القراءات</th><th class="n">مستبعد</th></tr></thead><tbody>
+      ${prods.map(p=>{const a=ours[p.id].ok;return html`<tr><td>${p.name}</td><td class="n">${a.length?num(ours[p.id].v):'—'}</td><td class="n">${a.length?num(Math.min(...a)):'—'}</td><td class="n">${a.length?num(Math.max(...a)):'—'}</td><td class="n">${a.length}</td><td class="n">${ours[p.id].out.length?html`<span style="color:var(--bad)">${ours[p.id].out.length}</span>`:'—'}</td></tr>`})}</tbody></table></div>
+      ${bad.length>0&&html`<details class="sum" open><summary><b style="color:var(--bad)">أسعار رف مدخلة غلط (${bad.length})</b> <span class="small muted">مستبعدة من الحساب، صححها من الزيارة</span></summary><div class="tw"><table><thead><tr><th>التاريخ</th><th>الفرع</th><th>الموظف</th><th>المنتج</th><th class="n">السعر المدخل</th><th class="n">الوسيط</th></tr></thead><tbody>
+        ${bad.slice(0,200).map(b=>html`<tr><td>${b.r.date}</td><td>${branchName(b.v.branchId)}</td><td><span dir="ltr">${codeOf(b.r.uid)||''}</span> ${nameOf(b.r.uid)}</td><td>${b.p.name}</td><td class="n" style="color:var(--bad)"><b>${b.price}</b></td><td class="n">${ours[b.p.id].v!=null?num(ours[b.p.id].v):'—'}</td></tr>`)}</tbody></table></div></details>`}</div>
     ${rows.length>0&&html`<div class="card"><h2>مقارنة المنافسين <span class="sub">من الزيارات (لكل فرع)</span></h2>
-      ${rows.length?html`<div class="tw"><table><thead><tr><th>المنافس</th><th>المنتج</th><th>يقابل منتجنا</th><th class="n">متوسط سعره</th><th class="n">متوسط سعرنا</th><th class="n">الفرق</th><th class="n">عليه عرض</th><th class="n">فروع</th></tr></thead><tbody>
-      ${rows.map(x=>{const a=avg(x.p);const o=x.vs&&ours[x.vs]&&ours[x.vs].length?avg(ours[x.vs]):0;const d=o?(o-a)/a*100:null;return html`<tr><td>${x.brand}</td><td>${x.desc||'—'}</td><td>${x.vs?prodName(x.vs):'—'}</td><td class="n">${num(a)}</td><td class="n">${o?num(o):'—'}</td>
+      ${rows.length?html`<div class="tw"><table><thead><tr><th>المنافس</th><th>المنتج</th><th>يقابل منتجنا</th><th class="n">متوسط سعره</th><th class="n">سعرنا (نفس الزيارات)</th><th class="n">الفرق</th><th class="n">عليه عرض</th><th class="n">فروع</th></tr></thead><tbody>
+      ${rows.map(x=>{const a=avg(x.p);const o=x.pairs.length?median(x.pairs.map(q=>q[0])):0;const d=x.pairs.length?median(x.pairs.map(q=>(q[0]-q[1])/q[1]*100)):null;return html`<tr><td>${x.brand}</td><td>${x.desc||'—'}</td><td>${x.vs?prodName(x.vs):'—'}</td><td class="n">${num(a)}</td><td class="n">${o?num(o):'—'}</td>
         <td class="n">${d===null?'—':html`<span style=${'color:var(--'+(d>5?'bad':d<-5?'ok':'muted')+')'}>${d>0?'+':''}${Math.round(d)}%</span>`}</td><td class="n">${x.promo}/${x.p.length}</td><td class="n">${x.branches.size}</td></tr>`})}</tbody></table></div>
-      <div class="muted small">الفرق موجب يعني سعرنا أغلى من المنافس.</div>`:''}</div>`}
+      <div class="muted small">الفرق موجب يعني سعرنا أغلى من المنافس. المقارنة بسعرنا في نفس الزيارة ونفس الفرع فقط.</div>`:''}</div>`}
     ${raw.length>0&&html`<details class="card sum"><summary>كل القراءات (${raw.length})</summary><div class="tw"><table><thead><tr><th>التاريخ</th><th>الفرع</th><th>المنافس</th><th>المنتج</th><th class="n">السعر</th><th class="n">العرض</th><th>الموظف</th></tr></thead><tbody>
       ${raw.slice(0,500).map(({c,v,r})=>html`<tr><td>${r.date}</td><td>${branchName(v.branchId)}</td><td>${c.brand}</td><td>${c.desc||prodName(c.vs)}</td><td class="n">${c.price}</td><td class="n">${c.promo?(c.promoPrice||'نعم'):'—'}</td><td>${nameOf(r.uid)}</td></tr>`)}</tbody></table></div></details>`}`;
 }
@@ -2416,9 +2434,8 @@ function ceoModel(from,to,reports,pos,pw,fus){
   const sc=vs.map(v=>v.ai&&v.ai.score).filter(x=>x!=null);
   const compAll=(()=>{const c=team.filter(x=>x.comp!=null);return c.length?avg(c.map(x=>x.comp)):null})();
   const it={};vs.forEach(v=>(v.issues||[]).forEach(i=>it[i]=(it[i]||0)+1));
-  const ours={};products().forEach(p=>{const a=vs.map(v=>+(v.prices||{})[p.id]).filter(x=>x>0);ours[p.id]=a.length?avg(a):null});
   const lastPw={};pw.filter(x=>!x.demo&&x.date>=from&&x.date<=to).sort((a,b)=>(a.at||0)-(b.at||0)).forEach(x=>lastPw[x.chain]=x);
-  const prices=Object.values(lastPw).flatMap(x=>(x.rows||[]).map(c=>{const o=c.vs?ours[c.vs]:null;return{chain:x.chain,date:x.date,code:codeOf(x.uid),competitor:c.brand,product:c.desc||'',vs:c.vs?prodName(c.vs):'',price:+c.price||null,promo:c.promo?(+c.promoPrice||'نعم'):'',ours:o,diff:o&&+c.price?(o-+c.price)/+c.price:null}}));
+  const prices=Object.values(lastPw).flatMap(x=>(x.rows||[]).filter(c=>!isUs(c.brand)).map(c=>{const oo=c.vs?ourForPw(x,c.vs,vs):null;const o=oo&&oo.v;return{chain:x.chain,date:x.date,code:codeOf(x.uid),competitor:c.brand,product:c.desc||'',vs:c.vs?prodName(c.vs):'',price:+c.price||null,promo:c.promo?(+c.promoPrice||'نعم'):'',ours:o,diff:o&&+c.price?(o-+c.price)/+c.price:null}}));
   const posBy=Object.entries(PO_ST).map(([k,s])=>{const a=pos.filter(p=>!p.demo&&p.deliveryDate>=from&&p.deliveryDate<=to&&(p.status||'new')===k);return[s[0],a.length,a.reduce((x,p)=>x+sum(p.items),0),a.reduce((x,p)=>x+sum(p.received),0)]}).filter(x=>x[1]);
   const openFu=vs.filter(v=>(v.issues||[]).length).length-fus.filter(f=>f.status==='closed'&&f.date>=from&&f.date<=to).length;
   return{from,to,brand:(S.settings&&S.settings.ourBrand)||'القرية',at:new Date().toLocaleString('en-GB'),
@@ -2462,7 +2479,7 @@ async function buildCeoXlsx(XL,M){
   M.team.forEach((x,i)=>{const row=body(ws,r++,[x.code||'—',x.name,x.branches,x.visits,x.comp==null?null:x.comp/100,x.sent,x.score==null?null:Math.round(x.score),x.issues,x.oos,x.pts],[null,null,'#,##0','#,##0','0%','#,##0','0','#,##0','#,##0','#,##0'],i%2);row.getCell(1).alignment={horizontal:'center'};if(x.comp!=null)tone(row.getCell(5),x.comp/100)});
   // 4. competitor prices by brand
   ws=sheet('أسعار المنافسين',[18,12,10,20,20,18,12,12,12,12]);r=title(ws,'أسعار المنافسين حسب البراند (آخر قراءة في الفترة)',sub,10);
-  head(ws,r++,['البراند','التاريخ','الكود','المنافس','المنتج','يقابل منتجنا','سعر المنافس','عرض','متوسط سعرنا','الفرق']);
+  head(ws,r++,['البراند','التاريخ','الكود','المنافس','المنتج','يقابل منتجنا','سعر المنافس','عرض','سعرنا','الفرق']);
   (M.prices.length?M.prices:[{chain:'لا توجد قراءات أسعار في هذه الفترة'}]).forEach((x,i)=>{const row=body(ws,r++,[x.chain,x.date,x.code,x.competitor,x.product,x.vs,x.price,x.promo,x.ours,x.diff],[null,null,null,null,null,null,'0.00',null,'0.00','+0%;-0%;0%'],i%2);
     if(typeof x.diff==='number')row.getCell(10).font={...font,bold:true,color:{argb:x.diff>.05?'FFC8401E':x.diff<-.05?'FF2F7D4A':'FF6E5A55'}}});
   ws.getCell(r+1,1).value='الفرق موجب يعني سعرنا أغلى من المنافس.';ws.getCell(r+1,1).font={...font,size:9,italic:true,color:{argb:'FF6E5A55'}};
@@ -2647,17 +2664,17 @@ function ChWatch(){ // reps: toast when a brand gets locked by someone else
 /* manager: competitor prices per brand */
 function BrandPrices({f}){
   const s=useS();const rows=s.pricewatch.filter(x=>!x.demo&&x.date>=f.from&&x.date<=f.to).sort((a,b)=>(b.at||0)-(a.at||0));
-  const vs=filterVisits(f);const ours={};products().forEach(p=>{const a=vs.map(x=>+(x.v.prices||{})[p.id]).filter(x=>x>0);ours[p.id]=a.length?avg(a):null});
+  const vv=filterVisits(f).map(y=>y.v);
   const g={};rows.forEach(x=>(g[x.chain]=g[x.chain]||[]).push(x));
   return html`<div class="card"><h2>أسعار المنافسين حسب البراند <span class="sub">من تحدي الأسعار · ${rows.length} قراءة</span></h2>
     ${Object.keys(g).length?html`<div class="stack">${Object.entries(g).map(([c,list])=>{const x=list[0];return html`<details class="bp" open=${Object.keys(g).length<=3}><summary><b>${c}</b> <span class="small muted">آخر قراءة ${fmtDate(x.date)} ${x.hm||''} · <span dir="ltr">${codeOf(x.uid)||'—'}</span> ${nameOf(x.uid)} · ${branchName(x.branchId)} · ${list.length} قراءة</span></summary>
       <div class="row" style="align-items:flex-start;gap:14px"><div style="max-width:260px"><${Photos} ids=${x.photos}/></div>
-      <div class="tw grow"><table><thead><tr><th>المنافس</th><th>المنتج</th><th>يقابل منتجنا</th><th class="n">سعره</th><th class="n">العرض</th><th class="n">متوسط سعرنا</th><th class="n">الفرق</th></tr></thead><tbody>
-      ${(x.rows||[]).map(r=>{const o=r.vs?ours[r.vs]:null;const d=o&&+r.price?(o-r.price)/r.price*100:null;return html`<tr><td>${r.brand}</td><td>${r.desc||'—'}</td><td>${r.vs?prodName(r.vs):'—'}</td><td class="n">${r.price}</td><td class="n">${r.promo?(r.promoPrice||'نعم'):'—'}</td><td class="n">${o?num(o):'—'}</td><td class="n">${d==null?'—':html`<span style=${'color:var(--'+(d>5?'bad':d<-5?'ok':'muted')+')'}>${d>0?'+':''}${Math.round(d)}%</span>`}</td></tr>`})}</tbody></table></div></div>
+      <div class="tw grow"><table><thead><tr><th>المنافس</th><th>المنتج</th><th>يقابل منتجنا</th><th class="n">سعره</th><th class="n">العرض</th><th class="n">سعرنا</th><th class="n">الفرق</th></tr></thead><tbody>
+      ${(x.rows||[]).map(r=>{const us=isUs(r.brand);const oo=r.vs&&!us?ourForPw(x,r.vs,vv):null;const o=oo&&oo.v;const d=o&&+r.price?(o-r.price)/r.price*100:null;return html`<tr><td>${us?html`<b>${r.brand}</b> <span class="small muted">(منتجنا)</span>`:r.brand}</td><td>${r.desc||'—'}</td><td>${r.vs?prodName(r.vs):'—'}</td><td class="n">${r.price}</td><td class="n">${r.promo?(r.promoPrice||'نعم'):'—'}</td><td class="n">${us?'—':o?html`${num(o)}<div class="small muted">${oo.src}</div>`:'—'}</td><td class="n">${d==null?'—':html`<span style=${'color:var(--'+(d>5?'bad':d<-5?'ok':'muted')+')'}>${d>0?'+':''}${Math.round(d)}%</span>`}</td></tr>`})}</tbody></table></div></div>
       ${list.length>1&&html`<div class="small muted">قراءات سابقة: ${list.slice(1,8).map(y=>fmtDate(y.date)+' ('+(y.rows||[]).map(r=>r.brand+' '+r.price).join('، ')+')').join(' · ')}</div>`}
       ${S.canEdit&&html`<div><${Confirm} cls="sm" label="حذف آخر قراءة" onYes=${()=>delDoc('pricewatch/'+x.id)}/></div>`}</details>`})}</div>`
     :html`<${Empty} t="ما فيه قراءات أسعار من تحدي الأسعار في هذه الفترة"/>`}
-    <div class="muted small">الفرق موجب يعني سعرنا أغلى من المنافس. متوسط سعرنا من أسعار الرف في زيارات نفس الفترة.</div></div>`;
+    <div class="muted small">الفرق موجب يعني سعرنا أغلى من المنافس. سعرنا يؤخذ من سطر القرية في نفس الصورة، وإذا ما انكتب فمن وسيط أسعار الرف في زيارات نفس الفرع ثم نفس البراند (تُستبعد الأسعار الغلط مثل 1699 بدل 16.99).</div></div>`;
 }
 
 /* ---------- requirements & incentives: interactive page ---------- */
