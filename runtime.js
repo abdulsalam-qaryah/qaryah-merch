@@ -36,10 +36,11 @@
   };
   function gate(inner) {
     var el = document.getElementById('auth') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'auth' }));
-    var lang = 'ar'; try { lang = localStorage.getItem('lang') === 'ur' ? 'ur' : 'ar'; } catch (e) {}
-    var sw = '<div class="gate-lang"><div class="langsw" data-notr role="group" aria-label="اللغة / زبان">' +
+    var lang = 'ar'; try { var l = localStorage.getItem('lang'); lang = l === 'ur' || l === 'en' ? l : 'ar'; } catch (e) {}
+    var sw = '<div class="gate-lang"><div class="langsw" data-notr role="group" aria-label="اللغة / زبان / Language">' +
       '<button type="button" data-lang="ar" class="' + (lang === 'ar' ? 'on' : '') + '">العربية</button>' +
-      '<button type="button" data-lang="ur" lang="ur" class="' + (lang === 'ur' ? 'on' : '') + '">اردو</button></div></div>';
+      '<button type="button" data-lang="ur" lang="ur" class="' + (lang === 'ur' ? 'on' : '') + '">اردو</button>' +
+      '<button type="button" data-lang="en" lang="en" class="' + (lang === 'en' ? 'on' : '') + '">English</button></div></div>';
     el.innerHTML = '<div class="auth-wrap"><div class="card auth-card">' + sw + '<span class="redlogo" role="img" aria-label="القرية"></span><div class="slogan">جودة تُصدر للعالم</div>' + inner + '</div></div>';
     el.querySelectorAll('[data-lang]').forEach(function (b) { b.onclick = function () { if (b.dataset.lang === lang) return; try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {} location.reload(); }; });
     return el;
