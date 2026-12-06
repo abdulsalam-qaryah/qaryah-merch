@@ -230,7 +230,7 @@
     };
     var downloads = {
       save: async function (req) {
-        var blob = req.data instanceof Blob ? req.data : new Blob([req.data], { type: /\.csv$/i.test(req.filename) ? 'text/csv;charset=utf-8' : 'application/octet-stream' });
+        var blob = req.data instanceof Blob ? req.data : new Blob([req.data], { type: /\.csv$/i.test(req.filename) ? 'text/csv;charset=utf-8' : /\.html?$/i.test(req.filename) ? 'text/html;charset=utf-8' : 'application/octet-stream' });
         var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = req.filename; document.body.appendChild(a); a.click();
         setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
         return { status: 'saved' };
