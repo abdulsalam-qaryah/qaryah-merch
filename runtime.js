@@ -238,7 +238,11 @@
     };
     window.APP_ADMINS = {
       list: async function () { var r = await sb.rpc('list_admins'); if (r.error) throw { code: 'admin_fn', message: r.error.message }; return (r.data || []).map(function (x) { return typeof x === 'string' ? x : x.list_admins; }); },
-      set: async function (target, make) { var r = await sb.rpc('set_admin', { target: target, make: !!make }); if (r.error) throw { code: /last_admin/.test(r.error.message) ? 'last_admin' : /self/.test(r.error.message) ? 'self' : 'admin_fn', message: r.error.message }; }
+      set: async function (target, make) {
+        var r = await sb.rpc('set_admin', { target: target, make: !!make }); if (!r.error) return;
+        var m = r.error.message || '', c = r.error.code || '';
+        throw { code: c === 'PGRST202' || c === '42883' || /could not find the function|does not exist/i.test(m) ? 'admin_setup' : /last_admin/.test(m) ? 'last_admin' : /\bself\b/.test(m) ? 'self' : /not_admin/.test(m) ? 'not_admin' : 'admin_fn', message: m };
+      }
     };
     var ns = { db: db, user: user, assets: assets, downloads: downloads };
     if (C.AI_ENABLED) {
