@@ -16,8 +16,9 @@ Full history, decisions, and the open to-do list are in `docs/سجل_المشر�
 - `supabase/5_empnotes.sql`: v15/16 RLS. `empnotes` (manager notes about employees) is readable by admins only. Idempotent.
 - `supabase/6_open_branches.sql`: v20 launch mode. `open_branches()` reads `settings/access.openBranches` (default true); when on, every approved coordinator reads all branches and `my_branch()` is true for any branch. Run after upgrade_v16. Idempotent.
 - `supabase/7_trip_driver.sql`: v22. The coordinator chosen as a trip's driver (`trips.driverUid`) reads and updates that trip even when branches are closed. Run after 6. Idempotent.
+- `supabase/10_admins.sql`: v28. `list_admins()` and `set_admin(target, make)` (admins only; cannot remove yourself or the last admin). The Team page uses them through `window.APP_ADMINS` (standalone only) to grant or revoke system admin. Idempotent.
 - `supabase/upgrade_v16.sql`: 3 + 4 + 5 combined in one run (for a database that only has 1 and 2). Idempotent.
-- `supabase/upgrade_all.sql`: 3 + 4 + 5 + 6 + 7 combined (latest RLS in one run, for a database that only has 1 and 2). Idempotent. Prefer this over the numbered files.
+- `supabase/upgrade_all.sql`: 3 + 4 + 5 + 6 + 7 + 10 combined (latest RLS in one run, for a database that only has 1 and 2). Idempotent. Prefer this over the numbered files.
 - `supabase/functions/shelf-ai/index.ts`: Deno Edge Function. Calls Claude through `@anthropic-ai/sdk` (`claude-opus-5-5`, `fallbacks: "default"`); the key lives in Supabase secret `ANTHROPIC_API_KEY`.
 - `tools/export_all.py`: full Supabase export for handover (docs table as JSON/CSV, admins, auth users without passwords, all photos, manifest with SHA-256, zip). Stdlib only; reads `SUPABASE_URL` and `SUPABASE_SECRET_KEY` from env.
 - `docs/تسليم_IT.md`: IT handover document (inventory, ownership transfer, export, security notes, sign-off checklist).
