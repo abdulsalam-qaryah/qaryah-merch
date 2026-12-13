@@ -72,6 +72,8 @@ header.top .wrap{position:relative;z-index:1}
 .me .btn{background:transparent;color:var(--brand-cream);border-color:color-mix(in srgb,var(--brand-cream) 45%,transparent)}
 .me .btn:hover{background:rgba(255,255,255,.12)}
 .me .btn.yolk{background:var(--yolk);color:#2b1d00;border-color:var(--yolk)}
+.me .demosel{max-width:46vw}.demosel option{color:#1c1410;background:#fff}
+@media(max-width:700px){.topbar{flex-wrap:wrap}.me{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}}
 .me b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
 nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
 nav.tabs::-webkit-scrollbar{display:none}
@@ -897,6 +899,8 @@ Object.assign(UR,{"مندوب": "سیلز ریپ", "مشاكل الفروع": "�
 Object.assign(EN,{"مندوب": "Sales Rep", "مشاكل الفروع": "Branch Issues", "المناديب": "Sales Reps", "المندوب": "Sales Rep", "اعتماد كمندوب": "Approve as Sales Rep", "منسقي": "My Coordinator", "منسقيني": "My Coordinators", "المنسقين": "Coordinators", "موقع المندوب": "Sales Rep Location", "التوريد من": "Delivery from", "المنسقين المرتبطين بالمندوب": "Coordinators linked to this rep", "ما فيه منسقين معتمدين للحين.": "No approved coordinators yet.", "لا توجد طلبات من منسقينك بهذه الفلاتر": "No orders from your coordinators with these filters", "كل المشاكل اللي سجّلها المنسقين في الفروع. إذا رفعت المشكلة أو انحلت، غيّر حالة المتابعة واكتب وش سويت واضغط حفظ.": "Every issue coordinators logged at branches. When you escalate or resolve an issue, change its follow-up status, write what you did and tap Save.", "طلبات الشراء اللي يرفعها المنسقين المرتبطين فيك، وحالتها والكمية المنزلة فعلياً. افتح الطلب وحدّث متابعتك له.": "Purchase orders raised by your linked coordinators, with status and quantity actually delivered. Open an order to update your follow-up.", "ما تم ربطك بمنسق للحين. المدير يحدد المنسقين اللي تتابع طلباتهم من «الفريق» ← تعديل البيانات.": "You are not linked to a coordinator yet. The manager sets this in “Team” → Edit Details.", "المندوب يشوف طلبات الشراء اللي يرفعها المنسقين المختارين بس، ويشوف مشاكل الفروع من كل المنسقين، ويحدّث حالة متابعة المشاكل وطلبات منسقينه.": "The sales rep sees purchase orders from the selected coordinators only and branch issues from all coordinators, and updates the follow-up of issues and of their coordinators' orders.", "دليل سريع لصفحات المندوب. تقدر تغيّر اللغة من الزر فوق.": "A quick guide to the sales rep pages. Change the language from the button above.", "1. طلبات الشراء": "1. Purchase Orders", "2. مشاكل الفروع": "2. Branch Issues", "3. حسابي": "3. My Account", "تشوف طلبات الشراء اللي يرفعها المنسقين المرتبطين فيك: الفرع، الكمية المطلوبة والمنزلة فعلياً، والحالة. افتح الطلب وحدّث «متابعة المندوب».": "See purchase orders raised by your linked coordinators: branch, quantity ordered and delivered, and status. Open an order and update “Rep follow-up”.", "صفحة مستقلة فيها كل المشاكل اللي سجّلها كل المنسقين في الفروع، مع الصور. إذا رفعت المشكلة أو انحلت، غيّر حالتها لـ«قيد المعالجة» أو «مغلقة» واكتب وش سويت.": "A separate page with every issue all coordinators logged at branches, with photos. When you escalate or resolve one, set it to “In progress” or “Closed” and write what you did.", "بياناتك والمنسقين المرتبطين فيك مع جوالاتهم.": "Your details and your linked coordinators with their phone numbers."});
 Object.assign(UR,{"متابعة المندوب": "سیلز ریپ فالو اپ", "إذا رفعت الطلب أو انحل، غيّر الحالة واكتب وش سويت": "آرڈر آگے بھیجیں یا حل ہو جائے تو حالت بدلیں اور جو کیا وہ لکھیں", "تم تحديث متابعة الطلب": "آرڈر کا فالو اپ اپ ڈیٹ ہو گیا", "المتابعة": "فالو اپ"});
 Object.assign(EN,{"متابعة المندوب": "Rep follow-up", "إذا رفعت الطلب أو انحل، غيّر الحالة واكتب وش سويت": "When you escalate or resolve the order, change the status and write what you did", "تم تحديث متابعة الطلب": "Order follow-up updated", "المتابعة": "Follow-up"});
+Object.assign(UR,{"تجربة كـ…": "آزمائیں بطور…", "تجربة كـمنسق": "کوآرڈینیٹر کے طور پر آزمائیں", "تجربة كـمشرف منطقة": "ایریا سپروائزر کے طور پر آزمائیں", "تجربة كـمندوب": "سیلز ریپ کے طور پر آزمائیں", "تجربة: منسق": "آزمائش: کوآرڈینیٹر", "تجربة: مشرف منطقة": "آزمائش: ایریا سپروائزر", "تجربة: مندوب": "آزمائش: سیلز ریپ", "أنت الحين تشوف النظام كمندوب، ومربوط في التجربة بكل المنسقين. تحديث متابعة المشاكل وطلبات الشراء هنا ينحفظ فعلياً باسمك ويشوفه الفريق.": "آپ ابھی سسٹم کو سیلز ریپ کے طور پر دیکھ رہے ہیں، آزمائش میں تمام کوآرڈینیٹرز سے منسلک۔ یہاں مسائل اور خریداری آرڈرز کا فالو اپ واقعی آپ کے نام سے محفوظ ہوتا ہے اور ٹیم دیکھتی ہے۔", "أنت الحين تشوف النظام كمشرف، وفريقك في التجربة كل المنسقين. الاعتماد والمراجعة والمتابعة وطلبات التحديث هنا تنحفظ فعلياً، أما «زيارتي» فتجريبية.": "آپ ابھی سسٹم کو سپروائزر کے طور پر دیکھ رہے ہیں، آزمائش میں آپ کی ٹیم تمام کوآرڈینیٹرز ہیں۔ یہاں منظوری، جائزہ، فالو اپ اور اپ ڈیٹ کی درخواستیں واقعی محفوظ ہوتی ہیں، جبکہ «میرا وزٹ» آزمائشی ہے۔"});
+Object.assign(EN,{"تجربة كـ…": "Try as…", "تجربة كـمنسق": "Try as Coordinator", "تجربة كـمشرف منطقة": "Try as Area Supervisor", "تجربة كـمندوب": "Try as Sales Rep", "تجربة: منسق": "Demo: Coordinator", "تجربة: مشرف منطقة": "Demo: Area Supervisor", "تجربة: مندوب": "Demo: Sales Rep", "أنت الحين تشوف النظام كمندوب، ومربوط في التجربة بكل المنسقين. تحديث متابعة المشاكل وطلبات الشراء هنا ينحفظ فعلياً باسمك ويشوفه الفريق.": "You're viewing the system as a sales rep, linked to every coordinator in this trial. Follow-up updates on issues and purchase orders here are really saved under your name and the team sees them.", "أنت الحين تشوف النظام كمشرف، وفريقك في التجربة كل المنسقين. الاعتماد والمراجعة والمتابعة وطلبات التحديث هنا تنحفظ فعلياً، أما «زيارتي» فتجريبية.": "You're viewing the system as a supervisor; in this trial your team is every coordinator. Approvals, reviews, follow-ups and update requests here are really saved, while “My Visit” is a trial."});
 const DAY_RE=/الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت/g;
 const TR_D=LANG==='en'?EN:UR,TR_X=LANG==='en'?ENX:URX,TR_DAY=LANG==='en'?DAY_EN:DAY_UR;
 function trIn(s){if(TR_D[s]!=null)return TR_D[s];for(const[re,f]of TR_X){const m=s.match(re);if(m)return f(m)}
@@ -996,11 +1000,12 @@ function useS(){const[,set]=useState(0);useEffect(()=>{const f=()=>set(x=>x+1);s
 const supUids=r=>Array.isArray(r.supervisorUids)?r.supervisorUids.filter(Boolean):r.supervisorUid?[r.supervisorUid]:[];
 /* a supervisor sees only the coordinators assigned under them (roles.supervisorUids):
    their reports, follow-ups, reviews, notifications, and POs/trips they made, drive, or that are on their branches */
-const supTeam=()=>S.roles.filter(r=>r.approved&&(r.role||'merch')==='merch'&&supUids(r).includes(S.uid)).map(r=>r.id);
+const supTeam=()=>S.roles.filter(r=>r.approved&&(r.role||'merch')==='merch'&&(S.canEdit&&S.demo==='supervisor'||supUids(r).includes(S.uid))).map(r=>r.id);
 const isSup=()=>!S.canEdit&&myRole()==='supervisor';
 /* v30: a sales rep (roles.role 'rep') follows the POs raised by the coordinators assigned to them (roles.coordUids),
    and sees the issues of every coordinator (read only) */
 const coordUidsOf=r=>Array.isArray(r&&r.coordUids)?r.coordUids.filter(Boolean):[];
+const myCoords=()=>S.canEdit&&S.demo==='rep'?coordinators():coordUidsOf(roleOf(S.uid));
 const repsOf=uid=>S.roles.filter(r=>r.approved&&r.role==='rep'&&coordUidsOf(r).includes(uid)).map(r=>r.id);
 let _sT=new Set(),_sB=new Set();
 const SUP_SCOPE={reports:x=>_sT.has(x.uid),followups:x=>_sT.has(x.uid),reviews:x=>_sT.has(x.uid),
@@ -1032,7 +1037,9 @@ const truckOf=id=>S.trucks.find(t=>t.id===id);
 const nameOf=uid=>{if(!uid)return '—';const p=S.profiles.find(x=>x.id===uid);return (p&&p.name)||'مستخدم غير مسجل'};
 const roleOf=uid=>(S.roles.find(r=>r.id===uid)||{});
 function openIssues(){let n=0;for(const r of S.reports)if(!r.demo)for(const v of r.visits||[])if((v.issues||[]).length){const f=S.followups.find(x=>x.id===r.id+'__'+v.id);if(!f||f.status!=='closed')n++}return n}
-function viewRole(){return S.canEdit&&S.demo?'merch':myRole()}
+/* trial mode (manager only): S.demo is the role being tried: 'merch' | 'supervisor' | 'rep' (false = off) */
+const DEMO_ROLES=['merch','supervisor','rep'];
+function viewRole(){return S.canEdit&&S.demo?S.demo:myRole()}
 const isMine=b=>!!S.demo||b.merchUid===S.uid;
 /* launch mode: every coordinator may pick any branch (settings/access.openBranches, on unless the manager turns it off) */
 const openBr=()=>!(S.access&&S.access.openBranches===false);
@@ -1058,7 +1065,7 @@ async function boot(){
   S.uid=await user.id();
   if(!S.uid){S.noDb=true;S.ready=true;bump();return}
   [S.canEdit,S.isOwner]=await Promise.all([user.canEdit(),user.isOwner()]);
-  S.demo=S.canEdit&&!!ls.get('demoMode');
+  {const dm=ls.get('demoMode');S.demo=S.canEdit&&dm?(DEMO_ROLES.includes(dm)?dm:'merch'):false}
   c.use('assets').then(a=>{S.assets=a;bump()});
   c.use('downloads').then(d=>{S.downloads=d;bump()});
   resub('profile',db.doc('profiles/'+S.uid),true);
@@ -1300,14 +1307,16 @@ function AiPanel({v,up,setV,dk}){
 }
 
 /* ---------------- demo (manager tries the rep view) ---------------- */
-function toggleDemo(){S.demo=!S.demo;ls.set('demoMode',S.demo);location.hash=S.demo?'today':'dash';bump()}
+function setDemo(r){S.demo=DEMO_ROLES.includes(r)?r:false;ls.set('demoMode',S.demo);location.hash=({merch:'today',supervisor:'follow',rep:'pos'})[S.demo]||'dash';bump()}
 function DemoBar(){
   const[busy,setBusy]=useState(false);const hasBr=S.branches.some(b=>b.active!==false);
   const mk=()=>W(()=>put('branches/demo-branch',{name:'فرع تجريبي',chain:L('chains')[0]||'',type:L('branchTypes')[0]||'',city:'الرياض',visitDays:[0,1,2,3,4,5,6],merchUid:S.uid,active:true,demo:true}),'تم إنشاء فرع تجريبي');
   const wipe=async()=>{setBusy(true);try{const q=await S.db.collection('reports').where('uid','==',S.uid).get();let n=0;
     for(const d of q.docs){if(!d.data().demo)continue;for(const v of d.data().visits||[])for(const a of[...(v.before||[]),...(v.after||[])])if(S.assets)await S.assets.delete(a).catch(()=>{});await S.db.doc('reports/'+d.id).delete();n++}
     if(S.branches.some(b=>b.id==='demo-branch'))await S.db.doc('branches/demo-branch').delete();toast('تم حذف بيانات التجربة ('+n+' تقرير)')}catch(e){toast(errMsg(e),'bad')}setBusy(false)};
-  return html`<div class="notice row between"><span>أنت الحين تشوف النظام كمنسق. التقارير اللي تسجلها هنا تجريبية ولا تدخل في إحصائيات الفريق.</span> <span>الصور اختيارية في التجربة.</span>
+  const d=S.demo;
+  if(d==='rep')return html`<div class="notice row between"><span>أنت الحين تشوف النظام كمندوب، ومربوط في التجربة بكل المنسقين. تحديث متابعة المشاكل وطلبات الشراء هنا ينحفظ فعلياً باسمك ويشوفه الفريق.</span></div>`;
+  return html`<div class="notice row between">${d==='supervisor'?html`<span>أنت الحين تشوف النظام كمشرف، وفريقك في التجربة كل المنسقين. الاعتماد والمراجعة والمتابعة وطلبات التحديث هنا تنحفظ فعلياً، أما «زيارتي» فتجريبية.</span>`:html`<span>أنت الحين تشوف النظام كمنسق. التقارير اللي تسجلها هنا تجريبية ولا تدخل في إحصائيات الفريق.</span> <span>الصور اختيارية في التجربة.</span>`}
     <span class="row" style="gap:6px">${!hasBr&&html`<button class="btn sm" onClick=${mk}>إنشاء فرع تجريبي</button>`}${busy?html`<span class="small">جاري الحذف…</span>`:html`<${Confirm} cls="sm" label="حذف بيانات التجربة" onYes=${wipe}/>`}</span></div>`;
 }
 
@@ -2050,7 +2059,7 @@ function Team(){
   const loadAdm=()=>AD&&AD.list().then(l=>setAdm(new Set(l)),()=>{});useEffect(()=>{loadAdm()},[]);
   const setAdmin=(p,make)=>W(()=>AD.set(p.id,make),make?'صار '+p.name+' مدير نظام. يطلع له كل شيء أول ما يحدّث الصفحة':'تم إلغاء صلاحية مدير النظام عن '+p.name).then(loadAdm,()=>loadAdm());
   const st=p=>{const r=roleOf(p.id);return p.id===S.uid&&S.canEdit?'me':adm.has(p.id)?'adm':r.approved?'ok':r.disabledAt?'off':'wait'};
-  const sup=!S.canEdit;const tm=sup?new Set(teamScope()):null;
+  const sup=!S.canEdit||viewRole()==='supervisor';const tm=sup?new Set(teamScope()):null;
   const rows=[...s.profiles].filter(p=>(!sup||tm.has(p.id))&&(!q||(p.name||'').includes(q)||(p.phone||'').includes(q)||codeOf(p.id).toUpperCase().includes(q.toUpperCase()))&&(!fl||st(p)===fl||(fl==='sup'&&roleOf(p.id).role==='supervisor')||(fl==='rep'&&roleOf(p.id).role==='rep')||(fl==='adm'&&st(p)==='me')))
     .sort((a,b)=>({wait:0,adm:1,ok:2,me:3,off:4}[st(a)]-{wait:0,adm:1,ok:2,me:3,off:4}[st(b)])||(a.name||'').localeCompare(b.name||''));
   const saveRole=(uid,patch,msg)=>{const r={...roleOf(uid)};delete r.id;return W(()=>put('roles/'+uid,{role:'merch',approved:false,...r,...patch,updatedAt:Date.now(),by:S.uid}),msg||'تم التحديث')};
@@ -2783,7 +2792,7 @@ function POs(){
 }
 /* v30: sales rep: POs raised by their coordinators (read only) */
 function RepPOs(){
-  const s=useS();const cu=coordUidsOf(roleOf(S.uid));const set=new Set(cu);
+  const s=useS();const cu=myCoords();const set=new Set(cu);
   const[f,setF]=useState({from:addDays(today(),-6),to:'',coord:'',status:'',q:''});const[open,setOpen]=useState(null);
   useEffect(()=>widenRange(f.from),[f.from]);
   useEffect(()=>{if(!s.gotoPo)return;const p=s.pos.find(x=>x.id===s.gotoPo);if(p){S.gotoPo=null;setOpen(p)}},[s.gotoPo,s.pos]);
@@ -2826,7 +2835,7 @@ function POFollow({po}){
 }
 /* the coordinators a sales rep follows, with phones */
 function RepCard({uid}){
-  const cu=coordUidsOf(roleOf(uid));
+  const cu=uid===S.uid?myCoords():coordUidsOf(roleOf(uid));
   return html`<div class="card mycard"><div class="mc-grid"><div class="mc-item"><span class="mc-l">${cu.length>1?'منسقيني':'منسقي'}</span>
     ${cu.length?cu.map(u=>html`<div><${CodeTag} uid=${u}/> <b>${nameOf(u)}</b> ${phoneOf(u)?html`<${Phone} n=${phoneOf(u)}/>`:''}</div>`):html`<b>لم يُحدد بعد</b>`}</div></div></div>`;
 }
@@ -3279,8 +3288,9 @@ function App(){
   const pend=vr==='manager'?s.profiles.filter(p=>!roleOf(p.id).approved&&!roleOf(p.id).disabledAt&&p.id!==s.uid).length:0;
   return html`<header class="top"><div class="wrap">
       <div class="topbar"><${Logo}/><div class="brand"><h1>متابعة المنسقين</h1><small>قسم البيض</small></div>
-        <div class="me"><button type="button" class="btn sm helpbtn" aria-label="كيف تبدأ" title="كيف تبدأ" onClick=${()=>{S.guide=0;bump()}}>؟</button><${Bell}/><${LangSw} compact/><b class="hide-sm">${s.profile.name}</b><span class=${'pill '+(vr==='manager'?'t-info':vr==='supervisor'?'t-yolk':'t-ok')}>${S.demo?'تجربة: منسق':ROLE[vr]}</span>
-          ${s.canEdit&&html`<button class=${'btn sm'+(S.demo?' yolk':'')} onClick=${()=>toggleDemo()}>${S.demo?'رجوع لحساب المدير':'تجربة كمنسق'}</button>`}</div></div>
+        <div class="me"><button type="button" class="btn sm helpbtn" aria-label="كيف تبدأ" title="كيف تبدأ" onClick=${()=>{S.guide=0;bump()}}>؟</button><${Bell}/><${LangSw} compact/><b class="hide-sm">${s.profile.name}</b><span class=${'pill '+(vr==='manager'?'t-info':vr==='supervisor'?'t-yolk':'t-ok')}>${S.demo?'تجربة: '+ROLE[S.demo]:ROLE[vr]}</span>
+          ${s.canEdit&&html`<select class="btn sm demosel" aria-label="تجربة النظام كـ" value=${S.demo||''} onChange=${e=>setDemo(e.target.value)}>${!S.demo&&html`<option value="">تجربة كـ…</option>`}${DEMO_ROLES.map(r=>html`<option value=${r}>${S.demo?'تجربة: ':'تجربة كـ'}${ROLE[r]}</option>`)}</select>
+          ${S.demo&&html`<button class="btn sm yolk" onClick=${()=>setDemo(false)}>رجوع لحساب المدير</button>`}`}</div></div>
       <nav class="tabs">${tabs.map(t=>html`<a href=${'#'+t[0]} class=${(t===cur?'on':'')+(s.guideSpot===t[0]?' spot':'')}>${t[1]}${t[0]==='team'&&pend?html`<span class="dot">${pend}</span>`:''}${t[0]==='issues'&&openFu?html`<span class="dot">${openFu}</span>`:''}${t[0]==='follow'&&pendPO?html`<span class="dot">${pendPO}</span>`:''}${t[0]==='pos'&&pendPO?html`<span class="dot">${pendPO}</span>`:''}${t[0]==='challenge'&&chOpen?html`<span class="dot">${chOpen}</span>`:''}</a>`)}</nav>
     </div></header>
     <${Guide} vr=${vr}/><${CountUp} k=${cur[0]}/>
@@ -3361,7 +3371,7 @@ function CountUp({k}){
 /* ---------------- auto update ----------------
    APP_VERSION goes up with every publish. The manager's page records the newest version in
    settings/app; every open phone listens to that doc live and reloads itself onto the new copy. */
-const APP_VERSION=28;
+const APP_VERSION=29;
 const newerVersion=()=>S.appInfo&&+S.appInfo.version>APP_VERSION?+S.appInfo.version:0;
 function hardReload(){location.reload()}
 function UpdateWatch(){
