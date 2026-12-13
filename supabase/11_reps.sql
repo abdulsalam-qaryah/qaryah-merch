@@ -2,10 +2,11 @@
 -- الإصدار 30: دور «مندوب» (roles.role = 'rep')
 -- شغّله مرة وحدة من: SQL Editor ← New query ← Run (آمن لو تكرر). يحتاج upgrade_all.sql (أو 3 إلى 7) قبله.
 --
--- المندوب يشوف (قراءة فقط):
+-- المندوب يشوف:
 --   - طلبات الشراء اللي يرفعها المنسقين المرتبطين فيه (roles.coordUids)، حتى لو الفروع مقفلة.
 --   - كل التقارير والمتابعات (عشان صفحة «مشاكل الفروع» فيها مشاكل كل المنسقين).
 --   - كل الفروع (أسماء الفروع في الطلبات والمشاكل).
+-- ويحدّث حالة متابعة المشاكل (followups) مثل المدير.
 -- ============================================================
 
 create or replace function public.is_rep() returns boolean
@@ -51,6 +52,17 @@ create policy docs_select on public.docs for select to authenticated using (
     ))
   )
 );
+
+-- الإصدار 30.1: المندوب يحدّث حالة متابعة المشاكل (مفتوحة / قيد المعالجة / مغلقة) مع ملاحظة، مثل المدير.
+-- سياسات إضافية (تنضم بـ OR للسياسات الموجودة)، والمندوب يكتب باسمه فقط (data.by).
+drop policy if exists docs_rep_fu_insert on public.docs;
+create policy docs_rep_fu_insert on public.docs for insert to authenticated with check (
+  public.is_rep() and collection = 'followups' and data->>'by' = auth.uid()::text
+);
+drop policy if exists docs_rep_fu_update on public.docs;
+create policy docs_rep_fu_update on public.docs for update to authenticated
+  using (public.is_rep() and collection = 'followups')
+  with check (public.is_rep() and collection = 'followups' and data->>'by' = auth.uid()::text);
 
 -- تحقق (من حساب المندوب في التطبيق، أو هنا يطلع false لأنك مو مسجّل كمندوب):
 -- select public.is_rep();
