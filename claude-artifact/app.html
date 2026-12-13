@@ -869,6 +869,8 @@ URX.push([/^عرض (\d+) فروع أرقامها مكررة في الملف$/,m=
 ENX.push([/^عرض (\d+) فروع أرقامها مكررة في الملف$/,m=>'Show '+m[1]+' branches with duplicate numbers in the file']);
 URX.push([/^سعر «(.+)» كبير جداً \((.+)\)\. تأكد من الفاصلة، مثال 16\.99$/,m=>'«'+m[1]+'» کی قیمت بہت زیادہ ہے ('+m[2]+')۔ اعشاریہ چیک کریں، مثال 16.99']);
 ENX.push([/^سعر «(.+)» كبير جداً \((.+)\)\. تأكد من الفاصلة، مثال 16\.99$/,m=>'The price of “'+m[1]+'” is too high ('+m[2]+'). Check the decimal point, e.g. 16.99']);
+Object.assign(UR,{"مندوب": "سیلز ریپ", "مشاكل الفروع": "برانچ کے مسائل", "المناديب": "سیلز ریپس", "المندوب": "سیلز ریپ", "اعتماد كمندوب": "سیلز ریپ کے طور پر منظور کریں", "منسقي": "میرا کوآرڈینیٹر", "منسقيني": "میرے کوآرڈینیٹرز", "المنسقين": "کوآرڈینیٹرز", "موقع المندوب": "سیلز ریپ کی لوکیشن", "التوريد من": "ترسیل از", "المنسقين المرتبطين بالمندوب": "سیلز ریپ سے منسلک کوآرڈینیٹرز", "ما فيه منسقين معتمدين للحين.": "ابھی کوئی منظور شدہ کوآرڈینیٹر نہیں۔", "لا توجد طلبات من منسقينك بهذه الفلاتر": "ان فلٹرز کے ساتھ آپ کے کوآرڈینیٹرز کا کوئی آرڈر نہیں", "كل المشاكل اللي سجّلها المنسقين في الفروع، مع حالة المتابعة. للاطلاع فقط.": "کوآرڈینیٹرز کے برانچوں میں درج تمام مسائل، فالو اپ کی حالت کے ساتھ۔ صرف دیکھنے کے لیے۔", "طلبات الشراء اللي يرفعها المنسقين المرتبطين فيك، وحالتها والكمية المنزلة فعلياً. للاطلاع فقط.": "آپ سے منسلک کوآرڈینیٹرز کے خریداری آرڈرز، ان کی حالت اور اصل اتاری گئی مقدار۔ صرف دیکھنے کے لیے۔", "ما تم ربطك بمنسق للحين. المدير يحدد المنسقين اللي تتابع طلباتهم من «الفريق» ← تعديل البيانات.": "ابھی آپ کو کسی کوآرڈینیٹر سے منسلک نہیں کیا گیا۔ مینیجر «ٹیم» ← تفصیلات میں ترمیم سے یہ طے کرتا ہے۔", "المندوب يشوف طلبات الشراء اللي يرفعها المنسقين المختارين بس، ويشوف مشاكل الفروع من كل المنسقين. للاطلاع فقط.": "سیلز ریپ صرف منتخب کوآرڈینیٹرز کے خریداری آرڈرز دیکھتا ہے، اور تمام کوآرڈینیٹرز کے برانچ مسائل دیکھتا ہے۔ صرف دیکھنے کے لیے۔", "دليل سريع لصفحات المندوب. تقدر تغيّر اللغة من الزر فوق.": "سیلز ریپ کے صفحات کی مختصر رہنمائی۔ زبان اوپر والے بٹن سے بدلیں۔", "1. طلبات الشراء": "1. خریداری آرڈرز", "2. مشاكل الفروع": "2. برانچ کے مسائل", "3. حسابي": "3. میرا اکاؤنٹ", "تشوف طلبات الشراء اللي يرفعها المنسقين المرتبطين فيك: الفرع، الكمية المطلوبة والمنزلة فعلياً، والحالة.": "آپ سے منسلک کوآرڈینیٹرز کے خریداری آرڈرز دیکھیں: برانچ، مطلوبہ اور اصل اتاری گئی مقدار، اور حالت۔", "صفحة مستقلة فيها كل المشاكل اللي سجّلها كل المنسقين في الفروع، مع الصور وحالة المتابعة.": "الگ صفحہ جس میں تمام کوآرڈینیٹرز کے برانچوں میں درج تمام مسائل، تصاویر اور فالو اپ کی حالت کے ساتھ۔", "بياناتك والمنسقين المرتبطين فيك مع جوالاتهم.": "آپ کی تفصیلات اور آپ سے منسلک کوآرڈینیٹرز ان کے موبائل نمبروں کے ساتھ۔"});
+Object.assign(EN,{"مندوب": "Sales Rep", "مشاكل الفروع": "Branch Issues", "المناديب": "Sales Reps", "المندوب": "Sales Rep", "اعتماد كمندوب": "Approve as Sales Rep", "منسقي": "My Coordinator", "منسقيني": "My Coordinators", "المنسقين": "Coordinators", "موقع المندوب": "Sales Rep Location", "التوريد من": "Delivery from", "المنسقين المرتبطين بالمندوب": "Coordinators linked to this rep", "ما فيه منسقين معتمدين للحين.": "No approved coordinators yet.", "لا توجد طلبات من منسقينك بهذه الفلاتر": "No orders from your coordinators with these filters", "كل المشاكل اللي سجّلها المنسقين في الفروع، مع حالة المتابعة. للاطلاع فقط.": "Every issue coordinators logged at branches, with follow-up status. View only.", "طلبات الشراء اللي يرفعها المنسقين المرتبطين فيك، وحالتها والكمية المنزلة فعلياً. للاطلاع فقط.": "Purchase orders raised by your linked coordinators, with status and quantity actually delivered. View only.", "ما تم ربطك بمنسق للحين. المدير يحدد المنسقين اللي تتابع طلباتهم من «الفريق» ← تعديل البيانات.": "You are not linked to a coordinator yet. The manager sets this in “Team” → Edit Details.", "المندوب يشوف طلبات الشراء اللي يرفعها المنسقين المختارين بس، ويشوف مشاكل الفروع من كل المنسقين. للاطلاع فقط.": "The sales rep sees purchase orders from the selected coordinators only, and branch issues from all coordinators. View only.", "دليل سريع لصفحات المندوب. تقدر تغيّر اللغة من الزر فوق.": "A quick guide to the sales rep pages. Change the language from the button above.", "1. طلبات الشراء": "1. Purchase Orders", "2. مشاكل الفروع": "2. Branch Issues", "3. حسابي": "3. My Account", "تشوف طلبات الشراء اللي يرفعها المنسقين المرتبطين فيك: الفرع، الكمية المطلوبة والمنزلة فعلياً، والحالة.": "See purchase orders raised by your linked coordinators: branch, quantity ordered and delivered, and status.", "صفحة مستقلة فيها كل المشاكل اللي سجّلها كل المنسقين في الفروع، مع الصور وحالة المتابعة.": "A separate page with every issue all coordinators logged at branches, with photos and follow-up status.", "بياناتك والمنسقين المرتبطين فيك مع جوالاتهم.": "Your details and your linked coordinators with their phone numbers."});
 const DAY_RE=/الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت/g;
 const TR_D=LANG==='en'?EN:UR,TR_X=LANG==='en'?ENX:URX,TR_DAY=LANG==='en'?DAY_EN:DAY_UR;
 function trIn(s){if(TR_D[s]!=null)return TR_D[s];for(const[re,f]of TR_X){const m=s.match(re);if(m)return f(m)}
@@ -950,7 +952,7 @@ const PO_ST={pending:['بانتظار موافقة المدير','warn'],returne
 const TRIP_ST={planned:['مخططة','info'],loading:['تحميل','yolk'],onroute:['في الطريق','warn'],done:['مكتملة','ok']};
 const STOP_ST={pending:['بالانتظار','muted'],arrived:['وصلت الفرع','yolk'],unloaded:['تم التنزيل','ok'],skipped:['لم يتم','bad']};
 const FU_ST={open:['مفتوحة','bad'],progress:['قيد المعالجة','warn'],closed:['مغلقة','ok']};
-const ROLE={merch:'منسق',supervisor:'مشرف منطقة',manager:'مدير'};
+const ROLE={merch:'منسق',supervisor:'مشرف منطقة',rep:'مندوب',manager:'مدير'};
 const QCOLS=[['internal','المخزون الداخلي'],['shelf','على الرف'],['damaged','تالف أو مرتجع']]; // "تنزيل اليوم" removed from the rep's entry
 const faceTot=v=>v&&v.face&&Object.keys(v.face).length?sum(v.face):(+(v&&v.facings)||0);
 const hasNum=x=>x!==undefined&&x!==null&&x!==''&&!isNaN(+x);
@@ -970,6 +972,10 @@ const supUids=r=>Array.isArray(r.supervisorUids)?r.supervisorUids.filter(Boolean
    their reports, follow-ups, reviews, notifications, and POs/trips they made, drive, or that are on their branches */
 const supTeam=()=>S.roles.filter(r=>r.approved&&(r.role||'merch')==='merch'&&supUids(r).includes(S.uid)).map(r=>r.id);
 const isSup=()=>!S.canEdit&&myRole()==='supervisor';
+/* v30: a sales rep (roles.role 'rep') follows the POs raised by the coordinators assigned to them (roles.coordUids),
+   and sees the issues of every coordinator (read only) */
+const coordUidsOf=r=>Array.isArray(r&&r.coordUids)?r.coordUids.filter(Boolean):[];
+const repsOf=uid=>S.roles.filter(r=>r.approved&&r.role==='rep'&&coordUidsOf(r).includes(uid)).map(r=>r.id);
 let _sT=new Set(),_sB=new Set();
 const SUP_SCOPE={reports:x=>_sT.has(x.uid),followups:x=>_sT.has(x.uid),reviews:x=>_sT.has(x.uid),
   pos:x=>_sT.has(x.createdBy)||_sB.has(x.branchId),trips:x=>_sT.has(x.driverUid)||(x.stops||[]).some(y=>_sB.has(y.branchId)),
@@ -1048,6 +1054,8 @@ async function boot(){
 function ensureRangeSubs(role){
   const key=role+'|'+S.from;if(S.rangeKey===key)return;S.rangeKey=key;const db=S.db;
   if(role!=='merch')resub('reports',db.collection('reports').where('date','>=',S.from));
+  if(role==='rep'){resub('pos',db.collection('pos').where('deliveryDate','>=',S.from));resub('followups',db.collection('followups').where('date','>=',S.from));
+    resub('notifs',db.collection('notifs').where('to','==',S.uid));return}
   resub('pos',db.collection('pos').where('deliveryDate','>=',S.from));
   resub('trips',db.collection('trips').where('date','>=',S.from));
   resub('followups',db.collection('followups').where('date','>=',S.from));
@@ -1665,7 +1673,7 @@ function History(){
     ${open&&html`<${ReportSheet} rep=${s.myReports.find(r=>r.id===open)} onClose=${()=>setOpen(null)}/>`}`;
 }
 function ReportSheet({rep,focus,onClose}){
-  if(!rep)return null;const canFollow=viewRole()!=='merch';
+  if(!rep)return null;const canFollow=!['merch','rep'].includes(viewRole());
   const delVisit=v=>W(()=>S.db.doc('reports/'+rep.id).update(clean({visits:rep.visits.filter(x=>x.id!==v.id),updatedAt:Date.now()})),'تم حذف الزيارة');
   const vs=focus?[...rep.visits.filter(v=>v.id===focus),...rep.visits.filter(v=>v.id!==focus)]:rep.visits;
   return html`<${Sheet} title=${'تقرير '+nameOf(rep.uid)} sub=${fmtDate(rep.date)+' · '+rep.date+(rep.start?' · الدوام '+rep.start+' – '+(rep.end||''):'')} onClose=${onClose}>
@@ -1758,7 +1766,7 @@ function Dash(){
 /* ---------------- manager: visits browser ---------------- */
 function useRangeFilters(){const[f,setF]=useState({from:addDays(today(),-6),to:today(),merch:'',region:'',branch:'',only:''});useEffect(()=>widenRange(f.from),[f.from]);return[f,setF]}
 function RangeFilters({f,setF,extra}){
-  const merchs=isSup()?teamScope():S.roles.filter(r=>r.approved).map(r=>r.id);
+  const merchs=isSup()?teamScope():viewRole()==='rep'?coordinators():S.roles.filter(r=>r.approved&&r.role!=='rep').map(r=>r.id);
   return html`<div class="filters card">
     <${Fld} label="من"><input type="date" value=${f.from} onInput=${e=>e.target.value&&setF({...f,from:e.target.value})}/><//>
     <${Fld} label="إلى"><input type="date" value=${f.to} onInput=${e=>e.target.value&&setF({...f,to:e.target.value})}/><//>
@@ -1792,17 +1800,18 @@ function Reports(){
 
 /* ---------------- followups ---------------- */
 function Issues(){
-  const s=useS();const[f,setF]=useRangeFilters();const[st,setSt]=useState('open');const[open,setOpen]=useState(null);
+  const s=useS();const rep=viewRole()==='rep';const[f,setF]=useRangeFilters();const[st,setSt]=useState(rep?'':'open');const[open,setOpen]=useState(null);
   const rows=filterVisits(f).filter(x=>(x.v.issues||[]).length).map(x=>({...x,fu:s.followups.find(z=>z.id===x.r.id+'__'+x.v.id)})).filter(x=>!st||((x.fu&&x.fu.status)||'open')===st);
   const types={};filterVisits(f).forEach(x=>(x.v.issues||[]).forEach(i=>types[i]=(types[i]||0)+1));const tl=Object.entries(types).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...tl.map(x=>x[1]));
-  return html`<h1>المشاكل والمتابعة</h1>
+  return html`<h1>${rep?'مشاكل الفروع':'المشاكل والمتابعة'}</h1>
+    ${rep&&html`<div class="notice info">كل المشاكل اللي سجّلها المنسقين في الفروع، مع حالة المتابعة. للاطلاع فقط.</div>`}
     <${RangeFilters} f=${f} setF=${setF} extra=${html`<${Fld} label="حالة المتابعة"><select value=${st} onChange=${e=>setSt(e.target.value)}><option value="">الكل</option>${Object.entries(FU_ST).map(([k,v])=>html`<option value=${k}>${v[0]}</option>`)}</select><//>`}/>
     ${tl.length>0&&html`<div class="card"><h2>أكثر المشاكل تكراراً</h2><div class="tw"><table><tbody>${tl.map(([k,n])=>html`<tr><td>${k}</td><td style="width:45%"><${Bar} v=${n} max=${mx}/></td><td class="n">${n}</td></tr>`)}</tbody></table></div></div>`}
     <div class="stack">${rows.length?rows.map(({v,r})=>html`<div class="card"><div class="row between" style="align-items:flex-start">
-      <div class="grow" style="min-width:220px"><h3>${branchName(v.branchId)}</h3><div class="muted small">${nameOf(r.uid)} · ${fmtDate(r.date)} ${v.at||''}</div>
+      <div class="grow" style="min-width:220px"><h3>${branchName(v.branchId)}</h3><div class="muted small"><${CodeTag} uid=${r.uid}/> ${nameOf(r.uid)} · ${fmtDate(r.date)} ${v.at||''}</div>
       <div class="chips" style="margin:6px 0">${v.issues.map(i=>html`<${Pill} st=${[i,'bad']}/>`)}</div>${v.issueNote&&html`<div>${v.issueNote}</div>`}
       <button class="btn sm" style="margin-top:6px" onClick=${()=>setOpen({rep:r,focus:v.id})}>عرض الزيارة والصور</button></div>
-      <${FollowCtl} rep=${r} v=${v} edit=${true}/></div></div>`):html`<div class="card"><${Empty} t="لا توجد مشاكل بهذه الحالة"/></div>`}</div>
+      <${FollowCtl} rep=${r} v=${v} edit=${!rep}/></div></div>`):html`<div class="card"><${Empty} t="لا توجد مشاكل بهذه الحالة"/></div>`}</div>
     ${open&&html`<${ReportSheet} rep=${open.rep} focus=${open.focus} onClose=${()=>setOpen(null)}/>`}`;
 }
 
@@ -1927,7 +1936,7 @@ const regOrder=id=>{const r=regionOf(id);return r&&r.order!=null?r.order:99};
 function RepCell({b}){return b.merchUid?html`${nameOf(b.merchUid)}`:b.repName?html`<span>${b.repName}</span> <span class="pill t-muted" title="من ملف الفروع، لم يُربط بحساب بعد">من الملف</span>`:html`<span style="color:var(--bad)">غير محدد</span>`}
 function Branches(){
   const s=useS();const[f,setF]=useState({q:'',reg:'',chain:'',type:'',rep:'',days:''});const[e,setE]=useState(null);const[er,setEr]=useState(null);const[hist,setHist]=useState(null);const[bulk,setBulk]=useState(false);const[lim,setLim]=useState(80);
-  const people=s.roles.filter(r=>r.approved).map(r=>r.id);
+  const people=s.roles.filter(r=>r.approved&&r.role!=='rep').map(r=>r.id);
   const repOf=b=>b.merchUid?'u:'+b.merchUid:b.repName?'n:'+b.repName:'none';
   const rows=s.branches.filter(b=>(!f.reg||b.regionId===f.reg||(f.reg==='none'&&!b.regionId))&&(!f.chain||b.chain===f.chain)&&(!f.type||b.type===f.type)&&(!f.rep||repOf(b)===f.rep)
       &&(!f.days||(f.days==='none'?!(b.visitDays||[]).length:f.days==='dup'?!!b.notes:!!(b.visitDays||[]).length))
@@ -2016,7 +2025,7 @@ function Team(){
   const setAdmin=(p,make)=>W(()=>AD.set(p.id,make),make?'صار '+p.name+' مدير نظام. يطلع له كل شيء أول ما يحدّث الصفحة':'تم إلغاء صلاحية مدير النظام عن '+p.name).then(loadAdm,()=>loadAdm());
   const st=p=>{const r=roleOf(p.id);return p.id===S.uid&&S.canEdit?'me':adm.has(p.id)?'adm':r.approved?'ok':r.disabledAt?'off':'wait'};
   const sup=!S.canEdit;const tm=sup?new Set(teamScope()):null;
-  const rows=[...s.profiles].filter(p=>(!sup||tm.has(p.id))&&(!q||(p.name||'').includes(q)||(p.phone||'').includes(q)||codeOf(p.id).toUpperCase().includes(q.toUpperCase()))&&(!fl||st(p)===fl||(fl==='sup'&&roleOf(p.id).role==='supervisor')||(fl==='adm'&&st(p)==='me')))
+  const rows=[...s.profiles].filter(p=>(!sup||tm.has(p.id))&&(!q||(p.name||'').includes(q)||(p.phone||'').includes(q)||codeOf(p.id).toUpperCase().includes(q.toUpperCase()))&&(!fl||st(p)===fl||(fl==='sup'&&roleOf(p.id).role==='supervisor')||(fl==='rep'&&roleOf(p.id).role==='rep')||(fl==='adm'&&st(p)==='me')))
     .sort((a,b)=>({wait:0,adm:1,ok:2,me:3,off:4}[st(a)]-{wait:0,adm:1,ok:2,me:3,off:4}[st(b)])||(a.name||'').localeCompare(b.name||''));
   const saveRole=(uid,patch,msg)=>{const r={...roleOf(uid)};delete r.id;return W(()=>put('roles/'+uid,{role:'merch',approved:false,...r,...patch,updatedAt:Date.now(),by:S.uid}),msg||'تم التحديث')};
   const pending=s.profiles.filter(p=>st(p)==='wait').length;const td=today();
@@ -2028,7 +2037,7 @@ function Team(){
     ${S.canEdit&&s.profiles.some(p=>st(p)==='wait')&&html`<div class="card attn"><h2>تسجيلات جديدة <span class="sub">تطلع هنا تلقائياً أول ما يسجّل الموظف. حدد كوده ودوره واعتمده</span></h2>
       <div class="tgrid">${s.profiles.filter(p=>st(p)==='wait').sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(p=>html`<${RegCard} p=${p} saveRole=${saveRole}/>`)}</div></div>`}
     <div class="filters card"><${Fld} label="بحث بالاسم أو الكود أو الجوال"><input value=${q} onInput=${x=>setQ(x.target.value)}/><//>
-      <${Fld} label="عرض"><select value=${fl} onChange=${x=>setFl(x.target.value)}><option value="">الكل</option><option value="wait">بانتظار الاعتماد (${pending})</option><option value="ok">المعتمدين</option><option value="sup">المشرفين</option>${AD&&html`<option value="adm">مدراء النظام</option>`}<option value="off">الموقوفين</option></select><//></div>
+      <${Fld} label="عرض"><select value=${fl} onChange=${x=>setFl(x.target.value)}><option value="">الكل</option><option value="wait">بانتظار الاعتماد (${pending})</option><option value="ok">المعتمدين</option><option value="sup">المشرفين</option><option value="rep">المناديب</option>${AD&&html`<option value="adm">مدراء النظام</option>`}<option value="off">الموقوفين</option></select><//></div>
     ${rows.length?html`<div class="tgrid">${rows.map(p=>TeamCard(p))}</div>`:html`<div class="card"><${Empty} t="ما سجّل أحد بعد. شارك رابط الصفحة مع فريقك."/></div>`}
     ${e&&html`<${TeamSheet} e=${e} setE=${setE} saveRole=${saveRole}/>`}<${NoteQuick}/>`;
   function TeamCard(p){{const r=roleOf(p.id);const k0=st(p);const isAdm=k0==='adm';const k=isAdm?'me':k0;const sp=supOf(p.id);const nb=s.branches.filter(b=>b.merchUid===p.id).length;const rep=s.reports.find(x=>x.uid===p.id&&x.date===td&&!x.demo);
@@ -2036,12 +2045,14 @@ function Team(){
         <div class="row between" style="align-items:flex-start"><div style="min-width:0"><h3>${p.name}${p.id===S.uid?html` <span class="pill t-info">أنت</span>`:''}${isAdm?html` <span class="pill t-yolk">مدير نظام</span>`:''}</h3><div class="small muted">${k!=='me'&&html`<${CodeTag} uid=${p.id}/> `}${isAdm?'مدير نظام':k==='me'?ROLE.manager:ROLE[r.role||'merch']}${p.empNo?' · رقم وظيفي '+p.empNo:''}</div></div>
           ${k==='wait'?html`<${Pill} st=${['بانتظار الاعتماد','warn']}/>`:k==='off'?html`<${Pill} st=${['موقوف','muted']}/>`:k==='ok'?(rep?html`<${Pill} st=${['اليوم '+rep.visits.length+' زيارات','ok']}/>`:html`<${Pill} st=${['معتمد','ok']}/>`):null}</div>
         <dl class="kv">${p.username&&html`<dt>المستخدم</dt><dd dir="ltr" style="text-align:end;justify-self:start">${p.username}</dd>`}<dt>الجوال</dt><dd><${Phone} n=${p.phone}/></dd>
-          ${k!=='me'&&html`<dt>${sp&&sp.list&&sp.list.length>1?'المشرفين':'المشرف'}</dt><dd>${sp?html`<${SupLine} sp=${sp}/>`:html`<span style="color:var(--bad)">غير محدد</span>`}</dd>`}
-          ${k!=='me'&&(()=>{const hh=HR(p.id);return html`<dt>الدوام</dt><dd><span dir="ltr">${hh.shiftStart} – ${hh.shiftEnd}</span> ${hh.custom?html`<span class="pill t-yolk">خاص</span>`:html`<span class="small muted">دوام الفريق</span>`}</dd>`})()}
+          ${k!=='me'&&r.role==='rep'&&(()=>{const cu=coordUidsOf(r);return html`<dt>${cu.length>1?'المنسقين':'المنسق'}</dt><dd>${cu.length?cu.map((u,i)=>html`${i?html`<br/>`:''}<${CodeTag} uid=${u}/> ${nameOf(u)}`):html`<span style="color:var(--bad)">غير محدد</span>`}</dd>`})()}
+          ${k!=='me'&&(r.role||'merch')==='merch'&&(()=>{const rp=repsOf(p.id);return rp.length?html`<dt>${rp.length>1?'المناديب':'المندوب'}</dt><dd>${rp.map(nameOf).join('، ')}</dd>`:null})()}
+          ${k!=='me'&&r.role!=='rep'&&html`<dt>${sp&&sp.list&&sp.list.length>1?'المشرفين':'المشرف'}</dt><dd>${sp?html`<${SupLine} sp=${sp}/>`:html`<span style="color:var(--bad)">غير محدد</span>`}</dd>`}
+          ${k!=='me'&&r.role!=='rep'&&(()=>{const hh=HR(p.id);return html`<dt>الدوام</dt><dd><span dir="ltr">${hh.shiftStart} – ${hh.shiftEnd}</span> ${hh.custom?html`<span class="pill t-yolk">خاص</span>`:html`<span class="small muted">دوام الفريق</span>`}</dd>`})()}
           ${S.canEdit&&k!=='me'&&(()=>{const n=s.empnotes.filter(x=>x.uid===p.id).length;return n?html`<dt>ملاحظات</dt><dd>${n} ملاحظة</dd>`:null})()}
           <dt>الموقع</dt><dd>${r.area||p.city||'—'}${r.mapUrl?html` · <a href=${r.mapUrl} target="_blank" rel="noopener">الخريطة</a>`:''}</dd>
-          ${k!=='me'&&html`<dt>الفروع</dt><dd>${nb}${r.repName?html` <span class="small muted">(${r.repName} في الملف)</span>`:''}</dd>`}</dl>
-        ${k!=='me'&&!sup&&html`<div class="row">${k==='wait'||k==='off'?html`<button class="btn sm pri" onClick=${()=>saveRole(p.id,{approved:true,disabledAt:null},'تم اعتماد '+p.name)}>اعتماد</button>`:''}<button class="btn sm" onClick=${()=>setE({uid:p.id,code:r.code||'',repName:r.repName||'',name:p.name||'',phone:p.phone||'',role:r.role||'merch',supervisorUids:supUids(r),manualSup:!!r.supName,supName:r.supName||'',supPhone:r.supPhone||'',area:r.area||'',mapUrl:r.mapUrl||'',notes:r.notes||'',approved:!!r.approved,shift:r.shift&&r.shift.shiftStart?{...HR(),...r.shift}:null})}>تعديل البيانات</button>
+          ${k!=='me'&&r.role!=='rep'&&html`<dt>الفروع</dt><dd>${nb}${r.repName?html` <span class="small muted">(${r.repName} في الملف)</span>`:''}</dd>`}</dl>
+        ${k!=='me'&&!sup&&html`<div class="row">${k==='wait'||k==='off'?html`<button class="btn sm pri" onClick=${()=>saveRole(p.id,{approved:true,disabledAt:null},'تم اعتماد '+p.name)}>اعتماد</button>`:''}<button class="btn sm" onClick=${()=>setE({uid:p.id,code:r.code||'',repName:r.repName||'',name:p.name||'',phone:p.phone||'',role:r.role||'merch',coordUids:coordUidsOf(r),supervisorUids:supUids(r),manualSup:!!r.supName,supName:r.supName||'',supPhone:r.supPhone||'',area:r.area||'',mapUrl:r.mapUrl||'',notes:r.notes||'',approved:!!r.approved,shift:r.shift&&r.shift.shiftStart?{...HR(),...r.shift}:null})}>تعديل البيانات</button>
           ${S.canEdit&&html`<button class="btn sm ghost" onClick=${()=>{S.noteFor=p.id;bump()}}>📝 ملاحظة</button>`}
           ${k==='ok'&&html`<${Confirm} cls="ghost sm" label="إيقاف" ask="إيقاف الحساب؟" onYes=${()=>saveRole(p.id,{approved:false,disabledAt:Date.now()},'تم إيقاف الحساب')}/>`}
           ${AD&&k0==='ok'&&html`<${Confirm} cls="ghost sm" label="👑 تعيين مدير نظام" ask=${'تعيين '+p.name+' مدير نظام؟ بيصير له نفس صلاحياتك كاملة: يشوف كل البيانات ويعتمد ويعدّل ويحذف.'} onYes=${()=>setAdmin(p,true)}/>`}</div>`}
@@ -2057,7 +2068,7 @@ function TeamSheet({e,setE,saveRole}){
     setBusy(true);try{
     const pr=S.profiles.find(p=>p.id===e.uid)||{};if(pr.name!==e.name.trim()||(pr.phone||'')!==e.phone)await W(()=>S.db.doc('profiles/'+e.uid).update({name:e.name.trim(),phone:e.phone,updatedAt:Date.now()}));
     if(e.repName){const bs=S.branches.filter(b=>b.repName===e.repName&&!b.merchUid);let n=0;for(const b of bs){await S.db.doc('branches/'+b.id).update({merchUid:e.uid});n++}if(n)toast('تم ربط '+n+' فرع بـ'+e.name)}
-    await saveRole(e.uid,{code:(e.code||'').trim().toUpperCase(),repName:e.repName||'',role:e.role,supervisorUids:e.supervisorUids,supervisorUid:e.supervisorUids[0]||'',supName:e.manualSup?e.supName.trim():'',supPhone:e.manualSup?e.supPhone:'',area:e.area,mapUrl:e.mapUrl,notes:e.notes,shift:e.shift?{shiftStart:e.shift.shiftStart,shiftEnd:e.shift.shiftEnd,grace:Math.max(0,+e.shift.grace||0),workDays:e.shift.workDays}:null},'تم حفظ بيانات '+e.name);setE(null)}catch(x){}setBusy(false)};
+    await saveRole(e.uid,{code:(e.code||'').trim().toUpperCase(),repName:e.repName||'',role:e.role,coordUids:e.role==='rep'?(e.coordUids||[]):[],supervisorUids:e.supervisorUids,supervisorUid:e.supervisorUids[0]||'',supName:e.manualSup?e.supName.trim():'',supPhone:e.manualSup?e.supPhone:'',area:e.area,mapUrl:e.mapUrl,notes:e.notes,shift:e.shift?{shiftStart:e.shift.shiftStart,shiftEnd:e.shift.shiftEnd,grace:Math.max(0,+e.shift.grace||0),workDays:e.shift.workDays}:null},'تم حفظ بيانات '+e.name);setE(null)}catch(x){}setBusy(false)};
   const tog=id=>setE({...e,supervisorUids:e.supervisorUids.includes(id)?e.supervisorUids.filter(x=>x!==id):[...e.supervisorUids,id]});
   const delEmp=async()=>{setBusy(true);try{for(const b of S.branches.filter(b=>b.merchUid===e.uid))await S.db.doc('branches/'+b.id).update({merchUid:''});
     await S.db.doc('roles/'+e.uid).delete().catch(()=>{});await S.db.doc('profiles/'+e.uid).delete();toast('تم حذف '+e.name+' وفك ربط فروعه');setE(null)}catch(x){toast(errMsg(x),'bad')}setBusy(false)};
@@ -2066,21 +2077,26 @@ function TeamSheet({e,setE,saveRole}){
       <${Fld} label="كود الموظف * (يحدده المدير)"><input id="tm-code" dir="ltr" placeholder="مثال: R07" value=${e.code} onInput=${x=>setE({...e,code:x.target.value})}/><//>
       <${Fld} label="الاسم"><input id="tm-name" value=${e.name} onInput=${x=>setE({...e,name:x.target.value})}/><//>
       <${Fld} label="جوال الموظف"><input id="tm-phone" dir="ltr" inputmode="tel" value=${e.phone} onInput=${x=>setE({...e,phone:x.target.value})}/><//>
-      <${Fld} label="الدور"><select id="tm-role" value=${e.role} onChange=${x=>setE({...e,role:x.target.value})}><option value="merch">${ROLE.merch}</option><option value="supervisor">${ROLE.supervisor}</option></select><//>
+      <${Fld} label="الدور"><select id="tm-role" value=${e.role} onChange=${x=>setE({...e,role:x.target.value})}><option value="merch">${ROLE.merch}</option><option value="supervisor">${ROLE.supervisor}</option><option value="rep">${ROLE.rep}</option></select><//>
     </div></section>
-    <${ShiftEditor} e=${e} setE=${setE}/>
+    ${e.role==='rep'&&(()=>{const cs=coordinators();const sel=e.coordUids||[];const tc=id=>setE({...e,coordUids:sel.includes(id)?sel.filter(x=>x!==id):[...sel,id]});
+      return html`<section class="sec"><h3>المنسقين المرتبطين بالمندوب <span class="sub">${sel.length||'—'}</span></h3>
+      <div class="chips" id="tm-coord" role="group" aria-label="المنسقين">${cs.map(u=>{const on=sel.includes(u);return html`<button type="button" class=${'chip'+(on?' on':'')} aria-pressed=${on} onClick=${()=>tc(u)}>${on?'✓ ':''}${nameOf(u)}${codeOf(u)?' · '+codeOf(u):''}</button>`})}</div>
+      ${!cs.length&&html`<div class="small muted">ما فيه منسقين معتمدين للحين.</div>`}
+      <div class="small muted">المندوب يشوف طلبات الشراء اللي يرفعها المنسقين المختارين بس، ويشوف مشاكل الفروع من كل المنسقين. للاطلاع فقط.</div></section>`})()}
+    ${e.role!=='rep'&&html`<${ShiftEditor} e=${e} setE=${setE}/>`}
     ${repNames().length>0&&html`<section class="sec"><h3>فروعه في ملف الفروع</h3><${Fld} label="اسمه في ملف الإكسل"><select id="tm-rep" value=${e.repName} onChange=${x=>setE({...e,repName:x.target.value})}><option value="">—</option>${repNames().map(n=>html`<option value=${n}>${n} · ${S.branches.filter(b=>b.repName===n).length} فرع (${S.branches.filter(b=>b.repName===n&&!b.merchUid).length} غير مربوط)</option>`)}</select><//><div class="small muted">عند الحفظ تنربط كل فروعه غير المربوطة بحسابه، وتصير تطلع له في «تقرير اليوم».</div></section>`}
-    <section class="sec"><h3>موقع المنسق</h3><div class="fgrid">
+    <section class="sec"><h3>${e.role==='rep'?'موقع المندوب':'موقع المنسق'}</h3><div class="fgrid">
       <${Fld} label="المدينة والحي أو نقطة الانطلاق"><input id="tm-area" value=${e.area} placeholder="مثال: الرياض – حي الملقا" onInput=${x=>setE({...e,area:x.target.value})}/><//>
       <${Fld} label="رابط الموقع على قوقل ماب"><input id="tm-map" dir="ltr" value=${e.mapUrl} placeholder="https://maps.app.goo.gl/…" onInput=${x=>setE({...e,mapUrl:x.target.value})}/><//>
     </div></section>
-    <section class="sec"><h3>المشرفين المسؤولين عنه <span class="sub">${e.supervisorUids.length+(e.manualSup?1:0)||'—'}</span></h3>
+    ${e.role!=='rep'&&html`<section class="sec"><h3>المشرفين المسؤولين عنه <span class="sub">${e.supervisorUids.length+(e.manualSup?1:0)||'—'}</span></h3>
       <div class="chips" id="tm-sup" role="group" aria-label="المشرفين">${sups.map(p=>{const on=e.supervisorUids.includes(p.id);return html`<button type="button" class=${'chip'+(on?' on':'')} aria-pressed=${on} onClick=${()=>tog(p.id)}>${on?'✓ ':''}${p.name}${p.id===S.uid?' (أنت)':''}</button>`})}
         <button type="button" class=${'chip'+(e.manualSup?' on':'')} aria-pressed=${!!e.manualSup} onClick=${()=>setE({...e,manualSup:!e.manualSup})}>${e.manualSup?'✓ ':''}مشرف ما عنده حساب…</button></div>
       ${e.manualSup&&html`<div class="fgrid pop-in">
         <${Fld} label="اسم المشرف"><input id="tm-supn" value=${e.supName} onInput=${x=>setE({...e,supName:x.target.value})}/><//>
         <${Fld} label="جوال المشرف (يظهر للمنسق)"><input id="tm-supp" dir="ltr" inputmode="tel" value=${e.supPhone} onInput=${x=>setE({...e,supPhone:x.target.value})}/><//></div>`}
-      <div class="small muted">تقدر تختار أكثر من مشرف، وكل واحد منهم يشوف هذا المنسق في صفحته. جوال كل مشرف يظهر للمنسق من حسابه. إذا ما حددت أحد، يظهر للمنسق مسؤول المنطقة لفروعه.</div></section>
+      <div class="small muted">تقدر تختار أكثر من مشرف، وكل واحد منهم يشوف هذا المنسق في صفحته. جوال كل مشرف يظهر للمنسق من حسابه. إذا ما حددت أحد، يظهر للمنسق مسؤول المنطقة لفروعه.</div></section>`}
     <${Fld} label="ملاحظات عامة (يشوفها الفريق)"><textarea value=${e.notes} onInput=${x=>setE({...e,notes:x.target.value})}></textarea><//>
     <${EmpNotes} uid=${e.uid}/>
   <//>`;
@@ -2316,7 +2332,7 @@ function VisitsExportSheet({f,onClose}){
       else if(kind==='csv')await saveFile('زيارات_شامل_'+o.from+'_'+o.to+'.csv',visitsCsv(reps));
       else{const h=await visitsReportHtml(o,reps,setBusy);setBusy('جاري التنزيل…');await saveFile('تقرير_الزيارات_'+o.from+'_'+o.to+'.html',new Blob([h],{type:'text/html;charset=utf-8'}))}
     }catch(e){console.error(e);toast('تعذّر تجهيز التقرير','bad')}setBusy('')};
-  const merchs=isSup()?teamScope():S.roles.filter(r=>r.approved).map(r=>r.id);
+  const merchs=isSup()?teamScope():S.roles.filter(r=>r.approved&&r.role!=='rep').map(r=>r.id);
   return html`<${Sheet} title="تصدير تقرير الزيارات" sub="كل تفاصيل الزيارات مع الصور: الكميات والأسعار والنفاد والمشاكل والمتابعة والمنافسين وقراءة الذكاء الاصطناعي والدوام" onClose=${()=>!busy&&onClose()}
     footer=${html`<div class="stack grow" style="gap:6px"><button class="btn pri" disabled=${!!busy} onClick=${()=>run('html')}>${busy?html`<span class="spin"></span> ${busy}`:'⬇ تنزيل التقرير بالصور'}</button><button class="btn" disabled=${!!busy} onClick=${()=>run('zip')}>🖼 تنزيل الصور الأصلية (ZIP) مرتبة حسب اليوم والفرع</button><button class="btn ghost sm" disabled=${!!busy} onClick=${()=>run('csv')}>⬇ نفس البيانات بملف Excel (CSV) بدون صور</button></div>`}>
     <div class="seg">${P.map(([k,l,[a,b]])=>html`<button type="button" class=${o.from===a&&o.to===b?'on':''} onClick=${()=>setO({...o,from:a,to:b})}>${l}</button>`)}</div>
@@ -2394,9 +2410,9 @@ function Account(){
       ${window.APP_USERNAME&&html`<div class="small muted">اسم المستخدم: <b dir="ltr">${window.APP_USERNAME}</b></div>`}
       <dl class="kv"><dt>الجوال</dt><dd><${Phone} n=${s.profile.phone}/></dd><dt>الرقم الوظيفي</dt><dd>${s.profile.empNo||'—'}</dd></dl></div>
     ${supRegs.length>0&&html`<div class="card"><h2>المناطق تحت إشرافك</h2><div class="chips">${supRegs.map(r=>html`<span class="pill t-info">${r.name} · ${s.branches.filter(b=>b.regionId===r.id).length} فرع</span>`)}</div></div>`}
-    ${role!=='manager'&&html`<${MyCard} uid=${s.uid}/>`}
-    <div class="card flat"><div style="padding:14px 16px 0"><h2>فروعي وجدول الزيارة <span class="sub">${my.length} فرع</span></h2></div>
-      ${my.length?html`<div class="tw"><table><thead><tr><th>الفرع</th><th>المدينة</th><th>أيام الزيارة</th><th>الموقع</th></tr></thead><tbody>${my.map(b=>html`<tr><td>${branchName(b.id)}${b.contact?html`<div class="muted small">${b.contact}</div>`:''}</td><td>${b.city||'—'}</td><td class="small">${(b.visitDays||[]).sort().map(d=>DAYS[d]).join('، ')||'—'}</td><td>${b.mapUrl?html`<a href=${b.mapUrl} target="_blank" rel="noopener">الخريطة</a>`:'—'}</td></tr>`)}</tbody></table></div>`:html`<${Empty} t="ما تم ربطك بفروع بعد"/>`}</div>
+    ${role==='rep'?html`<${RepCard} uid=${s.uid}/>`:role!=='manager'&&html`<${MyCard} uid=${s.uid}/>`}
+    ${role!=='rep'&&html`<div class="card flat"><div style="padding:14px 16px 0"><h2>فروعي وجدول الزيارة <span class="sub">${my.length} فرع</span></h2></div>
+      ${my.length?html`<div class="tw"><table><thead><tr><th>الفرع</th><th>المدينة</th><th>أيام الزيارة</th><th>الموقع</th></tr></thead><tbody>${my.map(b=>html`<tr><td>${branchName(b.id)}${b.contact?html`<div class="muted small">${b.contact}</div>`:''}</td><td>${b.city||'—'}</td><td class="small">${(b.visitDays||[]).sort().map(d=>DAYS[d]).join('، ')||'—'}</td><td>${b.mapUrl?html`<a href=${b.mapUrl} target="_blank" rel="noopener">الخريطة</a>`:'—'}</td></tr>`)}</tbody></table></div>`:html`<${Empty} t="ما تم ربطك بفروع بعد"/>`}</div>`}
     <div class="appver"><span>إصدار التطبيق</span> <b dir="ltr">${APP_VERSION}</b> · <button type="button" class="btn sm ghost" onClick=${hardReload}>تحديث الصفحة</button></div>`;
 }
 
@@ -2739,11 +2755,43 @@ function POs(){
       :html`<${Empty} t=${f.date?'لا توجد طلبات لهذا اليوم':'لا توجد طلبات'}><button class="btn" onClick=${()=>setOpen({isNew:true,po:blank})}>＋ طلب جديد</button><//>`}</div>
     ${open&&html`<${POSheet} po=${open.po} isNew=${open.isNew} mgr=${mgr} onClose=${()=>setOpen(null)}/>`}`;
 }
-function POSheet({po,isNew,mgr,onClose}){
+/* v30: sales rep: POs raised by their coordinators (read only) */
+function RepPOs(){
+  const s=useS();const cu=coordUidsOf(roleOf(S.uid));const set=new Set(cu);
+  const[f,setF]=useState({from:addDays(today(),-6),to:'',coord:'',status:'',q:''});const[open,setOpen]=useState(null);
+  useEffect(()=>widenRange(f.from),[f.from]);
+  useEffect(()=>{if(!s.gotoPo)return;const p=s.pos.find(x=>x.id===s.gotoPo);if(p){S.gotoPo=null;setOpen(p)}},[s.gotoPo,s.pos]);
+  if(!cu.length)return html`<h1>طلبات الشراء</h1><div class="card"><${Empty} t="ما تم ربطك بمنسق للحين. المدير يحدد المنسقين اللي تتابع طلباتهم من «الفريق» ← تعديل البيانات."/></div>`;
+  const all=s.pos.filter(p=>set.has(p.createdBy));
+  const rows=all.filter(p=>(!f.from||(p.deliveryDate||'')>=f.from)&&(!f.to||(p.deliveryDate||'')<=f.to)&&(!f.coord||p.createdBy===f.coord)&&(!f.status||(p.status||'new')===f.status)&&(!f.q||(p.number||'').includes(f.q)||branchName(p.branchId).includes(f.q)))
+    .sort((a,b)=>(b.deliveryDate||'').localeCompare(a.deliveryDate||'')||((b.createdAt||0)-(a.createdAt||0)));
+  const totals=products().map(p=>({p,q:rows.reduce((a,o)=>a+(+(o.items||{})[p.id]||0),0),r:rows.reduce((a,o)=>a+(+(o.received||{})[p.id]||0),0)})).filter(x=>x.q);
+  return html`<div><h1>طلبات الشراء</h1><div class="muted small">طلبات الشراء اللي يرفعها المنسقين المرتبطين فيك، وحالتها والكمية المنزلة فعلياً. للاطلاع فقط.</div></div>
+    <${RepCard} uid=${S.uid}/>
+    <div class="filters card">
+      <${Fld} label="التوريد من"><input type="date" value=${f.from} onInput=${e=>setF({...f,from:e.target.value})}/><//>
+      <${Fld} label="إلى"><input type="date" value=${f.to} onInput=${e=>setF({...f,to:e.target.value})}/><//>
+      ${cu.length>1&&html`<${Fld} label="المنسق"><select value=${f.coord} onChange=${e=>setF({...f,coord:e.target.value})}><option value="">الكل</option>${cu.map(u=>html`<option value=${u}>${nameOf(u)}</option>`)}</select><//>`}
+      <${Fld} label="الحالة"><select value=${f.status} onChange=${e=>setF({...f,status:e.target.value})}><option value="">الكل</option>${Object.entries(PO_ST).map(([k,v])=>html`<option value=${k}>${v[0]}</option>`)}</select><//>
+      <${Fld} label="بحث برقم الطلب أو الفرع"><input value=${f.q} onInput=${e=>setF({...f,q:e.target.value})}/><//>
+    </div>
+    ${totals.length>0&&html`<div class="card"><h2>إجمالي الكميات <span class="sub">المطلوب / المنزل فعلياً</span></h2><div class="chips">${totals.map(x=>html`<span class="pill t-muted">${x.p.name}: ${num(x.q)} / ${num(x.r)}</span>`)}</div></div>`}
+    <div class="card flat">${rows.length?html`<div class="tw"><table><thead><tr><th>رقم الطلب</th><th>الفرع</th><th>المنسق</th><th>التوريد</th><th class="n">المطلوب</th><th class="n">المنزل فعلياً</th><th class="n">الفرق</th><th>الحالة</th></tr></thead><tbody>
+      ${rows.map(p=>html`<tr class="click" onClick=${()=>setOpen(p)}><td><b>${p.number||'—'}</b></td><td>${branchName(p.branchId)}</td><td class="small"><${CodeTag} uid=${p.createdBy}/> ${nameOf(p.createdBy)}</td><td>${fmtDate(p.deliveryDate)}</td><td class="n">${num(sum(p.items))}</td><td class="n">${p.received&&Object.keys(p.received).length?num(sum(p.received)):'—'}</td><td class="n"><${DiffCell} d=${poDiff(p)}/></td><td><${Pill} st=${PO_ST[p.status||'new']}/></td></tr>`)}</tbody></table></div>`
+      :html`<${Empty} t="لا توجد طلبات من منسقينك بهذه الفلاتر"/>`}</div>
+    ${open&&html`<${POSheet} po=${s.pos.find(x=>x.id===open.id)||open} ro=${true} onClose=${()=>setOpen(null)}/>`}`;
+}
+/* the coordinators a sales rep follows, with phones */
+function RepCard({uid}){
+  const cu=coordUidsOf(roleOf(uid));
+  return html`<div class="card mycard"><div class="mc-grid"><div class="mc-item"><span class="mc-l">${cu.length>1?'منسقيني':'منسقي'}</span>
+    ${cu.length?cu.map(u=>html`<div><${CodeTag} uid=${u}/> <b>${nameOf(u)}</b> ${phoneOf(u)?html`<${Phone} n=${phoneOf(u)}/>`:''}</div>`):html`<b>لم يُحدد بعد</b>`}</div></div></div>`;
+}
+function POSheet({po,isNew,mgr,ro,onClose}){
   const[p,setP]=useState(()=>({...clone2(po),items:clone2(po.items||{}),received:clone2(po.received||{})}));const[busy,setBusy]=useState(false);
   const prods=products();const id=po.id||rid();const st=p.status||'new';
-  const editable=mgr||isNew||['pending','returned'].includes(po.status);
-  const canRecv=!isNew&&st!=='rejected';
+  const editable=!ro&&(mgr||isNew||['pending','returned'].includes(po.status));
+  const canRecv=!ro&&!isNew&&st!=='rejected';
   const brs=scopeBranches().filter(b=>b.active!==false);
   const setQ=(k,pid,v)=>setP({...p,[k]:{...(p[k]||{}),[pid]:v===''?'':+v}});
   const save=async(extra,msg)=>{if(!p.branchId)return toast('اختر الفرع','bad');if(!sum(p.items))return toast('اكتب الكمية المطلوبة','bad');setBusy(true);
@@ -2753,7 +2801,7 @@ function POSheet({po,isNew,mgr,onClose}){
   const del=()=>delDoc('pos/'+id,'تم حذف الطلب').then(onClose);
   const trips=S.trips.filter(t=>t.date===p.deliveryDate);
   const anyRecv=prods.some(x=>hasNum((p.received||{})[x.id]));
-  const footer=mgr?html`<button class="btn pri grow" disabled=${busy} onClick=${()=>save()}>حفظ</button>
+  const footer=ro?null:mgr?html`<button class="btn pri grow" disabled=${busy} onClick=${()=>save()}>حفظ</button>
       ${!isNew&&st==='pending'&&html`<button class="btn yolk" disabled=${busy} onClick=${()=>save({status:sum(p.received)?recvStatus():'approved',decidedBy:S.uid,decidedAt:Date.now()},'تمت الموافقة على الطلب')}>موافقة</button><button class="btn danger" disabled=${busy} onClick=${()=>save({status:'rejected',decidedBy:S.uid,decidedAt:Date.now()},'تم رفض الطلب')}>رفض</button>`}
       ${!isNew&&html`<${Confirm} label="حذف" onYes=${del}/>`}`
     :editable?html`<button class="btn pri grow" disabled=${busy} onClick=${()=>save({status:'pending',submittedAt:Date.now()},'تم إرسال الطلب للمدير للموافقة')}>${po.status==='returned'?'إعادة الإرسال للمدير':'إرسال للمدير للموافقة'}</button>${!isNew&&html`<${Confirm} label="حذف" onYes=${del}/>`}`
@@ -2782,7 +2830,7 @@ function POSheet({po,isNew,mgr,onClose}){
     <${Fld} label="ملاحظات"><textarea disabled=${!editable} value=${p.notes} onInput=${e=>setP({...p,notes:e.target.value})}></textarea><//>
     <section class="sec"><h3>صور الطلب <span class="muted small">اختياري: صورة الطلب أو الفاتورة أو الرف، من الكاميرا أو من الألبوم</span></h3>
       <${Photos} ids=${p.photos} label="صورة طلب الشراء" gallery onChange=${(editable||canRecv)?(ids=>setP(x=>({...x,photos:ids}))):null}/></section>
-    ${mgr&&!isNew&&p.byRep&&html`<div class="row"><${ReturnBtn} to=${p.createdBy} kind="po" label="إعادة الطلب للمنسق للتعديل" ref=${{poId:id,label:'طلب '+(p.number||'')+' · '+branchName(p.branchId)}} onSent=${m=>S.db.doc('pos/'+id).update({status:'returned',returnNote:m,returnedAt:Date.now()}).then(onClose)}/></div>`}
+    ${mgr&&!ro&&!isNew&&p.byRep&&html`<div class="row"><${ReturnBtn} to=${p.createdBy} kind="po" label="إعادة الطلب للمنسق للتعديل" ref=${{poId:id,label:'طلب '+(p.number||'')+' · '+branchName(p.branchId)}} onSent=${m=>S.db.doc('pos/'+id).update({status:'returned',returnNote:m,returnedAt:Date.now()}).then(onClose)}/></div>`}
   <//>`;
 }
 
@@ -2963,11 +3011,11 @@ function RegCard({p,saveRole}){
   const r=roleOf(p.id);const[code,setCode]=useState(r.code||'');const[busy,setBusy]=useState(false);
   const go=async role=>{const c=code.trim().toUpperCase();if(!c)return toast('حدد كود الموظف أولاً','bad');
     if(S.roles.some(x=>x.id!==p.id&&String(x.code||'').trim().toUpperCase()===c))return toast('الكود '+c+' مستخدم لموظف ثاني','bad');
-    setBusy(true);try{await saveRole(p.id,{approved:true,disabledAt:null,role,code:c},'تم اعتماد '+p.name+' '+(role==='supervisor'?'كمشرف':'كمنسق'))}catch(e){}setBusy(false)};
+    setBusy(true);try{await saveRole(p.id,{approved:true,disabledAt:null,role,code:c},'تم اعتماد '+p.name+' '+(role==='supervisor'?'كمشرف':role==='rep'?'كمندوب':'كمنسق'))}catch(e){}setBusy(false)};
   return html`<div class="card regcard"><div class="row between" style="align-items:flex-start"><div><h3>${p.name}</h3><div class="small muted">سجّل ${p.createdAt?fmtTs(p.createdAt):''}</div></div><${Pill} st=${['جديد','warn']}/></div>
     <dl class="kv"><dt>الجوال</dt><dd><${Phone} n=${p.phone}/></dd>${p.username&&html`<dt>المستخدم</dt><dd dir="ltr" style="text-align:end;justify-self:start">${p.username}</dd>`}<dt>الرقم الوظيفي</dt><dd>${p.empNo||'—'}</dd><dt>المدينة</dt><dd>${p.city||'—'}</dd></dl>
     <div class="row"><input class="inp" style="width:130px" dir="ltr" placeholder="كود الموظف" aria-label="كود الموظف" value=${code} onInput=${e=>setCode(e.target.value)}/>
-      <button class="btn sm pri" disabled=${busy} onClick=${()=>go('merch')}>اعتماد كمنسق</button><button class="btn sm yolk" disabled=${busy} onClick=${()=>go('supervisor')}>اعتماد كمشرف</button></div></div>`;
+      <button class="btn sm pri" disabled=${busy} onClick=${()=>go('merch')}>اعتماد كمنسق</button><button class="btn sm yolk" disabled=${busy} onClick=${()=>go('supervisor')}>اعتماد كمشرف</button><button class="btn sm" disabled=${busy} onClick=${()=>go('rep')}>اعتماد كمندوب</button></div></div>`;
 }
 function RegWatch(){
   const s=useS();const seen=useRef(null);
@@ -3163,6 +3211,7 @@ function Rules(){
 /* ---------------- shell ---------------- */
 const TABS={
   merch:[['today','تقرير اليوم',Today],['challenge','تحدي الأسعار',Challenge],['history','سجلي',History],['pos','طلبات الشراء',POs],['trips','الشاحنات',Trips],['rules','المتطلبات والحوافز',Rules],['account','حسابي',Account]],
+  rep:[['pos','طلبات الشراء',RepPOs],['issues','مشاكل الفروع',Issues],['account','حسابي',Account]],
   supervisor:[['follow','المتابعة السريعة',Follow],['dash','لوحة المتابعة',Dash],['hr','الحضور والحوافز',Hr],['perf','أداء الفريق',Perf],['reports','الزيارات',Reports],['issues','المتابعة',Issues],['prices','أسعار المنافسين',Prices],['challenge','تحدي الأسعار',Challenge],['pos','طلبات الشراء',POs],['trips','الشاحنات',Trips],['team','فريقي',Team],['today','زيارتي',Today],['account','حسابي',Account]],
   manager:[['follow','المتابعة السريعة',Follow],['dash','لوحة المتابعة',Dash],['hr','الحضور والحوافز',Hr],['perf','أداء الفريق',Perf],['reports','الزيارات',Reports],['issues','المتابعة',Issues],['prices','أسعار المنافسين',Prices],['challenge','تحدي الأسعار',Challenge],['pos','طلبات الشراء',POs],['trips','الشاحنات والرحلات',Trips],['branches','المناطق والفروع',Branches],['team','الفريق',Team],['config','الإعدادات',Config],['account','حسابي',Account]]
 };
@@ -3181,7 +3230,7 @@ function App(){
   if(body)return html`<div class="wrap">${body}</div><${Overlays}/>`;
   const vr=viewRole();const tabs=TABS[vr];const cur=tabs.find(t=>t[0]===tab)||tabs[0];const C=cur[2];
   const openFu=vr!=='merch'?openIssues():0;
-  const pendPO=vr!=='merch'?s.pos.filter(p=>p.status==='pending'&&scopeBranches().some(b=>b.id===p.branchId)).length:0;
+  const pendPO=vr!=='merch'&&vr!=='rep'?s.pos.filter(p=>p.status==='pending'&&scopeBranches().some(b=>b.id===p.branchId)).length:0;
   const chOpen=vr==='merch'?chainsFor().mine.filter(c=>!pwOn(today()).some(x=>x.chain===c)).length:0;
   const pend=vr==='manager'?s.profiles.filter(p=>!roleOf(p.id).approved&&!roleOf(p.id).disabledAt&&p.id!==s.uid).length:0;
   return html`<header class="top"><div class="wrap">
@@ -3205,6 +3254,11 @@ const GUIDE={
     ['🏆','4. تحدي الأسعار: 5 نقاط','أول منسق يصوّر أسعار البيض في براند يكسب 5 نقاط، وينقفل البراند للكل، ويفتح من جديد كل يومين.','challenge'],
     ['⭐','5. تابع نقاطك','في «المتطلبات والحوافز» تشوف نقاطك وفئتك ودوامك ومهمات اليوم.','rules'],
     ['✅','6. أنهِ يومك','آخر شيء: صورة نهاية الدوام، وبعدها «إرسال التقرير». وإذا طلب منك المدير تعديل يطلع لك في الجرس 🔔.','today']],
+  rep:[
+    ['👋','أهلاً فيك','دليل سريع لصفحات المندوب. تقدر تغيّر اللغة من الزر فوق.',null],
+    ['📦','1. طلبات الشراء','تشوف طلبات الشراء اللي يرفعها المنسقين المرتبطين فيك: الفرع، الكمية المطلوبة والمنزلة فعلياً، والحالة.','pos'],
+    ['⚠️','2. مشاكل الفروع','صفحة مستقلة فيها كل المشاكل اللي سجّلها كل المنسقين في الفروع، مع الصور وحالة المتابعة.','issues'],
+    ['👤','3. حسابي','بياناتك والمنسقين المرتبطين فيك مع جوالاتهم.','account']],
   supervisor:[
     ['👋','أهلاً فيك','دليل سريع لمتابعة فريقك من التطبيق.',null],
     ['🚦','1. المتابعة السريعة','كل منسق بإشارة: أخضر تمام، أصفر يحتاج انتباه، أحمر متأخر أو ما بدأ. اتصل أو اطلب تحديث بضغطة.','follow'],
@@ -3263,7 +3317,7 @@ function CountUp({k}){
 /* ---------------- auto update ----------------
    APP_VERSION goes up with every publish. The manager's page records the newest version in
    settings/app; every open phone listens to that doc live and reloads itself onto the new copy. */
-const APP_VERSION=26;
+const APP_VERSION=27;
 const newerVersion=()=>S.appInfo&&+S.appInfo.version>APP_VERSION?+S.appInfo.version:0;
 function hardReload(){location.reload()}
 function UpdateWatch(){
