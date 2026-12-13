@@ -891,11 +891,25 @@ URX.push([/^آخر صفين · عبوات 30 حبة(?: · منتجاتنا (\d+)
 ENX.push([/^آخر صفين · عبوات 30 حبة(?: · منتجاتنا (\d+) من (\d+) واجهة)?$/,m=>'Bottom two rows · 30-egg packs'+(m[1]?' · ours '+m[1]+' of '+m[2]+' facings':'')]);
 Object.assign(UR,{"صوّر آخر صفين من رف البيض قبل وبعد الترتيب. الذكاء الاصطناعي يقرأ عبوات 30 حبة بس (لنا وللمنافسين)، ويحسب حصة الرف، ويعبّي النموذج عنك.": "انڈوں کے ریک کی آخری دو قطاروں کی ترتیب سے پہلے اور بعد تصویر لیں۔ AI صرف 30 انڈوں کے پیک پڑھتا ہے (ہمارے اور مقابل کمپنیوں کے)، شیلف شیئر نکالتا ہے اور فارم بھر دیتا ہے۔"});
 Object.assign(EN,{"صوّر آخر صفين من رف البيض قبل وبعد الترتيب. الذكاء الاصطناعي يقرأ عبوات 30 حبة بس (لنا وللمنافسين)، ويحسب حصة الرف، ويعبّي النموذج عنك.": "Photograph the bottom two rows of the egg shelf before and after arranging. AI reads 30-egg packs only (ours and competitors'), calculates shelf share and fills the form for you."});
+Object.assign(UR,{"📷 الصورة ما تنفع للقراءة. أعد تصوير الرف.": "📷 تصویر پڑھنے کے قابل نہیں۔ ریک کی دوبارہ تصویر لیں۔", "الزاوية الصحيحة للتصوير": "تصویر لینے کا درست زاویہ", "قف مقابل الرف مباشرة، مو من الجنب": "ریک کے بالکل سامنے کھڑے ہوں، سائیڈ سے نہیں", "ابعد متر إلى متر ونص تقريباً": "تقریباً ایک سے ڈیڑھ میٹر دور رہیں", "نزّل الجوال لمستوى آخر صفين (انحني أو انزل على ركبتك)": "فون کو آخری دو قطاروں کی اونچائی تک نیچے لائیں (جھکیں یا گھٹنے پر بیٹھیں)", "امسك الجوال بالعرض وخلّه موازي للرف بدون ميلان": "فون کو افقی (لیٹا) پکڑیں اور ریک کے متوازی رکھیں، بغیر جھکاؤ", "خلّ آخر صفين يعبّون الصورة من أول الرف لآخره": "آخری دو قطاریں ریک کے شروع سے آخر تک پوری تصویر میں آئیں", "طفّ الفلاش إذا فيه انعكاس على البطاقات": "اگر قیمت کے ٹیگز پر چمک آئے تو فلیش بند کریں", "الصورة ما تنفع، فما انكتبت حصة الرف. أعد التصوير واقرأ الرف مرة ثانية": "تصویر درست نہیں، اس لیے شیلف شیئر نہیں لکھا گیا۔ دوبارہ تصویر لیں اور ریک پھر سے پڑھیں"});
+Object.assign(EN,{"📷 الصورة ما تنفع للقراءة. أعد تصوير الرف.": "📷 This photo can't be read. Please retake the shelf photo.", "الزاوية الصحيحة للتصوير": "The right angle for the photo", "قف مقابل الرف مباشرة، مو من الجنب": "Stand directly facing the shelf, not from the side", "ابعد متر إلى متر ونص تقريباً": "Stay about 1 to 1.5 metres away", "نزّل الجوال لمستوى آخر صفين (انحني أو انزل على ركبتك)": "Lower the phone to the level of the bottom two rows (bend or kneel)", "امسك الجوال بالعرض وخلّه موازي للرف بدون ميلان": "Hold the phone sideways (landscape), parallel to the shelf, with no tilt", "خلّ آخر صفين يعبّون الصورة من أول الرف لآخره": "Make the bottom two rows fill the photo from one end of the shelf to the other", "طفّ الفلاش إذا فيه انعكاس على البطاقات": "Turn off the flash if it reflects on the price tags", "الصورة ما تنفع، فما انكتبت حصة الرف. أعد التصوير واقرأ الرف مرة ثانية": "The photo isn't usable, so the shelf share wasn't filled in. Retake it and read the shelf again"});
+Object.assign(UR,{"تجربة النظام كـ": "سسٹم آزمائیں بطور", "ما قدر يقرأ": "پڑھ نہیں سکا", "طلب من المنسقين": "کوآرڈینیٹرز کے آرڈرز", "منسقينه": "اس کے کوآرڈینیٹرز"});
+Object.assign(EN,{"تجربة النظام كـ": "Try the system as", "ما قدر يقرأ": "Couldn't read", "طلب من المنسقين": "orders from coordinators", "منسقينه": "Coordinators"});
+URX.push([/^(\d+) مندوب · المشاكل والطلبات اللي استلموها$/,m=>m[1]+' سیلز ریپ · ان کے لیے گئے مسائل اور آرڈرز']);ENX.push([/^(\d+) مندوب · المشاكل والطلبات اللي استلموها$/,m=>m[1]+' sales reps · issues and orders they took']);
+URX.push([/^مستلم حالياً (\d+) مشكلة و(\d+) طلب(?: · أنهى (\d+))?$/,m=>'ابھی ذمہ داری میں '+m[1]+' مسائل اور '+m[2]+' آرڈرز'+(m[3]?' · '+m[3]+' مکمل':'')]);ENX.push([/^مستلم حالياً (\d+) مشكلة و(\d+) طلب(?: · أنهى (\d+))?$/,m=>'Currently holding '+m[1]+' issues and '+m[2]+' orders'+(m[3]?' · '+m[3]+' done':'')]);
+URX.push([/^(\d+) مشكلة · (\d+) طلب$/,m=>m[1]+' مسائل · '+m[2]+' آرڈرز']);ENX.push([/^(\d+) مشكلة · (\d+) طلب$/,m=>m[1]+' issues · '+m[2]+' orders']);
+URX.push([/^\(أنهى (\d+)\)$/,m=>'('+m[1]+' مکمل)']);ENX.push([/^\(أنهى (\d+)\)$/,m=>'('+m[1]+' done)']);
+URX.push([/^(\d+) مشكلة مفتوحة ما استلمها أحد\.$/,m=>m[1]+' کھلے مسائل کسی نے نہیں لیے۔']);ENX.push([/^(\d+) مشكلة مفتوحة ما استلمها أحد\.$/,m=>m[1]+' open issues nobody has taken.']);
+URX.push([/^(\d+) منسق(?: · (\d+) مندوب)?$/,m=>m[1]+' کوآرڈینیٹر'+(m[2]?' · '+m[2]+' سیلز ریپ':'')]);ENX.push([/^(\d+) منسق(?: · (\d+) مندوب)?$/,m=>m[1]+' coordinators'+(m[2]?' · '+m[2]+' sales reps':'')]);
+URX.push([/^(\d+) د$/,m=>m[1]+' منٹ']);ENX.push([/^(\d+) د$/,m=>m[1]+' min']);
+URX.push([/^مطلوب (.+)$/,m=>'مطلوبہ '+(trIn(m[1])||m[1])]);ENX.push([/^مطلوب (.+)$/,m=>'Ordered '+(trIn(m[1])||m[1])]);
+URX.push([/^منزل (.+)$/,m=>'اتارا گیا '+(trIn(m[1])||m[1])]);ENX.push([/^منزل (.+)$/,m=>'Delivered '+(trIn(m[1])||m[1])]);
 const DAY_RE=/الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت/g;
 const TR_D=LANG==='en'?EN:UR,TR_X=LANG==='en'?ENX:URX,TR_DAY=LANG==='en'?DAY_EN:DAY_UR;
 function trIn(s){if(TR_D[s]!=null)return TR_D[s];for(const[re,f]of TR_X){const m=s.match(re);if(m)return f(m)}
   if(s.includes(' · ')){const ps=s.split(' · ');const tr=ps.map(p=>/[ء-ي]/.test(p)?trIn(p.trim()):p);if(tr.every(x=>x!=null)&&tr.some((x,i)=>x!==ps[i]))return tr.join(' · ')}
-  const t=s.replace(DAY_RE,d=>TR_DAY[d]);return t!==s?t:null}
+  if(s.includes('، ')){const ps=s.split('، ');const tr=ps.map(p=>/[ء-ي]/.test(p)?trIn(p.trim()):p);if(tr.every(x=>x!=null)&&tr.some((x,i)=>x!==ps[i]))return tr.join(LANG==='en'?', ':'، ')}
+  const t=s.replace(DAY_RE,d=>TR_DAY[d]);return t!==s?pun(t):null}
 const pun=LANG==='en'?x=>x.replace(/،/g,',').replace(/؛/g,';').replace(/«/g,'“').replace(/»/g,'”'):x=>x; // Arabic punctuation around translated text
 function trStr(s){
   if(!s||!/[ء-ي]/.test(s))return null;
@@ -1226,6 +1240,11 @@ async function analyzeShelf(v,onText){
 أنواع المشاكل المسموحة (اختر منها فقط): ${L('issueTypes').join('، ')}
 أنواع العروض المسموحة: ${L('promoTypes').join('، ')}
 
+أول خطوة: قيّم جودة الصور قبل القراءة، واكتب النتيجة في photo.
+photo.ok = false إذا: الصفين السفليين مو ظاهرين كاملين من طرف لطرف، أو الصورة ضبابية أو مهزوزة، أو مأخوذة من فوق أو بزاوية مائلة تمنع عدّ الواجهات، أو بعيدة لدرجة ما تنقرأ العلامات والأسعار، أو قريبة لدرجة تقص جزء من الصفين، أو فيها انعكاس فلاش أو إضاءة سيئة تغطي البطاقات، أو شيء يحجب الرف (عربية، شخص، كراتين).
+إذا ok = false: اكتب المشاكل في problems بكلمات قصيرة، واكتب في retake تعليمات إعادة التصوير للمنسق بلغة بسيطة: وين يوقف، وكم يبعد، وعلى أي ارتفاع يمسك الجوال، وإيش لازم يطلع في الصورة. والزاوية الصحيحة: يوقف مقابل الرف مباشرة (مو من الجنب)، على بعد متر إلى متر ونص تقريباً، ينزل الجوال لمستوى الصفين السفليين (ينحني أو ينزل على ركبته)، يمسك الجوال بالعرض وموازي للرف بدون ميلان، والصفين السفليين يعبّون الصورة من أول الرف لآخره، والفلاش مطفي إذا فيه انعكاس. إذا الرف طويل يصوّره على أكثر من صورة متتالية.
+إذا ok = false كمّل القراءة بقدر ما تقدر، بس لا تخمّن الأرقام.
+
 نطاق القراءة (إلزامي):
 1. اقرأ آخر صفين فقط من رف البيض: الصفين السفليين (الأقرب للأرض). تجاهل كل الصفوف اللي فوقهم تماماً.
 2. في هذين الصفين اقرأ عبوات 30 حبة فقط (طبق/كرتون 30 بيضة)، لنا وللمنافسين. تجاهل عبوات 6 و10 و12 و15 وغيرها.
@@ -1236,11 +1255,12 @@ async function analyzeShelf(v,onText){
 لا تخمّن: أي رقم غير مقروء بوضوح اكتبه null واذكره في unreadable. اذكر فقط المنتجات التي تظهر فعلاً.
 
 أجب بـ JSON فقط بهذا الشكل:
-{"summary":"ملخص عربي من جملتين أو ثلاث","summaryUr":"نفس الملخص مترجم إلى الأردية (Urdu) بلغة بسيطة وصحيحة","actionsUr":["نفس التوصيات بالأردية"],"summaryEn":"نفس الملخص بالإنجليزي (English) بلغة بسيطة وصحيحة","actionsEn":["نفس التوصيات بالإنجليزي"],"condition":"ممتاز|جيد|متوسط|ضعيف","score":0-100,"rowsSeen":2,"ourFacings30":رقم,"totalFacings30":رقم,"sharePct":رقم,"shareNote":"كيف حسبت الحصة في جملة قصيرة",
+{"summary":"ملخص عربي من جملتين أو ثلاث","summaryUr":"نفس الملخص مترجم إلى الأردية (Urdu) بلغة بسيطة وصحيحة","actionsUr":["نفس التوصيات بالأردية"],"summaryEn":"نفس الملخص بالإنجليزي (English) بلغة بسيطة وصحيحة","actionsEn":["نفس التوصيات بالإنجليزي"],"photo":{"ok":true/false,"problems":["مشاكل الصورة بالعربي"],"problemsUr":["نفسها بالأردية"],"problemsEn":["نفسها بالإنجليزي"],"retake":"تعليمات إعادة التصوير بالعربي أو null","retakeUr":"نفسها بالأردية أو null","retakeEn":"نفسها بالإنجليزي أو null"},
+"condition":"ممتاز|جيد|متوسط|ضعيف","score":0-100,"rowsSeen":2,"ourFacings30":رقم,"totalFacings30":رقم,"sharePct":رقم,"shareNote":"كيف حسبت الحصة في جملة قصيرة",
 "products":[{"id":"id منتجنا (30 حبة)","facings":واجهاته في آخر صفين أو null,"cartons":عدد الكراتين الظاهرة أو null,"price":السعر المقروء أو null,"oos":true/false,"damaged":true/false}],
 "competitors":[{"brand":"اسم الشركة","desc":"وصف عبوة 30 حبة","facings":واجهاتها في آخر صفين أو null,"vs":"id منتجنا المقابل أو null","price":رقم أو null,"promo":true/false,"promoPrice":رقم أو null}],
 "issues":["من القائمة فقط"],"promo":{"active":true/false,"type":"من القائمة أو null","price":رقم أو null,"note":"نص اللافتة"},
-"expiry":"YYYY-MM-DD أو null","beforeAfter":"مقارنة قبل وبعد أو null","actions":["توصيات قصيرة وعملية للمنسق"],"unreadable":["ما لم يمكن قراءته"]}`;
+"expiry":"YYYY-MM-DD أو null","beforeAfter":"مقارنة قبل وبعد أو null","beforeAfterUr":"نفسها بالأردية أو null","beforeAfterEn":"نفسها بالإنجليزي أو null","actions":["توصيات قصيرة وعملية للمنسق"],"unreadable":["ما لم يمكن قراءته"],"unreadableUr":["نفسها بالأردية"],"unreadableEn":["نفسها بالإنجليزي"]}`;
   const r=await ai.sm.json(prompt,{images:blobs,modelTier:'default',cache:false,onText});
   // shelf share from the counts (bottom two rows, 30-egg packs): computed here so it always matches the numbers shown
   const o=+r.ourFacings30,t=+r.totalFacings30;
@@ -1254,7 +1274,7 @@ function applyAI(v,a){
     if(p.cartons!=null&&empty(n.shelf[p.id])){n.shelf[p.id]=+p.cartons;c++}
     if(p.price!=null&&+p.price>0&&+p.price<=PRICE_MAX&&empty(n.prices[p.id])){n.prices[p.id]=+p.price;c++}
     if(p.oos&&!n.oos.includes(p.id)){n.oos.push(p.id);c++}}
-  if(a.sharePct!=null&&String(n.share)!==String(Math.round(a.sharePct))){n.share=String(Math.round(a.sharePct));c++}
+  if(a.sharePct!=null&&!(a.photo&&a.photo.ok===false)&&String(n.share)!==String(Math.round(a.sharePct))){n.share=String(Math.round(a.sharePct));c++}
   for(const p of a.products||[])if(ids.has(p.id)&&p.facings!=null&&+p.facings>=0&&empty(n.face[p.id])){n.face[p.id]=+p.facings;c++}
   if(a.expiry&&/^\d{4}-\d\d-\d\d$/.test(a.expiry)&&empty(n.expiry)){n.expiry=a.expiry;c++}
   const it=L('issueTypes');let iss=(a.issues||[]).filter(x=>it.includes(x));
@@ -1268,18 +1288,30 @@ function applyAI(v,a){
 }
 const COND={'ممتاز':'ok','جيد':'ok','متوسط':'warn','ضعيف':'bad'};
 const Score=({n})=>html`<span class=${'pill t-'+(n>=75?'ok':n>=50?'warn':'bad')}>${Math.round(n)}/100</span>`;
+/* v33: the AI judged the photo unusable: ask for a retake and explain the angle (AI text in the user's language, plus fixed tips) */
+const SHOT_TIPS=['قف مقابل الرف مباشرة، مو من الجنب','ابعد متر إلى متر ونص تقريباً','نزّل الجوال لمستوى آخر صفين (انحني أو انزل على ركبتك)','امسك الجوال بالعرض وخلّه موازي للرف بدون ميلان','خلّ آخر صفين يعبّون الصورة من أول الرف لآخره','طفّ الفلاش إذا فيه انعكاس على البطاقات'];
+function RetakeNote({ph}){
+  const pr=LANG==='ur'&&ph.problemsUr&&ph.problemsUr.length?ph.problemsUr:LANG==='en'&&ph.problemsEn&&ph.problemsEn.length?ph.problemsEn:ph.problems||[];
+  const rt=LANG==='ur'&&ph.retakeUr?ph.retakeUr:LANG==='en'&&ph.retakeEn?ph.retakeEn:ph.retake;const own=LANG!=='ar'&&rt!==ph.retake;
+  return html`<div class="notice bad retake"><b>📷 الصورة ما تنفع للقراءة. أعد تصوير الرف.</b>
+    ${pr.length>0&&html`<div class="chips" ...${own?{'data-notr':''}:{}}>${pr.map(x=>html`<span class="pill t-bad">${x}</span>`)}</div>`}
+    ${rt&&html`<div ...${own?{'data-notr':'',lang:LANG}:{}}>${rt}</div>`}
+    <details><summary>الزاوية الصحيحة للتصوير</summary><ol class="ai-list">${SHOT_TIPS.map(t=>html`<li>${t}</li>`)}</ol></details></div>`;
+}
 function AiSummary({a,children}){
   return html`<div class="ai">
     <div class="row between"><div class="row" style="gap:8px"><span class="ai-tag">✦ قراءة الذكاء الاصطناعي</span>${a.score!=null&&html`<${Score} n=${a.score}/>`}${a.condition&&html`<${Pill} st=${[a.condition,COND[a.condition]||'muted']}/>`}</div><span class="small muted">${a.photos?a.photos+' صور · ':''}${fmtTs(a.at)}</span></div>
     ${LANG==='ur'&&a.summaryUr?html`<div lang="ur" data-notr>${a.summaryUr}</div>`:LANG==='en'&&a.summaryEn?html`<div lang="en" data-notr>${a.summaryEn}</div>`:a.summary&&html`<div>${a.summary}</div>`}
-    ${a.beforeAfter&&LANG==='ar'&&html`<div class="small"><b>قبل وبعد: </b>${a.beforeAfter}</div>`}
+    ${(()=>{const ba=LANG==='ur'?a.beforeAfterUr:LANG==='en'?a.beforeAfterEn:a.beforeAfter;return ba&&html`<div class="small"><b>قبل وبعد: </b><span data-notr lang=${LANG}>${ba}</span></div>`})()}
     ${LANG==='ur'&&(a.actionsUr||[]).length?html`<ul class="ai-list" lang="ur" data-notr>${a.actionsUr.map(x=>html`<li>${x}</li>`)}</ul>`
       :LANG==='en'&&(a.actionsEn||[]).length?html`<ul class="ai-list" lang="en" data-notr>${a.actionsEn.map(x=>html`<li>${x}</li>`)}</ul>`
       :(a.actions||[]).length>0&&html`<ul class="ai-list">${a.actions.map(x=>html`<li>${x}</li>`)}</ul>`}
-    ${a.sharePct!=null?html`<div class="aishare"><b>حصة الرف ${a.sharePct}%</b> <span class="small muted">آخر صفين · عبوات 30 حبة${a.totalFacings30?' · منتجاتنا '+a.ourFacings30+' من '+a.totalFacings30+' واجهة':''}</span><${Bar} v=${a.sharePct} max=${100} yolk/></div>`
+    ${a.photo&&a.photo.ok===false&&html`<${RetakeNote} ph=${a.photo}/>`}
+    ${a.sharePct!=null?html`<div class="aishare"><b>حصة الرف ${a.sharePct}%</b> <span class="small muted">${'آخر صفين · عبوات 30 حبة'+(a.totalFacings30?' · منتجاتنا '+a.ourFacings30+' من '+a.totalFacings30+' واجهة':'')}</span><${Bar} v=${a.sharePct} max=${100} yolk/></div>`
       :a.at&&'ourFacings30' in a?html`<div class="notice bad">ما قدر يحسب حصة الرف. صوّر آخر صفين من رف البيض بوضوح وأعد القراءة.</div>`:''}
     ${children}
-    ${(a.unreadable||[]).length>0&&html`<div class="small muted">ما قدر يقرأ: ${a.unreadable.join('، ')}</div>`}
+    ${(()=>{const u=LANG==='ur'&&(a.unreadableUr||[]).length?a.unreadableUr:LANG==='en'&&(a.unreadableEn||[]).length?a.unreadableEn:a.unreadable||[];
+      return u.length>0&&html`<div class="small muted"><span>ما قدر يقرأ:</span> <span data-notr lang=${LANG}>${u.join(LANG==='ar'?'، ':', ')}</span></div>`})()}
   </div>`;
 }
 function AiPanel({v,up,setV,dk}){
@@ -1290,13 +1322,13 @@ function AiPanel({v,up,setV,dk}){
   async function run(){
     if(busy.current)return;busy.current=true;setSt('run');setErr('');setProg('جاري إرسال الصور…');
     try{const a=await analyzeShelf(v,({text})=>setProg(text.length<40?'يقرأ الصور…':'يكتب النتيجة… '+Math.min(99,Math.round(text.length/18))+'%'));
-      const ai={summary:a.summary,summaryUr:a.summaryUr||null,actionsUr:Array.isArray(a.actionsUr)?a.actionsUr:[],summaryEn:a.summaryEn||null,actionsEn:Array.isArray(a.actionsEn)?a.actionsEn:[],condition:a.condition,score:a.score==null?null:Math.max(0,Math.min(100,+a.score)),sharePct:a.sharePct??null,ourFacings30:a.ourFacings30??null,totalFacings30:a.totalFacings30??null,shareNote:a.shareNote||'',beforeAfter:a.beforeAfter,actions:a.actions||[],unreadable:a.unreadable||[],issues:a.issues||[],products:a.products||[],competitors:a.competitors||[],promo:a.promo||null,expiry:a.expiry||null,photos:a.photos,at:a.at,applied:false};
+      const ai={summary:a.summary,summaryUr:a.summaryUr||null,actionsUr:Array.isArray(a.actionsUr)?a.actionsUr:[],summaryEn:a.summaryEn||null,actionsEn:Array.isArray(a.actionsEn)?a.actionsEn:[],condition:a.condition,score:a.score==null?null:Math.max(0,Math.min(100,+a.score)),photo:a.photo&&typeof a.photo==='object'?{ok:a.photo.ok!==false,problems:a.photo.problems||[],problemsUr:a.photo.problemsUr||[],problemsEn:a.photo.problemsEn||[],retake:a.photo.retake||'',retakeUr:a.photo.retakeUr||'',retakeEn:a.photo.retakeEn||''}:null,sharePct:a.sharePct??null,ourFacings30:a.ourFacings30??null,totalFacings30:a.totalFacings30??null,shareNote:a.shareNote||'',beforeAfter:a.beforeAfter,beforeAfterUr:a.beforeAfterUr||null,beforeAfterEn:a.beforeAfterEn||null,actions:a.actions||[],unreadable:a.unreadable||[],unreadableUr:Array.isArray(a.unreadableUr)?a.unreadableUr:[],unreadableEn:Array.isArray(a.unreadableEn)?a.unreadableEn:[],issues:a.issues||[],products:a.products||[],competitors:a.competitors||[],promo:a.promo||null,expiry:a.expiry||null,photos:a.photos,at:a.at,applied:false};
       up({ai});setSt('done');
     }catch(e){console.error(e);setErr(e&&e.code==='no_images'?'ارفع صورة للرف أولاً.':e&&e.code==='no_30'?'ما فيه منتج 30 حبة في قائمة المنتجات. أضفه من الإعدادات.':(AI_ERR[e&&e.code]||'تعذّر تحليل الصور. أعد المحاولة.'));setSt('err');if(e&&e.code==='not_granted')setOk(false)}
     busy.current=false;
   }
   useEffect(()=>{if(cnt>prev.current&&auto&&ok){clearTimeout(timer.current);timer.current=setTimeout(run,1200)}prev.current=cnt;return()=>clearTimeout(timer.current)},[cnt,ok,auto]);
-  const fill=()=>{const[n,c]=applyAI(v,v.ai);n.ai={...v.ai,applied:true};n._t=Date.now();setV(n);ls.set(dk,n);toast(c?'تمت تعبئة '+c+' حقل من قراءة الصور. راجعها قبل الحفظ.':'كل الحقول معبّأة مسبقاً، ما تغيّر شيء')};
+  const fill=()=>{if(v.ai.photo&&v.ai.photo.ok===false)toast('الصورة ما تنفع، فما انكتبت حصة الرف. أعد التصوير واقرأ الرف مرة ثانية','bad');const[n,c]=applyAI(v,v.ai);n.ai={...v.ai,applied:true};n._t=Date.now();setV(n);ls.set(dk,n);toast(c?'تمت تعبئة '+c+' حقل من قراءة الصور. راجعها قبل الحفظ.':'كل الحقول معبّأة مسبقاً، ما تغيّر شيء')};
   if(ok===false)return html`<div class="muted small">تحليل الصور بالذكاء الاصطناعي غير متاح في هذا العرض.</div>`;
   if(ok===null)return null;
   const a=v.ai;const prods=(a&&a.products)||[];
@@ -2106,7 +2138,7 @@ function Team(){
     .sort((a,b)=>({wait:0,adm:1,ok:2,me:3,off:4}[st(a)]-{wait:0,adm:1,ok:2,me:3,off:4}[st(b)])||(a.name||'').localeCompare(b.name||''));
   const saveRole=(uid,patch,msg)=>{const r={...roleOf(uid)};delete r.id;return W(()=>put('roles/'+uid,{role:'merch',approved:false,...r,...patch,updatedAt:Date.now(),by:S.uid}),msg||'تم التحديث')};
   const pending=s.profiles.filter(p=>st(p)==='wait').length;const td=today();
-  if(sup){const nr=rows.filter(p=>roleOf(p.id).role==='rep').length;return html`<div class="row between"><h1>فريقي <span class="sub">${rows.length-nr} منسق${nr?' · '+nr+' مندوب':''}</span></h1></div>
+  if(sup){const nr=rows.filter(p=>roleOf(p.id).role==='rep').length;return html`<div class="row between"><h1>فريقي <span class="sub">${(rows.length-nr)+' منسق'+(nr?' · '+nr+' مندوب':'')}</span></h1></div>
     <div class="notice info">هذي بطاقات المنسقين والمناديب اللي تحت إشرافك. الاعتماد وتعديل البيانات والإيقاف من المدير.</div>
     ${rows.length?html`<div class="tgrid">${rows.map(p=>TeamCard(p))}</div>`:html`<div class="card"><${Empty} t="ما فيه منسقين معيّنين تحتك للحين. المدير يحددهم من «الفريق» ← تعديل البيانات ← المشرف."/></div>`}`}
   return html`<div class="row between"><h1>الفريق والحسابات</h1></div>
@@ -2123,7 +2155,7 @@ function Team(){
           ${k==='wait'?html`<${Pill} st=${['بانتظار الاعتماد','warn']}/>`:k==='off'?html`<${Pill} st=${['موقوف','muted']}/>`:k==='ok'?(rep?html`<${Pill} st=${['اليوم '+rep.visits.length+' زيارات','ok']}/>`:html`<${Pill} st=${['معتمد','ok']}/>`):null}</div>
         <dl class="kv">${p.username&&html`<dt>المستخدم</dt><dd dir="ltr" style="text-align:end;justify-self:start">${p.username}</dd>`}<dt>الجوال</dt><dd><${Phone} n=${p.phone}/></dd>
           ${k!=='me'&&r.role==='rep'&&(()=>{const cu=coordUidsOf(r);return html`<dt>${cu.length>1?'المنسقين':'المنسق'}</dt><dd>${cu.length?cu.map((u,i)=>html`${i?html`<br/>`:''}<${CodeTag} uid=${u}/> ${nameOf(u)}`):html`<span style="color:var(--bad)">غير محدد</span>`}</dd>`})()}
-          ${k!=='me'&&r.role==='rep'&&(()=>{const l=repLoad(p.id);return html`<dt>مستلم حالياً</dt><dd>${l.issues} مشكلة · ${l.pos} طلب${l.closed?html` <span class="small muted">(أنهى ${l.closed})</span>`:''}${l.photos?html` <span class="pill t-ok">📷 ${l.photos}</span>`:''}</dd>`})()}
+          ${k!=='me'&&r.role==='rep'&&(()=>{const l=repLoad(p.id);return html`<dt>مستلم حالياً</dt><dd>${l.issues+' مشكلة · '+l.pos+' طلب'}${l.closed?html` <span class="small muted">${'(أنهى '+l.closed+')'}</span>`:''}${l.photos?html` <span class="pill t-ok">📷 ${l.photos}</span>`:''}</dd>`})()}
           ${k!=='me'&&(r.role||'merch')==='merch'&&(()=>{const rp=repsOf(p.id);return rp.length?html`<dt>${rp.length>1?'المناديب':'المندوب'}</dt><dd>${rp.map(nameOf).join('، ')}</dd>`:null})()}
           ${k!=='me'&&html`<dt>${sp&&sp.list&&sp.list.length>1?'المشرفين':'المشرف'}</dt><dd>${sp?html`<${SupLine} sp=${sp}/>`:html`<span style="color:var(--bad)">غير محدد</span>`}</dd>`}
           ${k!=='me'&&r.role!=='rep'&&(()=>{const hh=HR(p.id);return html`<dt>الدوام</dt><dd><span dir="ltr">${hh.shiftStart} – ${hh.shiftEnd}</span> ${hh.custom?html`<span class="pill t-yolk">خاص</span>`:html`<span class="small muted">دوام الفريق</span>`}</dd>`})()}
@@ -3117,12 +3149,12 @@ function Follow(){
 function RepsCard(){
   const s=useS();const reps=repTeam();if(!reps.length)return null;
   let free=0;for(const r of s.reports)if(!r.demo)for(const v of r.visits||[])if((v.issues||[]).length){const f=s.followups.find(x=>x.id===r.id+'__'+v.id);if(!(f&&(f.status==='closed'||f.claimedBy)))free++}
-  return html`<div class="card flat"><div style="padding:14px 16px 0"><h2>المناديب <span class="sub">${reps.length} مندوب · المشاكل والطلبات اللي استلموها</span></h2></div>
+  return html`<div class="card flat"><div style="padding:14px 16px 0"><h2>المناديب <span class="sub">${reps.length+' مندوب · المشاكل والطلبات اللي استلموها'}</span></h2></div>
     <div class="list">${reps.map(u=>{const l=repLoad(u);const cu=coordUidsOf(roleOf(u));return html`<div class="li" style="cursor:default"><div class="grow">
       <div><${CodeTag} uid=${u}/> ${nameOf(u)}</div>
-      <div class="small muted">${cu.length?'منسقينه: '+cu.map(nameOf).join('، '):'ما تم ربطه بمنسق'} · مستلم حالياً ${l.issues} مشكلة و${l.pos} طلب${l.closed?' · أنهى '+l.closed:''}</div></div>
+      <div class="small muted"><span>${cu.length?'منسقينه:':'ما تم ربطه بمنسق'}</span>${cu.length?html` <span data-notr>${cu.map(nameOf).join(LANG==='ar'?'، ':', ')}</span>`:''} · <span>${'مستلم حالياً '+l.issues+' مشكلة و'+l.pos+' طلب'+(l.closed?' · أنهى '+l.closed:'')}</span></div></div>
       ${l.photos?html`<span class="pill t-ok">📷 ${l.photos}</span>`:''}${phoneOf(u)&&html`<a class="btn sm" href=${'tel:'+phoneOf(u)}>📞</a>`}</div>`})}</div>
-    ${free>0&&html`<div class="small muted" style="padding:0 16px 14px">${free} مشكلة مفتوحة ما استلمها أحد. <a href="#issues">افتحها</a></div>`}</div>`;
+    ${free>0&&html`<div class="small muted" style="padding:0 16px 14px"><span>${free+' مشكلة مفتوحة ما استلمها أحد.'}</span> <a href="#issues">افتحها</a></div>`}</div>`;
 }
 /* ---------- registrations: show immediately, approve with code + role ---------- */
 function RegCard({p,saveRole}){
@@ -3354,7 +3386,7 @@ function App(){
   return html`<header class="top"><div class="wrap">
       <div class="topbar"><${Logo}/><div class="brand"><h1>متابعة المنسقين</h1><small>قسم البيض</small></div>
         <div class="me"><button type="button" class="btn sm helpbtn" aria-label="كيف تبدأ" title="كيف تبدأ" onClick=${()=>{S.guide=0;bump()}}>؟</button><${Bell}/><${LangSw} compact/><b class="hide-sm">${s.profile.name}</b><span class=${'pill '+(vr==='manager'?'t-info':vr==='supervisor'?'t-yolk':'t-ok')}>${S.demo?'تجربة: '+ROLE[S.demo]:ROLE[vr]}</span>
-          ${s.canEdit&&html`<select class="btn sm demosel" aria-label="تجربة النظام كـ" value=${S.demo||''} onChange=${e=>setDemo(e.target.value)}>${!S.demo&&html`<option value="">تجربة كـ…</option>`}${DEMO_ROLES.map(r=>html`<option value=${r}>${S.demo?'تجربة: ':'تجربة كـ'}${ROLE[r]}</option>`)}</select>
+          ${s.canEdit&&html`<select class="btn sm demosel" aria-label="تجربة النظام كـ" value=${S.demo||''} onChange=${e=>setDemo(e.target.value)}>${!S.demo&&html`<option value="">تجربة كـ…</option>`}${DEMO_ROLES.map(r=>html`<option value=${r}>${(S.demo?'تجربة: ':'تجربة كـ')+ROLE[r]}</option>`)}</select>
           ${S.demo&&html`<button class="btn sm yolk" onClick=${()=>setDemo(false)}>رجوع لحساب المدير</button>`}`}</div></div>
       <nav class="tabs">${tabs.map(t=>html`<a href=${'#'+t[0]} class=${(t===cur?'on':'')+(s.guideSpot===t[0]?' spot':'')}>${t[1]}${t[0]==='team'&&pend?html`<span class="dot">${pend}</span>`:''}${t[0]==='issues'&&openFu?html`<span class="dot">${openFu}</span>`:''}${t[0]==='follow'&&pendPO?html`<span class="dot">${pendPO}</span>`:''}${t[0]==='pos'&&pendPO?html`<span class="dot">${pendPO}</span>`:''}${t[0]==='challenge'&&chOpen?html`<span class="dot">${chOpen}</span>`:''}</a>`)}</nav>
     </div></header>
@@ -3436,7 +3468,7 @@ function CountUp({k}){
 /* ---------------- auto update ----------------
    APP_VERSION goes up with every publish. The manager's page records the newest version in
    settings/app; every open phone listens to that doc live and reloads itself onto the new copy. */
-const APP_VERSION=32;
+const APP_VERSION=34;
 const newerVersion=()=>S.appInfo&&+S.appInfo.version>APP_VERSION?+S.appInfo.version:0;
 function hardReload(){location.reload()}
 function UpdateWatch(){
