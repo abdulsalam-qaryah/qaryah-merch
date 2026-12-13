@@ -6,7 +6,7 @@ window.APP_CONFIG = {
   SUPABASE_ANON_KEY: "sb_publishable_2cVuqSpub_fjm0E7HK8OZw_H52fsyAi",
 
   // اجعلها true بعد نشر دالة shelf-ai وإضافة مفتاح Claude (الخطوة 6 في الدليل)
-  AI_ENABLED: false,
+  AI_ENABLED: true,
   AI_FUNCTION: "shelf-ai",
 
   // لا تغيّرها بعد ما يبدأ الموظفين التسجيل
