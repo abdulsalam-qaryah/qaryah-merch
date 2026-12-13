@@ -189,6 +189,7 @@ details.sum>summary::-webkit-details-marker{display:none}
 @media (prefers-reduced-motion:no-preference){.sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(16px);opacity:.6}to{transform:none;opacity:1}}}
 .ai{border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:linear-gradient(180deg,var(--accent-soft),var(--surface) 70%);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .ai-tag{font-family:var(--f-display);font-weight:600;color:var(--accent);font-size:.9rem}
+.aishare{display:grid;gap:4px;padding:8px 10px;border-radius:10px;background:var(--yolk-soft)}
 .ai-list{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:2px}
 .ai-btn{border-color:var(--accent);color:var(--accent)}
 .ai-btn.big{background:var(--accent);color:var(--accent-fg);font-size:1rem;padding:10px 18px;min-height:46px}
@@ -883,6 +884,13 @@ URX.push([/^استلمه (.+)$/,m=>m[1]+' نے لیا']);ENX.push([/^استلم�
 URX.push([/^تم حفظ الموقع \(دقة (\d+) م\)$/,m=>'لوکیشن محفوظ ہو گئی (درستگی '+m[1]+' میٹر)']);ENX.push([/^تم حفظ الموقع \(دقة (\d+) م\)$/,m=>'Location saved (accuracy '+m[1]+' m)']);
 Object.assign(UR,{"هذي بطاقات المنسقين والمناديب اللي تحت إشرافك. الاعتماد وتعديل البيانات والإيقاف من المدير.": "یہ آپ کی نگرانی میں کوآرڈینیٹرز اور سیلز ریپس کے کارڈ ہیں۔ منظوری، ترمیم اور معطلی مینیجر کرتا ہے۔", "مستلم حالياً": "ابھی ذمہ داری میں", "المناديب": "سیلز ریپس", "المشرف يشوف هذا المندوب في «فريقي» وفي «المتابعة السريعة» ووش استلم من مشاكل وطلبات. وكمان يشوفه تلقائياً إذا كان مرتبط بمنسق من فريقه. ": "سپروائزر اس سیلز ریپ کو «میری ٹیم» اور «فوری فالو اپ» میں دیکھتا ہے، اور اس نے کون سے مسائل اور آرڈرز لیے۔ اگر وہ سپروائزر کی ٹیم کے کسی کوآرڈینیٹر سے منسلک ہو تو خود بخود بھی نظر آتا ہے۔ ", "ما تم ربطه بمنسق": "کسی کوآرڈینیٹر سے منسلک نہیں", "افتحها": "کھولیں"});
 Object.assign(EN,{"هذي بطاقات المنسقين والمناديب اللي تحت إشرافك. الاعتماد وتعديل البيانات والإيقاف من المدير.": "These are the coordinators and sales reps you supervise. Approval, editing and suspension are done by the manager.", "مستلم حالياً": "Currently holding", "المناديب": "Sales Reps", "المشرف يشوف هذا المندوب في «فريقي» وفي «المتابعة السريعة» ووش استلم من مشاكل وطلبات. وكمان يشوفه تلقائياً إذا كان مرتبط بمنسق من فريقه. ": "The supervisor sees this rep in “My Team” and “Quick Follow-up”, with the issues and orders they took. They also see the rep automatically if the rep is linked to a coordinator in their team. ", "ما تم ربطه بمنسق": "Not linked to a coordinator", "افتحها": "Open them"});
+Object.assign(UR,{"ما قدر يحسب حصة الرف. صوّر آخر صفين من رف البيض بوضوح وأعد القراءة.": "شیلف شیئر کا حساب نہیں ہو سکا۔ انڈوں کے ریک کی آخری دو قطاروں کی واضح تصویر لیں اور دوبارہ پڑھیں۔", "ما فيه منتج 30 حبة في قائمة المنتجات. أضفه من الإعدادات.": "پروڈکٹ لسٹ میں 30 انڈوں والا کوئی پروڈکٹ نہیں۔ سیٹنگز سے شامل کریں۔", "واجهات": "فیسنگز"});
+Object.assign(EN,{"ما قدر يحسب حصة الرف. صوّر آخر صفين من رف البيض بوضوح وأعد القراءة.": "Couldn't calculate shelf share. Photograph the bottom two rows of the egg shelf clearly and read again.", "ما فيه منتج 30 حبة في قائمة المنتجات. أضفه من الإعدادات.": "No 30-egg product in the product list. Add one in Settings.", "واجهات": "Facings"});
+URX.push([/^حصة الرف (\d+)%$/,m=>'شیلف شیئر '+m[1]+'%']);ENX.push([/^حصة الرف (\d+)%$/,m=>'Shelf share '+m[1]+'%']);
+URX.push([/^آخر صفين · عبوات 30 حبة(?: · منتجاتنا (\d+) من (\d+) واجهة)?$/,m=>'آخری دو قطاریں · 30 انڈوں کے پیک'+(m[1]?' · ہمارے '+m[1]+' از '+m[2]+' فیسنگز':'')]);
+ENX.push([/^آخر صفين · عبوات 30 حبة(?: · منتجاتنا (\d+) من (\d+) واجهة)?$/,m=>'Bottom two rows · 30-egg packs'+(m[1]?' · ours '+m[1]+' of '+m[2]+' facings':'')]);
+Object.assign(UR,{"صوّر آخر صفين من رف البيض قبل وبعد الترتيب. الذكاء الاصطناعي يقرأ عبوات 30 حبة بس (لنا وللمنافسين)، ويحسب حصة الرف، ويعبّي النموذج عنك.": "انڈوں کے ریک کی آخری دو قطاروں کی ترتیب سے پہلے اور بعد تصویر لیں۔ AI صرف 30 انڈوں کے پیک پڑھتا ہے (ہمارے اور مقابل کمپنیوں کے)، شیلف شیئر نکالتا ہے اور فارم بھر دیتا ہے۔"});
+Object.assign(EN,{"صوّر آخر صفين من رف البيض قبل وبعد الترتيب. الذكاء الاصطناعي يقرأ عبوات 30 حبة بس (لنا وللمنافسين)، ويحسب حصة الرف، ويعبّي النموذج عنك.": "Photograph the bottom two rows of the egg shelf before and after arranging. AI reads 30-egg packs only (ours and competitors'), calculates shelf share and fills the form for you."});
 const DAY_RE=/الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت/g;
 const TR_D=LANG==='en'?EN:UR,TR_X=LANG==='en'?ENX:URX,TR_DAY=LANG==='en'?DAY_EN:DAY_UR;
 function trIn(s){if(TR_D[s]!=null)return TR_D[s];for(const[re,f]of TR_X){const m=s.match(re);if(m)return f(m)}
@@ -1198,6 +1206,8 @@ async function blobFor(id){
   try{const r=await fetch(imgSrc(id));if(!r.ok)return null;const b=await r.blob();if(!/^image\/(jpeg|png|webp|gif)$/.test(b.type))return null;blobCache.set(id,b);return b}catch(e){return null}
 }
 const AI_ERR={not_granted:'ما تم السماح للذكاء الاصطناعي في هذه الصفحة. تقدر تفعّله من قائمة الصلاحيات.',rate_limited:'وصلت حد الاستخدام المؤقت، جرّب بعد شوي.',image_rejected:'نوع الصورة غير مدعوم، صوّرها مرة ثانية.',invalid_json:'ما قدر يقرأ الصور بشكل واضح. أعد التحليل أو صوّر الرف من مسافة أقرب.',refused:'رفض الذكاء الاصطناعي تحليل هذه الصور.',images_unavailable:'تحليل الصور غير متاح في هذا العرض.',prompt_too_large:'الصور كثيرة، احذف بعضها وأعد المحاولة.',session_expired:'انتهت الجلسة، أعد فتح الصفحة.',sampling_disabled:'الذكاء الاصطناعي موقوف لحسابك.',cancelled:'تم الإلغاء.'};
+/* shelf reading covers 30-egg packs only (name or code holds 30) */
+const products30=()=>products().filter(p=>/(^|\D)30(\D|$)/.test(String(p.name||'')+' '+String(p.sku||''))||/30/.test(p.id));
 async function analyzeShelf(v,onText){
   const ai=await getAI();if(!ai)throw{code:'images_unavailable'};
   const max=Math.max(1,ai.lim.images.maxCount||4);const B=v.before||[],A=v.after||[];
@@ -1206,7 +1216,8 @@ async function analyzeShelf(v,onText){
   const blobs=[],labels=[];
   for(const[id,l]of pick){const b=await blobFor(id);if(b&&b.size<=(ai.lim.images.maxInputBytes||1e8)){blobs.push(b);labels.push('صورة '+(blobs.length)+': '+l)}}
   if(!blobs.length)throw{code:'no_images'};
-  const prods=products().map(p=>({id:p.id,name:p.name,sku:p.sku||undefined}));
+  const prods=products30().map(p=>({id:p.id,name:p.name,sku:p.sku||undefined}));
+  if(!prods.length)throw{code:'no_30'};
   const brand=(S.settings&&S.settings.ourBrand)||'القرية';
   const prompt=`أنت خبير ميداني في عرض المنتجات (Merchandising) لقسم البيض لدى شركة «${brand}» في السعودية. المرفق صور رف البيض من زيارة فرع ${v.branchId?'«'+branchName(v.branchId)+'»':''}.
 ترتيب الصور: ${labels.join('، ')}.
@@ -1215,17 +1226,25 @@ async function analyzeShelf(v,onText){
 أنواع المشاكل المسموحة (اختر منها فقط): ${L('issueTypes').join('، ')}
 أنواع العروض المسموحة: ${L('promoTypes').join('، ')}
 
-اقرأ كل تفاصيل الصور: أسماء العلامات على الكراتين، أحجام العبوات (6، 15، 30 حبة…)، لون البيض، بطاقات الأسعار وأرقامها، لافتات العروض والتخفيضات، تواريخ الانتهاء إن كانت مقروءة، الفراغات في الرف، الكراتين المكسورة أو المتسخة أو المفتوحة، ترتيب المنتجات ونظافة الرف، ونسبة مساحة منتجاتنا من رف البيض.
+نطاق القراءة (إلزامي):
+1. اقرأ آخر صفين فقط من رف البيض: الصفين السفليين (الأقرب للأرض). تجاهل كل الصفوف اللي فوقهم تماماً.
+2. في هذين الصفين اقرأ عبوات 30 حبة فقط (طبق/كرتون 30 بيضة)، لنا وللمنافسين. تجاهل عبوات 6 و10 و12 و15 وغيرها.
+3. حصة الرف إلزامية: عُدّ الواجهات (عدد الكراتين المصفوفة في الواجهة الأمامية) لعبوات 30 حبة في آخر صفين: واجهات منتجاتنا ourFacings30، ومجموع واجهات كل العلامات totalFacings30 (منتجاتنا + المنافسين). sharePct = ourFacings30 ÷ totalFacings30 × 100 مقرّبة. لا تكتبها null إلا إذا كان الصفين السفليين غير ظاهرين في أي صورة، واذكر السبب في unreadable. إذا كانت صور «قبل» و«بعد» موجودة احسب الحصة من صور «بعد».
+
+اقرأ داخل هذا النطاق: أسماء العلامات على الكراتين، لون البيض، بطاقات الأسعار وأرقامها، لافتات العروض، تواريخ الانتهاء إن كانت مقروءة، الفراغات، الكراتين المكسورة أو المتسخة أو المفتوحة، وترتيب الرف.
 قارن صور «قبل» و«بعد» إن وُجدت.
 لا تخمّن: أي رقم غير مقروء بوضوح اكتبه null واذكره في unreadable. اذكر فقط المنتجات التي تظهر فعلاً.
 
 أجب بـ JSON فقط بهذا الشكل:
-{"summary":"ملخص عربي من جملتين أو ثلاث","summaryUr":"نفس الملخص مترجم إلى الأردية (Urdu) بلغة بسيطة وصحيحة","actionsUr":["نفس التوصيات بالأردية"],"summaryEn":"نفس الملخص بالإنجليزي (English) بلغة بسيطة وصحيحة","actionsEn":["نفس التوصيات بالإنجليزي"],"condition":"ممتاز|جيد|متوسط|ضعيف","score":0-100,"sharePct":رقم أو null,"ourFacings":رقم أو null,
-"products":[{"id":"id منتجنا","cartons":عدد الكراتين الظاهرة أو null,"price":السعر المقروء أو null,"oos":true/false,"damaged":true/false}],
-"competitors":[{"brand":"اسم الشركة","desc":"وصف العبوة","vs":"id منتجنا المقابل أو null","price":رقم أو null,"promo":true/false,"promoPrice":رقم أو null}],
+{"summary":"ملخص عربي من جملتين أو ثلاث","summaryUr":"نفس الملخص مترجم إلى الأردية (Urdu) بلغة بسيطة وصحيحة","actionsUr":["نفس التوصيات بالأردية"],"summaryEn":"نفس الملخص بالإنجليزي (English) بلغة بسيطة وصحيحة","actionsEn":["نفس التوصيات بالإنجليزي"],"condition":"ممتاز|جيد|متوسط|ضعيف","score":0-100,"rowsSeen":2,"ourFacings30":رقم,"totalFacings30":رقم,"sharePct":رقم,"shareNote":"كيف حسبت الحصة في جملة قصيرة",
+"products":[{"id":"id منتجنا (30 حبة)","facings":واجهاته في آخر صفين أو null,"cartons":عدد الكراتين الظاهرة أو null,"price":السعر المقروء أو null,"oos":true/false,"damaged":true/false}],
+"competitors":[{"brand":"اسم الشركة","desc":"وصف عبوة 30 حبة","facings":واجهاتها في آخر صفين أو null,"vs":"id منتجنا المقابل أو null","price":رقم أو null,"promo":true/false,"promoPrice":رقم أو null}],
 "issues":["من القائمة فقط"],"promo":{"active":true/false,"type":"من القائمة أو null","price":رقم أو null,"note":"نص اللافتة"},
 "expiry":"YYYY-MM-DD أو null","beforeAfter":"مقارنة قبل وبعد أو null","actions":["توصيات قصيرة وعملية للمنسق"],"unreadable":["ما لم يمكن قراءته"]}`;
   const r=await ai.sm.json(prompt,{images:blobs,modelTier:'default',cache:false,onText});
+  // shelf share from the counts (bottom two rows, 30-egg packs): computed here so it always matches the numbers shown
+  const o=+r.ourFacings30,t=+r.totalFacings30;
+  if(t>0&&o>=0&&o<=t)r.sharePct=Math.round(o/t*100);else if(r.sharePct!=null&&!(+r.sharePct>=0&&+r.sharePct<=100))r.sharePct=null;
   return{...r,photos:blobs.length,at:Date.now()};
 }
 function applyAI(v,a){
@@ -1235,7 +1254,8 @@ function applyAI(v,a){
     if(p.cartons!=null&&empty(n.shelf[p.id])){n.shelf[p.id]=+p.cartons;c++}
     if(p.price!=null&&+p.price>0&&+p.price<=PRICE_MAX&&empty(n.prices[p.id])){n.prices[p.id]=+p.price;c++}
     if(p.oos&&!n.oos.includes(p.id)){n.oos.push(p.id);c++}}
-  if(a.sharePct!=null&&empty(n.share)){n.share=String(Math.round(a.sharePct));c++}
+  if(a.sharePct!=null&&String(n.share)!==String(Math.round(a.sharePct))){n.share=String(Math.round(a.sharePct));c++}
+  for(const p of a.products||[])if(ids.has(p.id)&&p.facings!=null&&+p.facings>=0&&empty(n.face[p.id])){n.face[p.id]=+p.facings;c++}
   if(a.expiry&&/^\d{4}-\d\d-\d\d$/.test(a.expiry)&&empty(n.expiry)){n.expiry=a.expiry;c++}
   const it=L('issueTypes');let iss=(a.issues||[]).filter(x=>it.includes(x));
   if((a.products||[]).some(p=>p.damaged)&&it.includes('كسر أو تلف'))iss.push('كسر أو تلف');
@@ -1256,6 +1276,8 @@ function AiSummary({a,children}){
     ${LANG==='ur'&&(a.actionsUr||[]).length?html`<ul class="ai-list" lang="ur" data-notr>${a.actionsUr.map(x=>html`<li>${x}</li>`)}</ul>`
       :LANG==='en'&&(a.actionsEn||[]).length?html`<ul class="ai-list" lang="en" data-notr>${a.actionsEn.map(x=>html`<li>${x}</li>`)}</ul>`
       :(a.actions||[]).length>0&&html`<ul class="ai-list">${a.actions.map(x=>html`<li>${x}</li>`)}</ul>`}
+    ${a.sharePct!=null?html`<div class="aishare"><b>حصة الرف ${a.sharePct}%</b> <span class="small muted">آخر صفين · عبوات 30 حبة${a.totalFacings30?' · منتجاتنا '+a.ourFacings30+' من '+a.totalFacings30+' واجهة':''}</span><${Bar} v=${a.sharePct} max=${100} yolk/></div>`
+      :a.at&&'ourFacings30' in a?html`<div class="notice bad">ما قدر يحسب حصة الرف. صوّر آخر صفين من رف البيض بوضوح وأعد القراءة.</div>`:''}
     ${children}
     ${(a.unreadable||[]).length>0&&html`<div class="small muted">ما قدر يقرأ: ${a.unreadable.join('، ')}</div>`}
   </div>`;
@@ -1268,9 +1290,9 @@ function AiPanel({v,up,setV,dk}){
   async function run(){
     if(busy.current)return;busy.current=true;setSt('run');setErr('');setProg('جاري إرسال الصور…');
     try{const a=await analyzeShelf(v,({text})=>setProg(text.length<40?'يقرأ الصور…':'يكتب النتيجة… '+Math.min(99,Math.round(text.length/18))+'%'));
-      const ai={summary:a.summary,summaryUr:a.summaryUr||null,actionsUr:Array.isArray(a.actionsUr)?a.actionsUr:[],summaryEn:a.summaryEn||null,actionsEn:Array.isArray(a.actionsEn)?a.actionsEn:[],condition:a.condition,score:a.score==null?null:Math.max(0,Math.min(100,+a.score)),sharePct:a.sharePct,ourFacings:a.ourFacings,beforeAfter:a.beforeAfter,actions:a.actions||[],unreadable:a.unreadable||[],issues:a.issues||[],products:a.products||[],competitors:a.competitors||[],promo:a.promo||null,expiry:a.expiry||null,photos:a.photos,at:a.at,applied:false};
+      const ai={summary:a.summary,summaryUr:a.summaryUr||null,actionsUr:Array.isArray(a.actionsUr)?a.actionsUr:[],summaryEn:a.summaryEn||null,actionsEn:Array.isArray(a.actionsEn)?a.actionsEn:[],condition:a.condition,score:a.score==null?null:Math.max(0,Math.min(100,+a.score)),sharePct:a.sharePct??null,ourFacings30:a.ourFacings30??null,totalFacings30:a.totalFacings30??null,shareNote:a.shareNote||'',beforeAfter:a.beforeAfter,actions:a.actions||[],unreadable:a.unreadable||[],issues:a.issues||[],products:a.products||[],competitors:a.competitors||[],promo:a.promo||null,expiry:a.expiry||null,photos:a.photos,at:a.at,applied:false};
       up({ai});setSt('done');
-    }catch(e){console.error(e);setErr(e&&e.code==='no_images'?'ارفع صورة للرف أولاً.':(AI_ERR[e&&e.code]||'تعذّر تحليل الصور. أعد المحاولة.'));setSt('err');if(e&&e.code==='not_granted')setOk(false)}
+    }catch(e){console.error(e);setErr(e&&e.code==='no_images'?'ارفع صورة للرف أولاً.':e&&e.code==='no_30'?'ما فيه منتج 30 حبة في قائمة المنتجات. أضفه من الإعدادات.':(AI_ERR[e&&e.code]||'تعذّر تحليل الصور. أعد المحاولة.'));setSt('err');if(e&&e.code==='not_granted')setOk(false)}
     busy.current=false;
   }
   useEffect(()=>{if(cnt>prev.current&&auto&&ok){clearTimeout(timer.current);timer.current=setTimeout(run,1200)}prev.current=cnt;return()=>clearTimeout(timer.current)},[cnt,ok,auto]);
@@ -1279,14 +1301,14 @@ function AiPanel({v,up,setV,dk}){
   if(ok===null)return null;
   const a=v.ai;const prods=(a&&a.products)||[];
   return html`<div class="stack" style="gap:10px">
-    <div class="small muted">صوّر الرف قبل وبعد الترتيب، والذكاء الاصطناعي يقرأ المنتجات والأسعار والعروض والمنافسين والفراغات، ويعبّي النموذج عنك.</div>
+    <div class="small muted">صوّر آخر صفين من رف البيض قبل وبعد الترتيب. الذكاء الاصطناعي يقرأ عبوات 30 حبة بس (لنا وللمنافسين)، ويحسب حصة الرف، ويعبّي النموذج عنك.</div>
     <div class="row between"><div class="row" style="gap:8px"><button type="button" class=${'btn ai-btn'+(a?'':' big')} disabled=${st==='run'||!cnt} onClick=${run}>✦ ${a?'أعد قراءة الرف':'اقرأ الرف بالذكاء الاصطناعي'}</button>
       <label class="row small" style="gap:4px"><input type="checkbox" checked=${auto} onChange=${e=>{setAuto(e.target.checked);ls.set('aiAuto',e.target.checked)}}/>تحليل تلقائي بعد كل صورة</label></div>
       ${st==='run'&&html`<span class="small ai-run"><span class="spin"></span>${prog}</span>`}</div>
     ${!cnt&&html`<div class="small muted">ارفع صورة للرف أولاً.</div>`}
     ${err&&html`<div class="notice bad">${err}</div>`}
     ${a&&html`<${AiSummary} a=${a}>
-      ${prods.length>0&&html`<div class="tw"><table><thead><tr><th>منتجنا</th><th class="n">كراتين</th><th class="n">السعر</th><th></th></tr></thead><tbody>${prods.map(p=>html`<tr><td>${prodName(p.id)}</td><td class="n">${p.cartons??'—'}</td><td class="n">${p.price??'—'}</td><td>${p.oos?html`<${Pill} st=${['نفد','bad']}/>`:''}${p.damaged?html` <${Pill} st=${['تلف','bad']}/>`:''}</td></tr>`)}</tbody></table></div>`}
+      ${prods.length>0&&html`<div class="tw"><table><thead><tr><th>منتجنا</th><th class="n">واجهات</th><th class="n">كراتين</th><th class="n">السعر</th><th></th></tr></thead><tbody>${prods.map(p=>html`<tr><td>${prodName(p.id)}</td><td class="n">${p.facings??'—'}</td><td class="n">${p.cartons??'—'}</td><td class="n">${p.price??'—'}</td><td>${p.oos?html`<${Pill} st=${['نفد','bad']}/>`:''}${p.damaged?html` <${Pill} st=${['تلف','bad']}/>`:''}</td></tr>`)}</tbody></table></div>`}
       ${(a.competitors||[]).length>0&&html`<div class="chips">${a.competitors.map(c=>html`<span class="pill t-muted">${c.brand}${c.desc?' · '+c.desc:''}${c.price!=null?' · '+c.price+' ر.س':''}${c.promo?' · عرض':''}</span>`)}</div>`}
       ${(a.issues||[]).length>0&&html`<div class="chips">${a.issues.map(i=>html`<${Pill} st=${[i,'bad']}/>`)}</div>`}
       ${a.promo&&a.promo.active&&html`<div class="small"><b>عرض ظاهر: </b>${a.promo.type||''} ${a.promo.price?a.promo.price+' ر.س':''} ${a.promo.note||''}</div>`}
@@ -3414,7 +3436,7 @@ function CountUp({k}){
 /* ---------------- auto update ----------------
    APP_VERSION goes up with every publish. The manager's page records the newest version in
    settings/app; every open phone listens to that doc live and reloads itself onto the new copy. */
-const APP_VERSION=31;
+const APP_VERSION=32;
 const newerVersion=()=>S.appInfo&&+S.appInfo.version>APP_VERSION?+S.appInfo.version:0;
 function hardReload(){location.reload()}
 function UpdateWatch(){
