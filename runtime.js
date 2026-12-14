@@ -29,6 +29,7 @@
     var m = (e && e.message) || '';
     if (/invalid login/i.test(m)) return 'اسم المستخدم أو كلمة المرور غير صحيحة.';
     if (/already registered|already exists/i.test(m)) return 'اسم المستخدم مستخدم من قبل. اختر اسم ثاني أو سجّل دخول.';
+    if (/pwned|easy to guess|known to be weak|compromised/i.test(m)) return 'كلمة المرور هذي مكشوفة في تسريبات أو سهلة التخمين. اختر كلمة مرور ثانية.';
     if (/password/i.test(m) && /6|short|weak/i.test(m)) return 'كلمة المرور قصيرة. استخدم 8 أحرف أو أرقام على الأقل.';
     if (/email not confirmed/i.test(m)) return 'الحساب يحتاج تفعيل. اطلب من المدير إيقاف «تأكيد البريد» في إعدادات Supabase.';
     if (/fetch|network/i.test(m)) return 'تعذّر الاتصال. تأكد من الإنترنت وأعد المحاولة.';
